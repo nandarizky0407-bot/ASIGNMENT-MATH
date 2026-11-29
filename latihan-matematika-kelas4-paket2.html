@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Matematika</title>
+<style>
+:root{
+  --biru:#4f46e5; --biru2:#7c3aed; --cyan:#0ea5e9;
+  --bg:#eef2ff; --hijau:#16a34a; --hijau-bg:#dcfce7;
+  --merah:#dc2626; --merah-bg:#fee2e2; --kuning:#f59e0b;
+  --teks:#1e293b; --abu:#64748b; --garis:#e2e8f0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;
+  background:linear-gradient(160deg,#eef2ff 0%,#e0f2fe 60%,#faf5ff 100%);
+  min-height:100vh;color:var(--teks);
+}
+.page{display:none;max-width:920px;margin:0 auto;padding:28px 16px 70px}
+.page.active{display:block}
+h1,h2,h3{line-height:1.3}
+
+/* ===== tombol ===== */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;
+  font-weight:600;font-size:15px;border-radius:12px;padding:12px 22px;
+  background:#fff;color:var(--biru);box-shadow:0 2px 6px rgba(79,70,229,.15);
+  transition:transform .08s, box-shadow .15s;
+}
+.btn:hover{box-shadow:0 4px 14px rgba(79,70,229,.25)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(135deg,var(--biru),var(--biru2));color:#fff}
+.btn.danger{background:linear-gradient(135deg,#ef4444,#f97316);color:#fff}
+.btn.ghost{background:#f1f5f9;color:var(--abu);box-shadow:none}
+.btn.small{padding:8px 14px;font-size:13px;border-radius:10px}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+
+/* ===== cover ===== */
+#page-cover{display:none;min-height:100vh;align-items:center;justify-content:center;padding:24px 16px}
+#page-cover.active{display:flex}
+.cover-card{
+  background:#fff;border-radius:26px;box-shadow:0 20px 60px rgba(79,70,229,.22);
+  max-width:520px;width:100%;padding:42px 36px;text-align:center;
+  border-top:8px solid var(--biru);
+}
+.cover-emoji{font-size:56px}
+.cover-card h1{font-size:26px;margin:10px 0 6px;color:var(--biru)}
+.cover-card .sub{color:var(--abu);font-size:15px;margin-bottom:6px}
+.cover-card .info{font-size:13px;color:var(--abu);background:#f1f5f9;border-radius:10px;padding:8px;margin:14px 0 20px}
+.cover-card label{display:block;text-align:left;font-weight:600;font-size:14px;margin-bottom:6px}
+.cover-card input{
+  width:100%;padding:13px 16px;font-size:16px;border:2px solid var(--garis);
+  border-radius:12px;outline:none;transition:border .15s;
+}
+.cover-card input:focus{border-color:var(--biru)}
+.cover-card .btn{width:100%;justify-content:center;margin-top:18px;font-size:16px;padding:14px}
+
+/* ===== kartu umum ===== */
+.card{background:#fff;border-radius:18px;box-shadow:0 6px 24px rgba(30,41,59,.08);padding:24px}
+.head-title{color:var(--biru);margin-bottom:4px}
+.hint{color:var(--abu);font-size:14px;margin-bottom:18px}
+
+/* ===== settings ===== */
+.preset-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.preset-row .btn.small{background:#eef2ff;color:var(--biru);box-shadow:none}
+.set-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 14px;border:1.5px solid var(--garis);border-radius:12px;margin-bottom:10px;background:#f8fafc;
+}
+.set-row .nm{font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px}
+.set-row .nm small{display:block;font-weight:400;color:var(--abu);font-size:12px}
+.set-row input{
+  width:110px;padding:9px 10px;font-size:15px;text-align:center;
+  border:2px solid var(--garis);border-radius:10px;outline:none;
+}
+.set-row input:focus{border-color:var(--biru)}
+.settings-actions{display:flex;gap:10px;margin-top:18px}
+.settings-actions .btn{flex:1;justify-content:center}
+
+/* ===== menu ===== */
+#halo{color:var(--biru)}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin:18px 0}
+.sec-card{
+  background:#fff;border-radius:16px;padding:16px;cursor:pointer;text-align:left;
+  border:2px solid transparent;box-shadow:0 4px 14px rgba(30,41,59,.07);
+  transition:border .12s, transform .12s;position:relative;
+}
+.sec-card:hover{border-color:var(--biru);transform:translateY(-2px)}
+.sec-card .top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.sec-card .ico{font-size:26px}
+.sec-card .nm{font-weight:700;font-size:15px;color:var(--teks)}
+.sec-card .meta{font-size:13px;color:var(--abu);display:flex;gap:12px;margin-bottom:10px}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.chip.blink{background:#f1f5f9;color:var(--abu)}
+.chip.progres{background:#fef9c3;color:#a16207}
+.chip.selesai{background:var(--hijau-bg);color:var(--hijau)}
+.menu-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.menu-actions .btn{flex:1;justify-content:center;min-width:220px}
+
+/* ===== practice ===== */
+.pr-topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.pr-topbar .title{font-weight:800;color:var(--biru);font-size:16px;flex:1;min-width:150px}
+.pr-topbar .prog{font-size:13px;color:var(--abu);font-weight:600}
+#timer{
+  font-variant-numeric:tabular-nums;font-weight:800;font-size:16px;color:var(--biru);
+  background:#fff;border:2px solid var(--biru);border-radius:999px;padding:7px 16px;min-width:92px;text-align:center;
+}
+#timer.low{color:var(--merah);border-color:var(--merah);background:var(--merah-bg);animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.qcard{background:#fff;border-radius:18px;box-shadow:0 6px 24px rgba(30,41,59,.08);padding:24px;margin-bottom:14px}
+.qhead{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.badge-no{background:linear-gradient(135deg,var(--biru),var(--biru2));color:#fff;font-weight:800;border-radius:10px;padding:6px 12px;font-size:14px}
+.badge-type{background:#eef2ff;color:var(--biru);font-weight:700;font-size:12px;border-radius:999px;padding:5px 12px}
+.badge-status{margin-left:auto;font-weight:700;font-size:12px;border-radius:999px;padding:5px 12px}
+.badge-status.benar{background:var(--hijau-bg);color:var(--hijau)}
+.badge-status.salah{background:var(--merah-bg);color:var(--merah)}
+.badge-status.timeout{background:#fef9c3;color:#a16207}
+#q-text{white-space:pre-line;font-size:16px;line-height:1.65;margin-bottom:14px}
+.qimg{text-align:center;margin:6px 0 14px}
+.qimg svg{max-width:320px;width:100%;height:auto;background:#fff}
+.opt{
+  display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid var(--garis);
+  border-radius:12px;padding:12px 16px;font-size:15px;margin-bottom:10px;cursor:pointer;
+  transition:border .12s, background .12s;color:var(--teks);
+}
+.opt:hover{border-color:var(--biru)}
+.opt.selected{border-color:var(--biru);background:#eef2ff;font-weight:600}
+.opt.benar{border-color:var(--hijau);background:var(--hijau-bg);font-weight:700}
+.opt.salah{border-color:var(--merah);background:var(--merah-bg)}
+.opt.dim{opacity:.55}
+.opt:disabled{cursor:default}
+#isian-wrap input{
+  width:100%;max-width:320px;padding:13px 16px;font-size:17px;font-weight:600;
+  border:2px solid var(--biru);border-radius:12px;outline:none;display:block;
+}
+#isian-wrap input:disabled{background:#f1f5f9;color:var(--abu)}
+#feedback{display:none;border-radius:14px;padding:16px 18px;margin-top:16px}
+#feedback.show{display:block}
+#feedback.benar{background:var(--hijau-bg);border:2px solid var(--hijau)}
+#feedback.salah{background:var(--merah-bg);border:2px solid var(--merah)}
+#feedback.timeout{background:#fef9c3;border:2px solid var(--kuning)}
+.verdict{font-weight:800;font-size:16px;margin-bottom:6px}
+#feedback.benar .verdict{color:var(--hijau)}
+#feedback.salah .verdict{color:var(--merah)}
+#feedback.timeout .verdict{color:#a16207}
+.kunci{font-size:14px;margin-bottom:10px}
+.bahas-box{background:#fff;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.65;white-space:pre-line}
+.bahas-box b{color:var(--biru)}
+.pr-nav{display:flex;gap:10px;flex-wrap:wrap}
+.pr-nav .btn{flex:1;justify-content:center;min-width:140px}
+.pr-nav .btn.cek{min-width:200px}
+
+/* ===== results ===== */
+.res-wrap{overflow-x:auto}
+table.res{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.res th,table.res td{padding:10px 12px;border-bottom:1.5px solid var(--garis);text-align:center}
+table.res th{background:#eef2ff;color:var(--biru);font-size:13px}
+table.res td:first-child,table.res th:first-child{text-align:left}
+table.res tr.total td{font-weight:800;background:#f8fafc}
+.pill-b{background:var(--hijau-bg);color:var(--hijau);border-radius:999px;padding:3px 10px;font-weight:700}
+.pill-s{background:var(--merah-bg);color:var(--merah);border-radius:999px;padding:3px 10px;font-weight:700}
+.pill-t{background:#f1f5f9;color:var(--abu);border-radius:999px;padding:3px 10px;font-weight:700}
+.res-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.res-actions .btn{flex:1;justify-content:center;min-width:200px}
+.res-emoji{font-size:40px;text-align:center;margin-bottom:4px}
+
+/* ===== toast ===== */
+#toast{
+  position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
+  background:#1e293b;color:#fff;padding:11px 20px;border-radius:12px;font-size:14px;
+  opacity:0;pointer-events:none;transition:all .25s;z-index:99;max-width:90vw;text-align:center;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:560px){
+  .qcard{padding:18px 16px}
+  #q-text{font-size:15px}
+  .opt{padding:11px 13px;font-size:14px}
+  .cover-card{padding:32px 24px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div id="page-cover" class="page active">
+  <div class="cover-card">
+    <div class="cover-emoji">🏅</div>
+    <h1 id="cover-title">Latihan Matematika</h1>
+    <p class="sub" id="cover-sub">Media latihan interaktif</p>
+    <div class="info" id="cover-info"></div>
+    <label for="nama">👤 Nama Siswa</label>
+    <input id="nama" type="text" placeholder="Tulis namamu di sini..." autocomplete="off">
+    <button class="btn primary" id="btn-mulai">Mulai Latihan ➜</button>
+  </div>
+</div>
+
+<!-- ============ PENGATURAN TUTOR ============ -->
+<div id="page-settings" class="page">
+  <div class="card">
+    <h2 class="head-title">⚙️ Pengaturan Tutor</h2>
+    <p class="hint">Atur <b>waktu hitung mundur per soal</b> (detik) untuk setiap bagian. Waktu berhenti otomatis ketika siswa menekan tombol <b>Cek Jawaban</b>. Jika waktu habis, soal terkunci dan masuk hitungan "tidak dijawab".</p>
+    <div class="preset-row" id="preset-row"></div>
+    <div id="set-rows"></div>
+    <div class="settings-actions">
+      <button class="btn ghost" id="btn-set-kembali">◀ Kembali</button>
+      <button class="btn primary" id="btn-simpan">Simpan &amp; Lanjut ➜</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MENU BAGIAN ============ -->
+<div id="page-menu" class="page">
+  <div class="card">
+    <h2 id="halo">Halo! 👋</h2>
+    <p class="hint">Pilih bagian latihan di bawah. Kamu bisa berpindah bagian kapan saja — jawaban yang sudah diperiksa tersimpan.</p>
+    <div class="menu-grid" id="menu-grid"></div>
+    <div class="menu-actions">
+      <button class="btn ghost" id="btn-ubah-waktu">⚙️ Ubah Waktu per Soal</button>
+      <button class="btn danger" id="btn-akhiri">🏁 Akhiri Latihan &amp; Lihat Hasil</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ LATIHAN ============ -->
+<div id="page-practice" class="page">
+  <div class="pr-topbar">
+    <button class="btn small ghost" id="btn-menu">◀ Menu</button>
+    <span class="title" id="pr-title"></span>
+    <span class="prog" id="pr-progress"></span>
+    <span id="timer">--:--</span>
+    <button class="btn small danger" id="btn-akhiri2">🏁 Akhiri</button>
+  </div>
+  <div class="qcard">
+    <div class="qhead">
+      <span class="badge-no" id="q-no">Soal 1</span>
+      <span class="badge-type" id="q-type"></span>
+      <span class="badge-status" id="q-status" style="display:none"></span>
+    </div>
+    <div id="q-text"></div>
+    <div class="qimg" id="q-img" style="display:none"></div>
+    <div id="q-opts"></div>
+    <div id="isian-wrap" style="display:none">
+      <label style="font-size:13px;color:var(--abu);font-weight:600;display:block;margin-bottom:6px">✏️ Tulis jawabanmu:</label>
+      <input id="q-input" type="text" placeholder="contoh: 125" autocomplete="off">
+    </div>
+    <div id="feedback">
+      <div class="verdict" id="verdict"></div>
+      <div class="kunci" id="kunci"></div>
+      <div class="bahas-box" id="bahas"></div>
+    </div>
+  </div>
+  <div class="pr-nav">
+    <button class="btn ghost" id="btn-prev">◀ Sebelumnya</button>
+    <button class="btn primary cek" id="btn-cek">✔ Cek Jawaban</button>
+    <button class="btn" id="btn-next">Berikutnya ▶</button>
+  </div>
+</div>
+
+<!-- ============ HASIL ============ -->
+<div id="page-results" class="page">
+  <div class="card">
+    <div class="res-emoji">📊</div>
+    <h2 class="head-title" style="text-align:center">Hasil Latihan</h2>
+    <p class="hint" style="text-align:center" id="res-name"></p>
+    <div class="res-wrap">
+      <table class="res">
+        <thead>
+          <tr>
+            <th>Bagian</th><th>✔ Benar</th><th>✘ Salah</th><th>— Tidak Dijawab</th>
+            <th>Total Waktu</th><th>Rata-rata / Soal</th><th>Skor</th>
+          </tr>
+        </thead>
+        <tbody id="res-body"></tbody>
+      </table>
+    </div>
+    <div class="res-actions">
+      <button class="btn ghost" id="btn-home">🏠 Kembali ke Menu</button>
+      <button class="btn primary" id="btn-ulang">🔁 Ulangi Latihan</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const SOAL = {
+ "meta": {
+  "title": "Latihan Matematika Kelas 4 SD — Paket 2",
+  "subtitle": "4 Materi: Bilangan Cacah, Pecahan, Bilangan Rasional, Pola"
+ },
+ "sections": [
+  {
+   "name": "Bilangan cacah",
+   "icon": "🔢",
+   "questions": [
+    {
+     "n": 1,
+     "type": "mc",
+     "text": "Lambang bilangan dari \"tujuh puluh empat ribu delapan ratus lima\" adalah ....",
+     "img": null,
+     "options": [
+      "A. 74.850",
+      "B. 74.805",
+      "C. 74.085",
+      "D. 70.485"
+     ],
+     "answer": "B",
+     "bahas": "Tujuh puluh empat ribu berarti 74.000, delapan ratus berarti 800, dan lima satuan berarti 5. Nilai tempat puluhan kosong sehingga ditulis dengan angka 0. Digabungkan menjadi 74.000 + 800 + 5 = 74.805. Jadi, jawabannya B."
+    },
+    {
+     "n": 2,
+     "type": "mc",
+     "text": "(Soal Cerita) Pada hari Minggu, jumlah pengunjung kebun binatang tercatat sebanyak 36.420 orang. Cara membaca bilangan yang menyatakan jumlah pengunjung tersebut adalah ....",
+     "img": null,
+     "options": [
+      "A. tiga puluh enam ribu empat ratus dua",
+      "B. tiga puluh enam ribu empat ratus dua puluh",
+      "C. tiga ratus enam puluh empat ribu dua puluh",
+      "D. tiga puluh enam ribu empat puluh dua"
+     ],
+     "answer": "B",
+     "bahas": "Bilangan 36.420 terdiri atas 3 puluh ribuan dan 6 ribuan yang dibaca tiga puluh enam ribu, lalu 4 ratusan (empat ratus), 2 puluhan (dua puluh), dan 0 satuan. Jadi, 36.420 dibaca tiga puluh enam ribu empat ratus dua puluh. Jawaban yang tepat adalah B."
+    },
+    {
+     "n": 3,
+     "type": "mc",
+     "text": "Pada bilangan 85.294, angka yang menempati nilai tempat puluh ribuan adalah ....",
+     "img": null,
+     "options": [
+      "A. 8",
+      "B. 5",
+      "C. 2",
+      "D. 9"
+     ],
+     "answer": "A",
+     "bahas": "Urutan nilai tempat 85.294 dari kiri ke kanan: 8 (puluh ribuan), 5 (ribuan), 2 (ratusan), 9 (puluhan), dan 4 (satuan). Angka yang menempati nilai tempat puluh ribuan adalah 8. Jawabannya A."
+    },
+    {
+     "n": 4,
+     "type": "mc",
+     "text": "(Soal Cerita) Ibu membeli sebuah mesin cuci seharga Rp92.500,00. Nilai angka 2 pada harga mesin cuci tersebut adalah ....",
+     "img": null,
+     "options": [
+      "A. 20.000",
+      "B. 2.000",
+      "C. 200",
+      "D. 20"
+     ],
+     "answer": "B",
+     "bahas": "Pada bilangan 92.500, angka 2 menempati nilai tempat ribuan. Nilai angka dihitung dengan mengalikan angka dengan nilai tempatnya: 2 × 1.000 = 2.000. Jawabannya B."
+    },
+    {
+     "n": 5,
+     "type": "mc",
+     "text": "Bentuk dekomposisi (uraian) yang tepat untuk bilangan 53.706 adalah ....",
+     "img": null,
+     "options": [
+      "A. 50.000 + 3.000 + 700 + 60",
+      "B. 50.000 + 3.000 + 70 + 6",
+      "C. 50.000 + 3.000 + 700 + 6",
+      "D. 5.000 + 300 + 70 + 6"
+     ],
+     "answer": "C",
+     "bahas": "Bilangan 53.706 terdiri atas 5 puluh ribuan, 3 ribuan, 7 ratusan, 0 puluhan, dan 6 satuan. Uraiannya adalah 50.000 + 3.000 + 700 + 0 + 6, dan karena nilai puluhannya 0 dapat ditulis ringkas menjadi 50.000 + 3.000 + 700 + 6. Jawabannya C."
+    },
+    {
+     "n": 6,
+     "type": "mc",
+     "text": "(Soal Cerita) Pak Budi memanen padi seberat 41.850 gram pada panen pertama dan 41.580 gram pada panen kedua. Tanda perbandingan yang tepat untuk membandingkan hasil panen pertama dan panen kedua adalah ....",
+     "img": null,
+     "options": [
+      "A. <",
+      "B. >",
+      "C. =",
+      "D. ≤"
+     ],
+     "answer": "B",
+     "bahas": "Bandingkan 41.850 dan 41.580 mulai dari nilai tempat terbesar. Angka puluh ribuan (4) dan ribuan (1) sama besar, tetapi pada ratusan angka 8 lebih besar daripada 5. Karena 8 > 5, maka 41.850 > 41.580. Jawabannya B."
+    },
+    {
+     "n": 7,
+     "type": "mc",
+     "text": "Perhatikan kelompok bilangan berikut: 64.210; 62.410; 64.120; 62.140. Urutan bilangan tersebut dari yang terkecil ke terbesar adalah ....",
+     "img": null,
+     "options": [
+      "A. 62.140; 62.410; 64.120; 64.210",
+      "B. 62.410; 62.140; 64.210; 64.120",
+      "C. 64.210; 64.120; 62.410; 62.140",
+      "D. 62.140; 64.120; 62.410; 64.210"
+     ],
+     "answer": "A",
+     "bahas": "Kelompokkan menurut angka ribuan: 62.140 dan 62.410 (62 ribuan), lalu 64.120 dan 64.210 (64 ribuan). Pada kelompok 62 ribuan, 62.140 < 62.410 karena ratusan 1 < 4. Pada kelompok 64 ribuan, 64.120 < 64.210 karena ratusan 1 < 2. Urutan dari terkecil ke terbesar: 62.140; 62.410; 64.120; 64.210, jadi jawabannya A."
+    },
+    {
+     "n": 8,
+     "type": "mc",
+     "text": "(Soal Cerita) Perpustakaan daerah mencatat jumlah buku yang dipinjam selama empat bulan sebagai berikut: Januari sebanyak 18.450 buku, Februari sebanyak 19.120 buku, Maret sebanyak 18.900 buku, dan April sebanyak 19.050 buku. Bulan dengan peminjaman buku paling sedikit adalah ....",
+     "img": null,
+     "options": [
+      "A. Januari",
+      "B. Februari",
+      "C. Maret",
+      "D. April"
+     ],
+     "answer": "A",
+     "bahas": "Urutan jumlah peminjaman dari paling sedikit ke paling banyak: Januari 18.450, Maret 18.900, April 19.050, dan Februari 19.120. Paling sedikit adalah 18.450, yaitu bulan Januari. Jawabannya A."
+    },
+    {
+     "n": 9,
+     "type": "mc",
+     "text": "Aku adalah sebuah bilangan 5 angka. Angka puluh ribuanku adalah 4, angka ribuanku adalah 9, angka ratusanku adalah 0, angka puluhanku adalah 3, dan angka satuanku adalah 7. Bilangan berapakah aku?",
+     "img": null,
+     "options": [
+      "A. 49.307",
+      "B. 49.037",
+      "C. 40.937",
+      "D. 94.037"
+     ],
+     "answer": "B",
+     "bahas": "Susun angka sesuai nilai tempatnya: 40.000 + 9.000 + 0 + 30 + 7 = 49.037. Angka 0 pada ratusan ditulis di tengah sehingga bilangannya 49.037. Jawabannya B."
+    },
+    {
+     "n": 10,
+     "type": "mc",
+     "text": "(Soal Cerita) Rina menabung uang pecahan di celengannya. Setelah dibuka, terdapat 6 lembar uang sepuluh ribuan, 3 lembar uang seribuan, 8 keping uang seratusan, dan 5 keping uang puluhan. Jumlah seluruh uang tabungan Rina adalah ....",
+     "img": null,
+     "options": [
+      "A. Rp63.805,00",
+      "B. Rp63.580,00",
+      "C. Rp63.850,00",
+      "D. Rp68.350,00"
+     ],
+     "answer": "C",
+     "bahas": "Hitung nilai setiap pecahan uang: 6 × 10.000 = 60.000, 3 × 1.000 = 3.000, 8 × 100 = 800, dan 5 × 10 = 50. Jumlahkan semuanya: 60.000 + 3.000 + 800 + 50 = 63.850. Jadi, tabungan Rina Rp63.850,00 (jawaban C)."
+    },
+    {
+     "n": 11,
+     "type": "isian",
+     "text": "Perhatikan bilangan 47.629. Manakah pernyataan di bawah ini yang benar mengenai bilangan tersebut? (Pilih semua pernyataan yang benar)\n\nPernyataan:\nA. Angka 4 menempati nilai tempat puluh ribuan dengan nilai angka 40.000.\nB. Angka 6 menempati nilai tempat puluhan dengan nilai angka 60.\nC. Angka 7 menempati nilai tempat ribuan dengan nilai angka 7.000.\nD. Angka 2 memiliki nilai angka 200.\n\nTulis huruf semua pernyataan yang benar (tanpa spasi atau koma, contoh: AC).",
+     "img": null,
+     "options": [],
+     "answer": "AC",
+     "bahas": "Pernyataan yang benar: A dan C. Pada 47.629, angka 4 menempati puluhan ribuan sehingga bernilai 40.000 (A benar), dan angka 7 menempati ribuan sehingga bernilai 7.000 (C benar). Pernyataan B salah karena angka 6 menempati ratusan (600), bukan puluhan. Pernyataan D salah karena angka 2 menempati puluhan (20), bukan ratusan. Jawabannya A dan C."
+    },
+    {
+     "n": 12,
+     "type": "isian",
+     "text": "(Soal Cerita) Seorang pedagang buah mengirim hasil panen ke empat kota berbeda. Berat buah yang dikirim: Kota Melati 28.450 gram, Kota Anggrek 31.200 gram, Kota Mawar 28.900 gram, dan Kota Kenanga 30.750 gram. Berdasarkan data tersebut, manakah pernyataan yang benar? (Pilih semua pernyataan yang benar)\n\nPernyataan:\nA. Pengiriman buah ke Kota Melati lebih berat daripada ke Kota Mawar.\nB. Kota Anggrek menerima pengiriman buah paling berat.\nC. Urutan kota dari pengiriman paling ringan ke paling berat adalah Melati, Mawar, Kenanga, Anggrek.\nD. Pengiriman ke Kota Kenanga lebih ringan daripada ke Kota Mawar.\n\nTulis huruf semua pernyataan yang benar (tanpa spasi atau koma, contoh: AC).",
+     "img": null,
+     "options": [],
+     "answer": "BC",
+     "bahas": "Pernyataan yang benar: B dan C. Urutan berat buah dari paling ringan ke paling berat: Melati 28.450, Mawar 28.900, Kenanga 30.750, dan Anggrek 31.200 gram. Kota Anggrek menerima kiriman paling berat (B benar) dan urutan pada pernyataan C benar. Pernyataan A salah karena 28.450 < 28.900, dan pernyataan D salah karena 30.750 > 28.900. Jawabannya B dan C."
+    },
+    {
+     "n": 13,
+     "type": "isian",
+     "text": "Pilihlah dua bentuk dekomposisi bilangan yang bernilai sama dengan 82.450!\n\nPernyataan:\nA. 8 puluh ribuan + 2 ribuan + 4 ratusan + 5 puluhan\nB. 80.000 + 2.000 + 400 + 5\nC. 80.000 + 2.000 + 400 + 50\nD. 8 puluh ribuan + 2 ratusan + 4 puluhan + 5 satuan\n\nTulis huruf semua pernyataan yang benar (tanpa spasi atau koma, contoh: AC).",
+     "img": null,
+     "options": [],
+     "answer": "AC",
+     "bahas": "Pernyataan yang benar: A dan C. Bilangan 82.450 terdiri atas 8 puluh ribuan, 2 ribuan, 4 ratusan, dan 5 puluhan, sehingga pernyataan A benar. Bentuk penjumlahan nilai angkanya adalah 80.000 + 2.000 + 400 + 50, jadi pernyataan C benar. Pernyataan B salah karena 5 puluhan ditulis hanya 5, dan pernyataan D salah karena menempatkan 2 sebagai ratusan. Jawabannya A dan C."
+    },
+    {
+     "n": 14,
+     "type": "isian",
+     "text": "(Soal Cerita) Diberikan lima buah kartu angka bertuliskan angka 2, 5, 0, 8, dan 3. Andi menyusun kelima kartu tersebut menjadi sebuah bilangan cacah puluhan ribu. Manakah pernyataan yang benar mengenai bilangan yang dapat disusun Andi? (Pilih semua pernyataan yang benar)\n\nPernyataan:\nA. Bilangan terbesar yang dapat disusun Andi adalah 85.320.\nB. Bilangan terkecil 5 angka yang dapat disusun Andi adalah 02.358.\nC. Bilangan terkecil 5 angka yang dapat disusun Andi adalah 20.358.\nD. Bilangan 53.820 lebih besar daripada bilangan 58.320.\n\nTulis huruf semua pernyataan yang benar (tanpa spasi atau koma, contoh: AC).",
+     "img": null,
+     "options": [],
+     "answer": "AC",
+     "bahas": "Pernyataan yang benar: A dan C. Bilangan terbesar disusun dari angka terbesar ke terkecil: 8, 5, 3, 2, 0 menjadi 85.320 (A benar). Untuk bilangan terkecil 5 angka, angka 0 tidak boleh di depan sehingga disusun mulai dari 2 menjadi 20.358; pernyataan C benar dan B salah. Pernyataan D salah karena 53.820 < 58.320. Jawabannya A dan C."
+    },
+    {
+     "n": 15,
+     "type": "isian",
+     "text": "(Soal Cerita) Jarak rumah Edo ke sekolah adalah 14.650 meter, sedangkan jarak rumah Siti ke sekolah adalah 14.560 meter. Manakah pernyataan yang tepat tentang jarak rumah mereka? (Pilih semua pernyataan yang benar)\n\nPernyataan:\nA. Rumah Edo lebih jauh dari sekolah dibandingkan rumah Siti.\nB. Perbandingan yang benar adalah 14.650 < 14.560.\nC. Angka ratusan pada jarak rumah Edo lebih besar daripada angka ratusan pada jarak rumah Siti.\nD. Jarak rumah Siti dibaca \"empat belas ribu enam ratus lima puluh meter\".\n\nTulis huruf semua pernyataan yang benar (tanpa spasi atau koma, contoh: AC).",
+     "img": null,
+     "options": [],
+     "answer": "AC",
+     "bahas": "Pernyataan yang benar: A dan C. Bandingkan 14.650 dan 14.560: puluhan ribuan dan ribuannya sama, pada ratusan angka 6 > 5 sehingga rumah Edo lebih jauh (A benar, dan B salah karena tandanya terbalik). Pernyataan C benar karena angka ratusan Edo (6) lebih besar daripada angka ratusan Siti (5). Pernyataan D salah karena 14.560 dibaca empat belas ribu lima ratus enam puluh meter. Jawabannya A dan C."
+    },
+    {
+     "n": 16,
+     "type": "isian",
+     "text": "Nama bilangan dari 90.417 adalah ....",
+     "img": null,
+     "answer": "sembilan puluh ribu empat ratus tujuh belas",
+     "bahas": "Bilangan 90.417 memiliki 9 pada nilai tempat puluhan ribuan dan 0 pada nilai tempat ribuan, sehingga dibaca sembilan puluh ribu. Lanjutkan dengan 4 ratusan (empat ratus) serta 1 puluhan dan 7 satuan (tujuh belas). Jadi, nama bilangannya adalah sembilan puluh ribu empat ratus tujuh belas."
+    },
+    {
+     "n": 17,
+     "type": "isian",
+     "text": "(Soal Cerita) Seorang peternak ayam menghasilkan 67.340 butir telur dalam satu bulan. Selisih nilai angka 6 dan nilai angka 3 pada bilangan tersebut adalah ....",
+     "img": null,
+     "answer": "59700",
+     "bahas": "Pada 67.340, angka 6 menempati nilai tempat puluhan ribuan sehingga nilai angkanya 6 × 10.000 = 60.000. Angka 3 menempati nilai tempat ratusan sehingga nilainya 3 × 100 = 300. Selisihnya adalah 60.000 − 300 = 59.700."
+    },
+    {
+     "n": 18,
+     "type": "isian",
+     "text": "Lengkapilah titik-titik pada bentuk dekomposisi bilangan berikut:\n75.928 = 70.000 + ............ + 900 + 20 + 8",
+     "img": null,
+     "answer": "5000",
+     "bahas": "Bagian yang hilang berada pada nilai tempat ribuan bilangan 75.928, yaitu angka 5. Nilai angka 5 pada tempat ribuan adalah 5 × 1.000 = 5.000. Jadi, 75.928 = 70.000 + 5.000 + 900 + 20 + 8."
+    },
+    {
+     "n": 19,
+     "type": "isian",
+     "text": "(Soal Cerita) Dalam lomba jalan sehat, peserta mendapatkan nomor dada puluhan ribu. Nomor dada empat peserta terakhir adalah 52.310, 51.980, 52.130, dan 51.890. Urutan nomor dada dari yang terbesar ke terkecil adalah ....",
+     "img": null,
+     "answer": "52.310; 52.130; 51.980; 51.890",
+     "bahas": "Kelompokkan berdasarkan ribuan: 52.310 dan 52.130 (52 ribuan) lebih besar daripada 51.980 dan 51.890 (51 ribuan). Pada kelompok 52 ribuan, 52.310 > 52.130 karena ratusan 3 > 1. Pada kelompok 51 ribuan, 51.980 > 51.890 karena ratusan 9 > 8. Urutan dari terbesar ke terkecil: 52.310; 52.130; 51.980; 51.890."
+    },
+    {
+     "n": 20,
+     "type": "isian",
+     "text": "Bandingkan kedua bilangan berikut dengan menuliskan tanda <, >, atau = pada titik-titik di bawah ini:\n39.408 ............ 39.480",
+     "img": null,
+     "answer": "<",
+     "bahas": "Bandingkan dari nilai tempat terbesar: puluhan ribuan (3), ribuan (9), dan ratusan (4) sama besar. Pada nilai tempat puluhan, 39.408 memiliki 0 sedangkan 39.480 memiliki 8. Karena 0 < 8, maka 39.408 < 39.480."
+    }
+   ]
+  },
+  {
+   "name": "Pecahan",
+   "icon": "🍕",
+   "questions": [
+    {
+     "n": 1,
+     "type": "mc",
+     "text": "Perhatikan gambar persegi panjang berikut! Nilai pecahan yang ditunjukkan oleh bagian yang diarsir adalah ....",
+     "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 152 64\" width=\"152\" height=\"64\"><rect x=\"8\" y=\"8\" width=\"34\" height=\"24\" fill=\"#34d399\" stroke=\"#059669\"/><rect x=\"42\" y=\"8\" width=\"34\" height=\"24\" fill=\"#34d399\" stroke=\"#059669\"/><rect x=\"76\" y=\"8\" width=\"34\" height=\"24\" fill=\"#34d399\" stroke=\"#059669\"/><rect x=\"110\" y=\"8\" width=\"34\" height=\"24\" fill=\"#ffffff\" stroke=\"#64748b\"/><rect x=\"8\" y=\"32\" width=\"34\" height=\"24\" fill=\"#34d399\" stroke=\"#059669\"/><rect x=\"42\" y=\"32\" width=\"34\" height=\"24\" fill=\"#34d399\" stroke=\"#059669\"/><rect x=\"76\" y=\"32\" width=\"34\" height=\"24\" fill=\"#ffffff\" stroke=\"#64748b\"/><rect x=\"110\" y=\"32\" width=\"34\" height=\"24\" fill=\"#ffffff\" stroke=\"#64748b\"/></svg>",
+     "options": [
+      "A. 3/8",
+      "B. 5/8",
+      "C. 5/3",
+      "D. 3/5"
+     ],
+     "answer": "B",
+     "bahas": "Persegi panjang dibagi menjadi 8 kotak sama besar, sehingga penyebutnya 8. Kotak yang diarsir hijau ada 5, sehingga pembilangnya 5. Jadi, pecahan bagian yang diarsir adalah 5/8 (jawaban B)."
+    },
+    {
+     "n": 2,
+     "type": "mc",
+     "text": "(Soal Cerita) Ibu memotong sebuah martabak manis berbentuk lingkaran menjadi 6 bagian sama besar. Adik memakan bagian martabak seperti ditunjukkan oleh bagian yang diarsir pada gambar di bawah ini. Bentuk pecahan martabak yang dimakan adik adalah ....",
+     "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 90\" width=\"90\" height=\"90\"><circle cx=\"45\" cy=\"45\" r=\"32\" fill=\"#ffffff\" stroke=\"#334155\"/><path d=\"M45 45 L45.00 13.00 A32 32 0 0 1 72.71 29.00 Z\" fill=\"#f59e0b\" stroke=\"#b45309\"/><path d=\"M45 45 L72.71 29.00 A32 32 0 0 1 72.71 61.00 Z\" fill=\"#f59e0b\" stroke=\"#b45309\"/><line x1=\"45\" y1=\"45\" x2=\"45.00\" y2=\"13.00\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"45\" y1=\"45\" x2=\"72.71\" y2=\"29.00\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"45\" y1=\"45\" x2=\"72.71\" y2=\"61.00\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"45\" y1=\"45\" x2=\"45.00\" y2=\"77.00\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"45\" y1=\"45\" x2=\"17.29\" y2=\"61.00\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"45\" y1=\"45\" x2=\"17.29\" y2=\"29.00\" stroke=\"#334155\" stroke-width=\"1.2\"/><circle cx=\"45\" cy=\"45\" r=\"32\" fill=\"none\" stroke=\"#334155\"/></svg>",
+     "options": [
+      "A. 2/4",
+      "B. 4/6",
+      "C. 2/6",
+      "D. 1/6"
+     ],
+     "answer": "C",
+     "bahas": "Lingkaran martabak terbagi menjadi 6 juring sama besar, sehingga penyebutnya 6. Juring yang diarsir (dimakan adik) berjumlah 2, sehingga pembilangnya 2. Bentuk pecahannya adalah 2/6 (jawaban C)."
+    },
+    {
+     "n": 3,
+     "type": "mc",
+     "text": "(Soal Cerita) Di dalam sebuah keranjang terdapat 12 buah jeruk. Sebanyak 5 buah jeruk diberikan kepada nenek. Bentuk pecahan yang menyatakan banyaknya jeruk yang diberikan kepada nenek dari seluruh jeruk mula-mula adalah ....",
+     "img": null,
+     "options": [
+      "A. 5/7",
+      "B. 7/12",
+      "C. 5/12",
+      "D. 12/5"
+     ],
+     "answer": "C",
+     "bahas": "Banyak jeruk yang diberikan kepada nenek adalah 5 (pembilang), dan jumlah seluruh jeruk mula-mula adalah 12 (penyebut). Bentuk pecahannya adalah 5/12 (jawaban C)."
+    },
+    {
+     "n": 4,
+     "type": "mc",
+     "text": "Perhatikan dua gambar pita pecahan berikut! Kedua pita tersebut menunjukkan pecahan senilai, yaitu ....",
+     "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 88\" width=\"256\" height=\"88\"><text x=\"8\" y=\"12\" font-family=\"Arial, sans-serif\" font-size=\"12\" fill=\"#334155\" font-weight=\"bold\" text-anchor=\"start\">Pita A</text><rect x=\"8\" y=\"18\" width=\"40\" height=\"22\" fill=\"#34d399\" stroke=\"#059669\"/><rect x=\"48\" y=\"18\" width=\"40\" height=\"22\" fill=\"#ffffff\" stroke=\"#475569\"/><rect x=\"88\" y=\"18\" width=\"40\" height=\"22\" fill=\"#ffffff\" stroke=\"#475569\"/><text x=\"8\" y=\"52\" font-family=\"Arial, sans-serif\" font-size=\"12\" fill=\"#334155\" font-weight=\"bold\" text-anchor=\"start\">Pita B</text><rect x=\"8\" y=\"58\" width=\"40\" height=\"22\" fill=\"#34d399\" stroke=\"#059669\"/><rect x=\"48\" y=\"58\" width=\"40\" height=\"22\" fill=\"#34d399\" stroke=\"#059669\"/><rect x=\"88\" y=\"58\" width=\"40\" height=\"22\" fill=\"#ffffff\" stroke=\"#475569\"/><rect x=\"128\" y=\"58\" width=\"40\" height=\"22\" fill=\"#ffffff\" stroke=\"#475569\"/><rect x=\"168\" y=\"58\" width=\"40\" height=\"22\" fill=\"#ffffff\" stroke=\"#475569\"/><rect x=\"208\" y=\"58\" width=\"40\" height=\"22\" fill=\"#ffffff\" stroke=\"#475569\"/></svg>",
+     "options": [
+      "A. 1/3 = 2/6",
+      "B. 2/3 = 4/6",
+      "C. 1/2 = 2/4",
+      "D. 1/3 = 3/6"
+     ],
+     "answer": "A",
+     "bahas": "Pita A dibagi menjadi 3 bagian sama besar dengan 1 bagian diarsir, jadi menunjukkan 1/3. Pita B yang panjangnya sama dibagi menjadi 6 bagian sama besar dengan 2 bagian diarsir, jadi menunjukkan 2/6. Daerah arsiran keduanya sama besar, sehingga 1/3 = 2/6 (jawaban A)."
+    },
+    {
+     "n": 5,
+     "type": "mc",
+     "text": "Pecahan yang senilai dengan 3/4 adalah ....",
+     "img": null,
+     "options": [
+      "A. 6/12",
+      "B. 9/12",
+      "C. 4/8",
+      "D. 6/16"
+     ],
+     "answer": "B",
+     "bahas": "Pecahan senilai diperoleh dengan mengalikan pembilang dan penyebut dengan bilangan yang sama. Kalikan 3/4 dengan 3/3: 3 × 3 = 9 dan 4 × 3 = 12, diperoleh 9/12. Jadi, pecahan yang senilai dengan 3/4 adalah 9/12 (jawaban B)."
+    },
+    {
+     "n": 6,
+     "type": "mc",
+     "text": "Di antara pecahan-pecahan berikut, manakah yang tidak senilai dengan 2/5?",
+     "img": null,
+     "options": [
+      "A. 4/10",
+      "B. 6/15",
+      "C. 8/25",
+      "D. 10/25"
+     ],
+     "answer": "C",
+     "bahas": "Pecahan senilai dengan 2/5 antara lain 4/10 (dikali 2), 6/15 (dikali 3), dan 10/25 (dikali 5). Pecahan 8/25 tidak senilai karena 8/25 = 0,32 sedangkan 2/5 = 0,40. Jawabannya C."
+    },
+    {
+     "n": 7,
+     "type": "mc",
+     "text": "(Soal Cerita) Siti membawa bekal roti yang dipotong menjadi 8 bagian sama besar dan memakan 4 bagian. Sementara itu, Dayu membawa roti berukuran sama yang dipotong menjadi 2 bagian sama besar. Agar jumlah roti yang dimakan Dayu senilai dengan roti yang dimakan Siti, Dayu harus memakan sebanyak ....",
+     "img": null,
+     "options": [
+      "A. 1 bagian (1/2)",
+      "B. 2 bagian (2/2)",
+      "C. 4 bagian (4/2)",
+      "D. 1 bagian (1/4)"
+     ],
+     "answer": "A",
+     "bahas": "Siti memakan 4/8 bagian roti. Sederhanakan 4/8 dengan membagi pembilang dan penyebutnya dengan 4, diperoleh 1/2. Jadi, Dayu harus memakan 1 bagian dari 2 potongan, yaitu 1/2 bagian (jawaban A)."
+    },
+    {
+     "n": 8,
+     "type": "mc",
+     "text": "Hasil dari 3/9 + 4/9 adalah ....",
+     "img": null,
+     "options": [
+      "A. 7/18",
+      "B. 7/9",
+      "C. 1/9",
+      "D. 12/9"
+     ],
+     "answer": "B",
+     "bahas": "Penyebut kedua pecahan sudah sama, yaitu 9. Jumlahkan pembilangnya saja: 3 + 4 = 7, sehingga 3/9 + 4/9 = 7/9. Jawabannya B."
+    },
+    {
+     "n": 9,
+     "type": "mc",
+     "text": "(Soal Cerita) Beni memiliki pita sepanjang 2/7 meter. Kemudian, kakak memberinya lagi pita sepanjang 3/7 meter. Panjang pita Beni seluruhnya sekarang adalah ....",
+     "img": null,
+     "options": [
+      "A. 5/14 meter",
+      "B. 6/7 meter",
+      "C. 5/7 meter",
+      "D. 1/7 meter"
+     ],
+     "answer": "C",
+     "bahas": "Kedua pita memiliki penyebut yang sama, yaitu 7. Jumlahkan pembilangnya: 2 + 3 = 5, sehingga 2/7 + 3/7 = 5/7. Panjang pita Beni seluruhnya adalah 5/7 meter (jawaban C)."
+    },
+    {
+     "n": 10,
+     "type": "mc",
+     "text": "(Soal Cerita) Ibu membeli 7/8 kg tepung terigu. Sebanyak 3/8 kg tepung terigu digunakan untuk membuat kue bolu. Sisa tepung terigu ibu sekarang adalah ....",
+     "img": null,
+     "options": [
+      "A. 4/8 kg",
+      "B. 10/8 kg",
+      "C. 4/16 kg",
+      "D. 3/8 kg"
+     ],
+     "answer": "A",
+     "bahas": "Sisa tepung = 7/8 − 3/8. Karena penyebutnya sama, kurangkan pembilangnya saja: 7 − 3 = 4, sehingga hasilnya 4/8 kg. Jawabannya A."
+    },
+    {
+     "n": 11,
+     "type": "isian",
+     "text": "Perhatikan gambar lingkaran di bawah ini! Manakah pernyataan yang benar sesuai dengan gambar tersebut? (Pilih semua pernyataan yang benar)\n\nPernyataan:\nA. Bagian yang diarsir menunjukkan pecahan 4/8.\nB. Bagian yang tidak diarsir menunjukkan pecahan 4/4.\nC. Bagian yang diarsir senilai dengan setengah (1/2) lingkaran.\nD. Angka 8 pada pecahan tersebut berperan sebagai pembilang.\n\nTulis huruf semua pernyataan yang benar (tanpa spasi atau koma, contoh: AC).",
+     "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 90 90\" width=\"90\" height=\"90\"><circle cx=\"45\" cy=\"45\" r=\"32\" fill=\"#ffffff\" stroke=\"#334155\"/><path d=\"M45 45 L45.00 13.00 A32 32 0 0 1 67.63 22.37 Z\" fill=\"#34d399\" stroke=\"#059669\"/><path d=\"M45 45 L67.63 22.37 A32 32 0 0 1 77.00 45.00 Z\" fill=\"#34d399\" stroke=\"#059669\"/><path d=\"M45 45 L77.00 45.00 A32 32 0 0 1 67.63 67.63 Z\" fill=\"#34d399\" stroke=\"#059669\"/><path d=\"M45 45 L67.63 67.63 A32 32 0 0 1 45.00 77.00 Z\" fill=\"#34d399\" stroke=\"#059669\"/><line x1=\"45\" y1=\"45\" x2=\"45.00\" y2=\"13.00\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"45\" y1=\"45\" x2=\"67.63\" y2=\"22.37\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"45\" y1=\"45\" x2=\"77.00\" y2=\"45.00\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"45\" y1=\"45\" x2=\"67.63\" y2=\"67.63\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"45\" y1=\"45\" x2=\"45.00\" y2=\"77.00\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"45\" y1=\"45\" x2=\"22.37\" y2=\"67.63\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"45\" y1=\"45\" x2=\"13.00\" y2=\"45.00\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"45\" y1=\"45\" x2=\"22.37\" y2=\"22.37\" stroke=\"#334155\" stroke-width=\"1.2\"/><circle cx=\"45\" cy=\"45\" r=\"32\" fill=\"none\" stroke=\"#334155\"/></svg>",
+     "options": [],
+     "answer": "AC",
+     "bahas": "Pernyataan yang benar: A dan C. Lingkaran terbagi menjadi 8 bagian sama besar dan 4 bagian diarsir, sehingga bagian diarsir adalah 4/8 (A benar). 4/8 senilai dengan 1/2 karena 4/8 = 0,5 (C benar). Pernyataan B salah karena bagian yang tidak diarsir juga 4/8, dan pernyataan D salah karena angka 8 berperan sebagai penyebut. Jawabannya A dan C."
+    },
+    {
+     "n": 12,
+     "type": "isian",
+     "text": "Pilihlah pasangan pecahan di bawah ini yang merupakan pecahan senilai! (Pilih semua jawaban yang benar)\n\nPernyataan:\nA. 1/4 dan 3/12\nB. 2/3 dan 4/9\nC. 3/5 dan 6/10\nD. 5/6 dan 10/18\n\nTulis huruf semua pernyataan yang benar (tanpa spasi atau koma, contoh: AC).",
+     "img": null,
+     "options": [],
+     "answer": "AC",
+     "bahas": "Pernyataan yang benar: A dan C. Periksa setiap pasangan: 1/4 × 3/3 = 3/12 (A senilai), 2/3 = 0,67 sedangkan 4/9 = 0,44 (B tidak senilai), 3/5 × 2/2 = 6/10 (C senilai), dan 5/6 = 0,83 sedangkan 10/18 = 0,56 (D tidak senilai). Pasangan pecahan senilai adalah A dan C."
+    },
+    {
+     "n": 13,
+     "type": "isian",
+     "text": "(Soal Cerita) Ayah memanen semangka. Sebanyak 2/6 bagian dibagikan kepada tetangga, dan 1/3 bagian dimakan bersama keluarga. Manakah pernyataan yang tepat berdasarkan cerita tersebut? (Pilih semua pernyataan yang benar)\n\nPernyataan:\nA. Bagian semangka untuk tetangga senilai dengan bagian untuk keluarga.\nB. Pecahan 2/6 dan 1/3 merupakan pecahan tidak senilai.\nC. Jumlah keseluruhan bagian semangka yang dibagikan dan dimakan adalah 4/6 bagian.\nD. Jika semangka dipotong menjadi 6 bagian, keluarga memakan 1 bagian saja.\n\nTulis huruf semua pernyataan yang benar (tanpa spasi atau koma, contoh: AC).",
+     "img": null,
+     "options": [],
+     "answer": "AC",
+     "bahas": "Pernyataan yang benar: A dan C. Pecahan 1/3 senilai dengan 2/6 karena 1/3 × 2/2 = 2/6, jadi bagian tetangga senilai dengan bagian keluarga (A benar) dan pernyataan B salah. Jumlah keseluruhan bagian yang dibagikan dan dimakan adalah 2/6 + 2/6 = 4/6 bagian (C benar). Pernyataan D salah karena jika dipotong menjadi 6 bagian, keluarga memakan 2 bagian (1/3 = 2/6). Jawabannya A dan C."
+    },
+    {
+     "n": 14,
+     "type": "isian",
+     "text": "(Soal Cerita) Dalam sebuah botol terdapat 9/10 liter air minum. Pada pagi hari Andi meminum 3/10 liter, dan pada siang hari ia meminum lagi 4/10 liter. Pernyataan manakah yang benar? (Pilih semua pernyataan yang benar)\n\nPernyataan:\nA. Total air yang diminum Andi dari pagi hingga siang adalah 7/10 liter.\nB. Sisa air di dalam botol Andi sekarang adalah 2/10 liter.\nC. Sisa air di dalam botol Andi senilai dengan 1/5 liter.\nD. Total air yang diminum Andi adalah 7/20 liter.\n\nTulis huruf semua pernyataan yang benar (tanpa spasi atau koma, contoh: AC).",
+     "img": null,
+     "options": [],
+     "answer": "ABC",
+     "bahas": "Pernyataan yang benar: A dan B dan C. Total air yang diminum adalah 3/10 + 4/10 = 7/10 liter (A benar). Sisa air di botol adalah 9/10 − 7/10 = 2/10 liter (B benar), dan 2/10 senilai dengan 1/5 karena 2 dan 10 sama-sama dibagi 2 (C benar). Pernyataan D salah karena penyebut tidak ikut dijumlahkan menjadi 20. Jawabannya A, B, dan C."
+    },
+    {
+     "n": 15,
+     "type": "isian",
+     "text": "Perhatikan operasi hitung pecahan di bawah ini! Berilah tanda centang pada operasi hitung yang memiliki hasil benar. (Pilih semua jawaban yang benar)\n\nPernyataan:\nA. 5/11 + 4/11 = 9/11\nB. 8/9 − 5/9 = 3/9\nC. 1/2 + 1/4 = 2/6\nD. 6/7 − 2/7 = 4/0\n\nTulis huruf semua pernyataan yang benar (tanpa spasi atau koma, contoh: AC).",
+     "img": null,
+     "options": [],
+     "answer": "AB",
+     "bahas": "Pernyataan yang benar: A dan B. Operasi dengan penyebut sama cukup menjumlahkan atau mengurangkan pembilangnya: 5/11 + 4/11 = 9/11 (A benar) dan 8/9 − 5/9 = 3/9 (B benar). Pernyataan C salah karena 1/2 + 1/4 = 3/4, bukan 2/6. Pernyataan D salah karena 6/7 − 2/7 = 4/7, bukan 4/0. Jawabannya A dan B."
+    },
+    {
+     "n": 16,
+     "type": "isian",
+     "text": "Perhatikan gambar kotak berpetak berikut! Nilai pecahan yang menyatakan bagian berwarna kuning adalah ....",
+     "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 166 64\" width=\"166\" height=\"64\"><rect x=\"8\" y=\"8\" width=\"30\" height=\"24\" fill=\"#fbbf24\" stroke=\"#d97706\"/><rect x=\"38\" y=\"8\" width=\"30\" height=\"24\" fill=\"#fbbf24\" stroke=\"#d97706\"/><rect x=\"68\" y=\"8\" width=\"30\" height=\"24\" fill=\"#ffffff\" stroke=\"#64748b\"/><rect x=\"98\" y=\"8\" width=\"30\" height=\"24\" fill=\"#ffffff\" stroke=\"#64748b\"/><rect x=\"128\" y=\"8\" width=\"30\" height=\"24\" fill=\"#ffffff\" stroke=\"#64748b\"/><rect x=\"8\" y=\"32\" width=\"30\" height=\"24\" fill=\"#fbbf24\" stroke=\"#d97706\"/><rect x=\"38\" y=\"32\" width=\"30\" height=\"24\" fill=\"#fbbf24\" stroke=\"#d97706\"/><rect x=\"68\" y=\"32\" width=\"30\" height=\"24\" fill=\"#fbbf24\" stroke=\"#d97706\"/><rect x=\"98\" y=\"32\" width=\"30\" height=\"24\" fill=\"#ffffff\" stroke=\"#64748b\"/><rect x=\"128\" y=\"32\" width=\"30\" height=\"24\" fill=\"#ffffff\" stroke=\"#64748b\"/></svg>",
+     "answer": "5/10",
+     "bahas": "Kotak berpetak terdiri atas 10 kotak sama besar, sehingga penyebutnya 10. Kotak yang berwarna kuning ada 5, sehingga pembilangnya 5. Pecahannya adalah 5/10, yang juga senilai dengan 1/2."
+    },
+    {
+     "n": 17,
+     "type": "isian",
+     "text": "(Soal Cerita) Di kelas 4 terdapat 25 siswa. Pada hari hujan, sebanyak 4 siswa tidak masuk sekolah karena sakit. Bentuk pecahan yang menyatakan banyaknya siswa yang masuk sekolah dari seluruh siswa kelas 4 adalah ....",
+     "img": null,
+     "answer": "21/25",
+     "bahas": "Banyak siswa yang masuk sekolah adalah 25 − 4 = 21 orang, dari seluruhnya 25 siswa. Pecahan yang menyatakan banyaknya siswa yang masuk adalah 21/25."
+    },
+    {
+     "n": 18,
+     "type": "isian",
+     "text": "Lengkapilah bilangan yang tepat pada titik-titik berikut agar menjadi pecahan senilai:\n4/7 = 12/....",
+     "img": null,
+     "answer": "21",
+     "bahas": "Pembilang 4 menjadi 12 karena dikalikan 3 (4 × 3 = 12). Agar senilai, penyebut juga harus dikalikan 3: 7 × 3 = 21. Jadi, 4/7 = 12/21."
+    },
+    {
+     "n": 19,
+     "type": "isian",
+     "text": "(Soal Cerita) Pak Tani mencangkul sawahnya. Hari pertama ia menyelesaikan 2/6 bagian sawah, dan hari kedua ia menyelesaikan 3/6 bagian sawah. Jumlah bagian sawah yang sudah dicangkul Pak Tani selama dua hari adalah ....",
+     "img": null,
+     "answer": "5/6",
+     "bahas": "Kedua pecahan memiliki penyebut yang sama, yaitu 6. Jumlahkan pembilangnya: 2 + 3 = 5, sehingga 2/6 + 3/6 = 5/6. Sawah yang sudah dicangkul selama dua hari adalah 5/6 bagian."
+    },
+    {
+     "n": 20,
+     "type": "isian",
+     "text": "(Soal Cerita) Lani memiliki 1 loyang pizza utuh yang dipotong menjadi 8 bagian sama besar. Jika Lani memberikan 3/8 bagian pizza kepada temannya, maka sisa pizza milik Lani sekarang adalah .... bagian.",
+     "img": null,
+     "answer": "5/8",
+     "bahas": "Satu loyang pizza utuh yang dipotong menjadi 8 bagian sama dengan 8/8. Sisa pizza = 8/8 − 3/8 = 5/8 bagian."
+    }
+   ]
+  },
+  {
+   "name": "Bilangan rasional",
+   "icon": "⚖️",
+   "questions": [
+    {
+     "n": 1,
+     "type": "mc",
+     "text": "Bentuk pecahan desimal dari 3/4 adalah ....",
+     "img": null,
+     "options": [
+      "A. 0,34",
+      "B. 0,75",
+      "C. 0,25",
+      "D. 3,4"
+     ],
+     "answer": "B",
+     "bahas": "Ubah penyebut 4 menjadi 100 dengan mengalikan pembilang dan penyebut dengan 25: 3/4 = 75/100. Pecahan berseratusan ditulis sebagai desimal dua angka di belakang koma, yaitu 0,75. Jawabannya B."
+    },
+    {
+     "n": 2,
+     "type": "mc",
+     "text": "(Soal Cerita) Ibu membeli pita sepanjang 2/5 meter untuk menghias kado ulang tahun adik. Jika panjang pita tersebut ditulis dalam bentuk bilangan desimal, maka panjangnya adalah ....",
+     "img": null,
+     "options": [
+      "A. 0,2 meter",
+      "B. 0,25 meter",
+      "C. 0,4 meter",
+      "D. 2,5 meter"
+     ],
+     "answer": "C",
+     "bahas": "Ubah penyebut 5 menjadi 10 dengan mengalikan pembilang dan penyebut dengan 2: 2/5 = 4/10. Pecahan sepuluhan ditulis sebagai desimal satu angka di belakang koma, yaitu 0,4. Jadi, panjang pita adalah 0,4 meter (jawaban C)."
+    },
+    {
+     "n": 3,
+     "type": "mc",
+     "text": "Bentuk persen dari pecahan 7/20 adalah ....",
+     "img": null,
+     "options": [
+      "A. 7%",
+      "B. 20%",
+      "C. 35%",
+      "D. 70%"
+     ],
+     "answer": "C",
+     "bahas": "Persen berarti per seratus. Ubah penyebut 20 menjadi 100 dengan mengalikan pembilang dan penyebut dengan 5: 7/20 = 35/100 = 35%. Jawabannya C."
+    },
+    {
+     "n": 4,
+     "type": "mc",
+     "text": "(Soal Cerita) Baterai ponsel milik Kakak saat ini terisi sebesar 0,65 bagian dari kapasitas penuh. Jika dinyatakan dalam bentuk persen, daya baterai ponsel Kakak adalah ....",
+     "img": null,
+     "options": [
+      "A. 6,5%",
+      "B. 65%",
+      "C. 0,65%",
+      "D. 650%"
+     ],
+     "answer": "B",
+     "bahas": "Bilangan desimal 0,65 memiliki dua angka di belakang koma, sehingga sama dengan 65/100. Pecahan berseratusan sama dengan 65%. Jawabannya B."
+    },
+    {
+     "n": 5,
+     "type": "mc",
+     "text": "Bentuk pecahan biasa paling sederhana dari 40% adalah ....",
+     "img": null,
+     "options": [
+      "A. 4/100",
+      "B. 2/5",
+      "C. 1/4",
+      "D. 4/5"
+     ],
+     "answer": "B",
+     "bahas": "40% sama dengan 40/100. Sederhanakan dengan membagi pembilang dan penyebut dengan 20: 40 ÷ 20 = 2 dan 100 ÷ 20 = 5, diperoleh 2/5. Jawabannya B."
+    },
+    {
+     "n": 6,
+     "type": "mc",
+     "text": "(Soal Cerita) Sebuah toko buku memberikan potongan harga (diskon) sebesar 15% untuk semua buku cerita. Nilai diskon tersebut jika diubah ke dalam bentuk desimal adalah ....",
+     "img": null,
+     "options": [
+      "A. 1,5",
+      "B. 0,015",
+      "C. 0,15",
+      "D. 15,0"
+     ],
+     "answer": "C",
+     "bahas": "15% berarti 15 per seratus atau 15/100. Jika ditulis dalam bentuk desimal dua angka di belakang koma menjadi 0,15. Jawabannya C."
+    },
+    {
+     "n": 7,
+     "type": "mc",
+     "text": "Bilangan desimal 0,8 jika diubah menjadi pecahan biasa paling sederhana adalah ....",
+     "img": null,
+     "options": [
+      "A. 8/100",
+      "B. 1/8",
+      "C. 4/5",
+      "D. 2/5"
+     ],
+     "answer": "C",
+     "bahas": "0,8 memiliki satu angka di belakang koma sehingga sama dengan 8/10. Sederhanakan dengan membagi pembilang dan penyebut dengan 2: 8 ÷ 2 = 4 dan 10 ÷ 2 = 5, diperoleh 4/5. Jawabannya C."
+    },
+    {
+     "n": 8,
+     "type": "mc",
+     "text": "(Soal Cerita) Beni minum 3/5 liter air putih setelah berolahraga, sedangkan Edo minum 0,45 liter air putih. Pernyataan perbandingan yang tepat berdasarkan cerita tersebut adalah ....",
+     "img": null,
+     "options": [
+      "A. Beni minum lebih sedikit air putih daripada Edo karena 3/5 < 0,45.",
+      "B. Beni minum lebih banyak air putih daripada Edo karena 3/5 > 0,45.",
+      "C. Beni dan Edo minum air putih sama banyak karena 3/5 = 0,45.",
+      "D. Edo minum lebih banyak air putih daripada Beni karena 45 > 5."
+     ],
+     "answer": "B",
+     "bahas": "Ubah pita minuman Beni ke bentuk desimal: 3/5 = 6/10 = 0,60 liter. Karena 0,60 > 0,45, maka 3/5 > 0,45 dan Beni minum lebih banyak air putih daripada Edo. Jawabannya B."
+    },
+    {
+     "n": 9,
+     "type": "mc",
+     "text": "Urutan bilangan berikut dari yang terkecil ke terbesar adalah ....\n65%; 0,8; 1/2; 0,72",
+     "img": null,
+     "options": [
+      "A. 1/2; 65%; 0,72; 0,8",
+      "B. 0,8; 0,72; 65%; 1/2",
+      "C. 1/2; 0,72; 65%; 0,8",
+      "D. 65%; 1/2; 0,8; 0,72"
+     ],
+     "answer": "A",
+     "bahas": "Ubah semua bilangan ke bentuk desimal dua angka di belakang koma: 65% = 0,65; 0,8 = 0,80; 1/2 = 0,50; dan 0,72. Urutan dari terkecil ke terbesar: 0,50; 0,65; 0,72; 0,80, yaitu 1/2; 65%; 0,72; 0,8. Jawabannya A."
+    },
+    {
+     "n": 10,
+     "type": "mc",
+     "text": "(Soal Cerita) Empat siswa mengikuti lomba melompat jauh dengan catatan hasil sebagai berikut: Lani melompat sejauh 1,25 meter, Dayu sejauh 1 1/2 meter, Siti sejauh 1,4 meter, dan Udin sejauh 1 1/5 meter. Siswa dengan lompatan paling jauh adalah ....",
+     "img": null,
+     "options": [
+      "A. Lani",
+      "B. Dayu",
+      "C. Siti",
+      "D. Udin"
+     ],
+     "answer": "B",
+     "bahas": "Ubah semua catatan lompatan ke bentuk desimal: Lani 1,25 m; Dayu 1 1/2 = 1,50 m; Siti 1,40 m; dan Udin 1 1/5 = 1,20 m. Nilai terbesar adalah 1,50 m, jadi lompatan paling jauh adalah Dayu. Jawabannya B."
+    },
+    {
+     "n": 11,
+     "type": "isian",
+     "text": "Pilihlah bentuk bilangan yang bernilai sama dengan pecahan 1/4! (Pilih semua jawaban yang benar)\n\nPernyataan:\nA. 0,25\nB. 25%\nC. 0,4\nD. 25/100\n\nTulis huruf semua pernyataan yang benar (tanpa spasi atau koma, contoh: AC).",
+     "img": null,
+     "options": [],
+     "answer": "ABD",
+     "bahas": "Pernyataan yang benar: A dan B dan D. Pecahan 1/4 sama dengan 25/100 (D benar), yang dalam bentuk desimal adalah 0,25 (A benar) dan dalam bentuk persen adalah 25% (B benar). Pernyataan C salah karena 0,4 = 2/5, bukan 1/4. Jawabannya A, B, dan D."
+    },
+    {
+     "n": 12,
+     "type": "isian",
+     "text": "(Soal Cerita) Data bagian halaman buku yang telah dibaca oleh empat siswa pada akhir pekan:\nRina: 0,7 bagian\nBima: 3/4 bagian\nTia: 60% bagian\nGalih: 4/5 bagian\nBerdasarkan data tersebut, pernyataan manakah yang benar? (Pilih semua pernyataan yang benar)\n\nPernyataan:\nA. Galih membaca bagian buku paling banyak dibandingkan teman-temannya.\nB. Bagian buku yang dibaca Rina sama dengan 70%.\nC. Bima membaca lebih sedikit daripada Tia.\nD. Urutan siswa dari yang membaca paling sedikit ke paling banyak adalah Tia, Rina, Bima, Galih.\n\nTulis huruf semua pernyataan yang benar (tanpa spasi atau koma, contoh: AC).",
+     "img": null,
+     "options": [],
+     "answer": "ABD",
+     "bahas": "Pernyataan yang benar: A dan B dan D. Ubah semua ke bentuk persen: Rina 0,7 = 70% (B benar), Bima 3/4 = 75%, Tia 60%, dan Galih 4/5 = 80%. Galih membaca paling banyak (A benar), dan urutan dari paling sedikit ke paling banyak adalah Tia, Rina, Bima, Galih (D benar). Pernyataan C salah karena Bima (75%) membaca lebih banyak daripada Tia (60%). Jawabannya A, B, dan D."
+    },
+    {
+     "n": 13,
+     "type": "isian",
+     "text": "Perhatikan bilangan desimal 0,35. Manakah pernyataan konversi berikut yang benar? (Pilih semua pernyataan yang benar)\n\nPernyataan:\nA. Jika diubah ke bentuk persen menjadi 35%.\nB. Jika diubah ke bentuk persen menjadi 3,5%.\nC. Jika diubah ke pecahan biasa menjadi 35/100.\nD. Bentuk pecahan paling sederhananya adalah 7/20.\n\nTulis huruf semua pernyataan yang benar (tanpa spasi atau koma, contoh: AC).",
+     "img": null,
+     "options": [],
+     "answer": "ACD",
+     "bahas": "Pernyataan yang benar: A dan C dan D. Desimal 0,35 sama dengan 35/100 (C benar) dan sama dengan 35% (A benar). Sederhanakan 35/100 dengan membagi pembilang dan penyebut dengan 5 menjadi 7/20 (D benar). Pernyataan B salah karena 0,35 bukan 3,5%. Jawabannya A, C, dan D."
+    },
+    {
+     "n": 14,
+     "type": "isian",
+     "text": "(Soal Cerita) Dari seluruh peserta lomba melukis, sebanyak 50% peserta adalah siswa perempuan. Manakah pernyataan yang benar mengenai banyaknya peserta perempuan? (Pilih semua pernyataan yang benar)\n\nPernyataan:\nA. Setengah (1/2) dari seluruh peserta lomba adalah siswa perempuan.\nB. Bentuk desimal dari persentase peserta perempuan adalah 0,5.\nC. Bentuk desimal dari persentase peserta perempuan adalah 0,05.\nD. Banyaknya peserta perempuan sama banyak dengan 5/10 bagian seluruh peserta.\n\nTulis huruf semua pernyataan yang benar (tanpa spasi atau koma, contoh: AC).",
+     "img": null,
+     "options": [],
+     "answer": "ABD",
+     "bahas": "Pernyataan yang benar: A dan B dan D. 50% = 50/100, yang disederhanakan menjadi 5/10 (D benar), lalu menjadi 1/2 atau setengah dari seluruh peserta (A benar), dan bentuk desimalnya 0,5 (B benar). Pernyataan C salah karena 0,05 adalah 5%, bukan 50%. Jawabannya A, B, dan D."
+    },
+    {
+     "n": 15,
+     "type": "isian",
+     "text": "Berilah tanda centang pada pernyataan perbandingan bilangan rasional di bawah ini yang benar! (Pilih semua pernyataan yang benar)\n\nPernyataan:\nA. 0,6 > 45%\nB. 3/10 = 0,03\nC. 80% < 9/10\nD. 1/5 = 20%\n\nTulis huruf semua pernyataan yang benar (tanpa spasi atau koma, contoh: AC).",
+     "img": null,
+     "options": [],
+     "answer": "ACD",
+     "bahas": "Pernyataan yang benar: A dan C dan D. Periksa setiap pernyataan: 0,6 = 60% > 45% (A benar); 3/10 = 0,3, bukan 0,03 (B salah); 80% = 0,8 < 9/10 = 0,9 (C benar); dan 1/5 = 20/100 = 20% (D benar). Jawabannya A, C, dan D."
+    },
+    {
+     "n": 16,
+     "type": "isian",
+     "text": "Bentuk persen dari bilangan desimal 0,9 adalah ....",
+     "img": null,
+     "answer": "90%",
+     "bahas": "0,9 memiliki satu angka di belakang koma sehingga sama dengan 9/10. Ubah penyebut menjadi 100 dengan mengalikan pembilang dan penyebut dengan 10: 9/10 = 90/100 = 90%."
+    },
+    {
+     "n": 17,
+     "type": "isian",
+     "text": "(Soal Cerita) Kandungan sari buah mangga asli pada sebuah kemasan minuman adalah 75%. Bentuk pecahan biasa paling sederhana dari 75% adalah ....",
+     "img": null,
+     "answer": "3/4",
+     "bahas": "75% berarti 75/100. Bagi pembilang dan penyebut dengan 25: 75 ÷ 25 = 3 dan 100 ÷ 25 = 4, diperoleh 3/4."
+    },
+    {
+     "n": 18,
+     "type": "isian",
+     "text": "Bentuk pecahan biasa paling sederhana dari 0,12 adalah ....",
+     "img": null,
+     "answer": "3/25",
+     "bahas": "0,12 memiliki dua angka di belakang koma sehingga sama dengan 12/100. Bagi pembilang dan penyebut dengan 4: 12 ÷ 4 = 3 dan 100 ÷ 4 = 25, diperoleh 3/25."
+    },
+    {
+     "n": 19,
+     "type": "isian",
+     "text": "(Soal Cerita) Pak Budi memanen jeruk dari kebunnya. Sebanyak 9/25 bagian dari hasil panen dijual ke pasar induk. Jika dinyatakan dalam bentuk persen, hasil panen yang dijual ke pasar induk adalah ....",
+     "img": null,
+     "answer": "36%",
+     "bahas": "Ubah penyebut 25 menjadi 100 dengan mengalikan pembilang dan penyebut dengan 4: 9/25 = 36/100 = 36%."
+    },
+    {
+     "n": 20,
+     "type": "isian",
+     "text": "(Soal Cerita) Ibu memiliki tiga toples berisi gula pasir dengan berat masing-masing: Toples Merah seberat 0,85 kg, Toples Biru seberat 4/5 kg, dan Toples Hijau seberat 90% kg. Urutan warna toples dari yang berisi gula paling berat ke paling ringan adalah ....",
+     "img": null,
+     "answer": "Toples Hijau, Toples Merah, Toples Biru",
+     "bahas": "Ubah semua berat ke bentuk desimal: Toples Merah 0,85 kg; Toples Biru 4/5 = 0,80 kg; Toples Hijau 90% = 0,90 kg. Urutan dari paling berat ke paling ringan: 0,90; 0,85; 0,80, yaitu Toples Hijau, Toples Merah, Toples Biru."
+    }
+   ]
+  },
+  {
+   "name": "Pola bilangan dan pola gambar",
+   "icon": "🧩",
+   "questions": [
+    {
+     "n": 1,
+     "type": "mc",
+     "text": "Perhatikan susunan lingkaran yang membentuk pola membesar di bawah ini! Banyaknya lingkaran pada Pola ke-4 adalah ....",
+     "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 450 108\" width=\"450\" height=\"108\"><rect x=\"5\" y=\"3\" width=\"104\" height=\"84\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect x=\"117\" y=\"3\" width=\"104\" height=\"84\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect x=\"229\" y=\"3\" width=\"104\" height=\"84\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect x=\"341\" y=\"3\" width=\"104\" height=\"84\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><circle cx=\"48\" cy=\"58\" r=\"7\" fill=\"#f97316\"/><circle cx=\"66\" cy=\"58\" r=\"7\" fill=\"#f97316\"/><circle cx=\"169\" cy=\"36\" r=\"7\" fill=\"#f97316\"/><circle cx=\"151\" cy=\"58\" r=\"7\" fill=\"#f97316\"/><circle cx=\"169\" cy=\"58\" r=\"7\" fill=\"#f97316\"/><circle cx=\"187\" cy=\"58\" r=\"7\" fill=\"#f97316\"/><circle cx=\"272\" cy=\"36\" r=\"7\" fill=\"#f97316\"/><circle cx=\"290\" cy=\"36\" r=\"7\" fill=\"#f97316\"/><circle cx=\"254\" cy=\"58\" r=\"7\" fill=\"#f97316\"/><circle cx=\"272\" cy=\"58\" r=\"7\" fill=\"#f97316\"/><circle cx=\"290\" cy=\"58\" r=\"7\" fill=\"#f97316\"/><circle cx=\"308\" cy=\"58\" r=\"7\" fill=\"#f97316\"/><text x=\"393\" y=\"64\" font-family=\"Arial, sans-serif\" font-size=\"26\" fill=\"#dc2626\" font-weight=\"bold\" text-anchor=\"middle\">?</text><text x=\"57\" y=\"103\" font-family=\"Arial, sans-serif\" font-size=\"11\" fill=\"#475569\" text-anchor=\"middle\">Pola ke-1</text><text x=\"169\" y=\"103\" font-family=\"Arial, sans-serif\" font-size=\"11\" fill=\"#475569\" text-anchor=\"middle\">Pola ke-2</text><text x=\"281\" y=\"103\" font-family=\"Arial, sans-serif\" font-size=\"11\" fill=\"#475569\" text-anchor=\"middle\">Pola ke-3</text><text x=\"393\" y=\"103\" font-family=\"Arial, sans-serif\" font-size=\"11\" fill=\"#475569\" text-anchor=\"middle\">Pola ke-4</text></svg>",
+     "options": [
+      "A. 7 lingkaran",
+      "B. 8 lingkaran",
+      "C. 9 lingkaran",
+      "D. 10 lingkaran"
+     ],
+     "answer": "B",
+     "bahas": "Banyak lingkaran pada Pola ke-1 = 2, Pola ke-2 = 4, dan Pola ke-3 = 6. Setiap pola berikutnya bertambah 2 lingkaran, sehingga Pola ke-4 = 6 + 2 = 8 lingkaran. Jawabannya B."
+    },
+    {
+     "n": 2,
+     "type": "mc",
+     "text": "(Soal Cerita) Siti menyusun tumpukan balok mainan dari kiri ke kanan dengan jumlah yang semakin berkurang (pola mengecil) seperti gambar berikut. Banyaknya balok pada tumpukan ke-4 adalah ....",
+     "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 450 108\" width=\"450\" height=\"108\"><rect x=\"5\" y=\"3\" width=\"104\" height=\"84\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect x=\"117\" y=\"3\" width=\"104\" height=\"84\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect x=\"229\" y=\"3\" width=\"104\" height=\"84\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect x=\"341\" y=\"3\" width=\"104\" height=\"84\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect x=\"43\" y=\"74\" width=\"28\" height=\"8\" rx=\"1.5\" fill=\"#3b82f6\" stroke=\"#1d4ed8\"/><rect x=\"43\" y=\"65\" width=\"28\" height=\"8\" rx=\"1.5\" fill=\"#3b82f6\" stroke=\"#1d4ed8\"/><rect x=\"43\" y=\"56\" width=\"28\" height=\"8\" rx=\"1.5\" fill=\"#3b82f6\" stroke=\"#1d4ed8\"/><rect x=\"43\" y=\"47\" width=\"28\" height=\"8\" rx=\"1.5\" fill=\"#3b82f6\" stroke=\"#1d4ed8\"/><rect x=\"43\" y=\"38\" width=\"28\" height=\"8\" rx=\"1.5\" fill=\"#3b82f6\" stroke=\"#1d4ed8\"/><rect x=\"43\" y=\"29\" width=\"28\" height=\"8\" rx=\"1.5\" fill=\"#3b82f6\" stroke=\"#1d4ed8\"/><rect x=\"43\" y=\"20\" width=\"28\" height=\"8\" rx=\"1.5\" fill=\"#3b82f6\" stroke=\"#1d4ed8\"/><rect x=\"155\" y=\"74\" width=\"28\" height=\"8\" rx=\"1.5\" fill=\"#3b82f6\" stroke=\"#1d4ed8\"/><rect x=\"155\" y=\"65\" width=\"28\" height=\"8\" rx=\"1.5\" fill=\"#3b82f6\" stroke=\"#1d4ed8\"/><rect x=\"155\" y=\"56\" width=\"28\" height=\"8\" rx=\"1.5\" fill=\"#3b82f6\" stroke=\"#1d4ed8\"/><rect x=\"155\" y=\"47\" width=\"28\" height=\"8\" rx=\"1.5\" fill=\"#3b82f6\" stroke=\"#1d4ed8\"/><rect x=\"155\" y=\"38\" width=\"28\" height=\"8\" rx=\"1.5\" fill=\"#3b82f6\" stroke=\"#1d4ed8\"/><rect x=\"267\" y=\"74\" width=\"28\" height=\"8\" rx=\"1.5\" fill=\"#3b82f6\" stroke=\"#1d4ed8\"/><rect x=\"267\" y=\"65\" width=\"28\" height=\"8\" rx=\"1.5\" fill=\"#3b82f6\" stroke=\"#1d4ed8\"/><rect x=\"267\" y=\"56\" width=\"28\" height=\"8\" rx=\"1.5\" fill=\"#3b82f6\" stroke=\"#1d4ed8\"/><text x=\"393\" y=\"64\" font-family=\"Arial, sans-serif\" font-size=\"26\" fill=\"#dc2626\" font-weight=\"bold\" text-anchor=\"middle\">?</text><text x=\"57\" y=\"103\" font-family=\"Arial, sans-serif\" font-size=\"11\" fill=\"#475569\" text-anchor=\"middle\">Tumpukan 1</text><text x=\"169\" y=\"103\" font-family=\"Arial, sans-serif\" font-size=\"11\" fill=\"#475569\" text-anchor=\"middle\">Tumpukan 2</text><text x=\"281\" y=\"103\" font-family=\"Arial, sans-serif\" font-size=\"11\" fill=\"#475569\" text-anchor=\"middle\">Tumpukan 3</text><text x=\"393\" y=\"103\" font-family=\"Arial, sans-serif\" font-size=\"11\" fill=\"#475569\" text-anchor=\"middle\">Tumpukan 4</text></svg>",
+     "options": [
+      "A. 2 balok",
+      "B. 1 balok",
+      "C. 3 balok",
+      "D. 0 balok"
+     ],
+     "answer": "B",
+     "bahas": "Banyak balok pada Tumpukan 1 = 7, Tumpukan 2 = 5, dan Tumpukan 3 = 3. Polanya berkurang 2 balok setiap tumpukan, sehingga Tumpukan 4 = 3 − 2 = 1 balok. Jawabannya B."
+    },
+    {
+     "n": 3,
+     "type": "mc",
+     "text": "Perhatikan barisan bangun datar berulang di bawah ini! Unit pola dasar yang terus diulang pada barisan tersebut adalah ....",
+     "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 372 60\" width=\"372\" height=\"60\"><rect x=\"12\" y=\"19\" width=\"26\" height=\"26\" rx=\"3\" fill=\"#f97316\" stroke=\"#c2410c\"/><path d=\"M54 45 L82 45 L68 19 Z\" fill=\"#fbbf24\" stroke=\"#d97706\" stroke-width=\"1.5\"/><circle cx=\"102\" cy=\"33\" r=\"13\" fill=\"#0d9488\" stroke=\"#0f766e\"/><rect x=\"124\" y=\"19\" width=\"26\" height=\"26\" rx=\"3\" fill=\"#f97316\" stroke=\"#c2410c\"/><path d=\"M166 45 L194 45 L180 19 Z\" fill=\"#fbbf24\" stroke=\"#d97706\" stroke-width=\"1.5\"/><circle cx=\"214\" cy=\"33\" r=\"13\" fill=\"#0d9488\" stroke=\"#0f766e\"/><rect x=\"236\" y=\"19\" width=\"26\" height=\"26\" rx=\"3\" fill=\"#f97316\" stroke=\"#c2410c\"/><path d=\"M278 45 L306 45 L292 19 Z\" fill=\"#fbbf24\" stroke=\"#d97706\" stroke-width=\"1.5\"/><circle cx=\"326\" cy=\"33\" r=\"13\" fill=\"#0d9488\" stroke=\"#0f766e\"/></svg>",
+     "options": [
+      "A. Persegi – Segitiga",
+      "B. Persegi – Segitiga – Lingkaran",
+      "C. Segitiga – Lingkaran – Persegi",
+      "D. Persegi – Segitiga – Lingkaran – Persegi"
+     ],
+     "answer": "B",
+     "bahas": "Barisan bangun datar dimulai dengan Persegi, diikuti Segitiga, lalu Lingkaran, kemudian kembali lagi ke Persegi dan seterusnya. Jadi, satu unit pola berulangnya adalah Persegi – Segitiga – Lingkaran. Jawabannya B."
+    },
+    {
+     "n": 4,
+     "type": "mc",
+     "text": "(Soal Cerita) Beni menghias kelas dengan memasang bendera segitiga berwarna secara berulang: Merah, Kuning, Hijau, Biru, Merah, Kuning, Hijau, Biru, ... Warna bendera pada urutan ke-11 adalah ....",
+     "img": null,
+     "options": [
+      "A. Merah",
+      "B. Kuning",
+      "C. Hijau",
+      "D. Biru"
+     ],
+     "answer": "C",
+     "bahas": "Satu unit pola terdiri atas 4 warna: (1) Merah, (2) Kuning, (3) Hijau, (4) Biru. Setelah 2 pengulangan penuh (8 bendera), urutan ke-9 Merah, ke-10 Kuning, dan ke-11 Hijau. Jawabannya C."
+    },
+    {
+     "n": 5,
+     "type": "mc",
+     "text": "Perhatikan barisan bilangan berikut: 14, 21, 28, 35, 42. Aturan pembentukan pola bilangan tersebut adalah ....",
+     "img": null,
+     "options": [
+      "A. Ditambah 6 setiap suku",
+      "B. Ditambah 7 setiap suku",
+      "C. Dikurangi 7 setiap suku",
+      "D. Dikali 2 setiap suku"
+     ],
+     "answer": "B",
+     "bahas": "Hitung selisih suku-suku yang berdekatan: 21 − 14 = 7, 28 − 21 = 7, 35 − 28 = 7, dan 42 − 35 = 7. Semua selisih sama, jadi aturannya adalah ditambah 7 setiap suku. Jawabannya B."
+    },
+    {
+     "n": 6,
+     "type": "mc",
+     "text": "(Soal Cerita) Setiap hari Minggu, Edo menabung uang di celengannya. Pada minggu pertama ia menabung Rp5.000,00, minggu kedua Rp8.000,00, minggu ketiga Rp11.000,00, dan minggu keempat Rp14.000,00. Jika pola menabung Edo tetap sama, uang yang ditabung Edo pada minggu kelima adalah ....",
+     "img": null,
+     "options": [
+      "A. Rp15.000,00",
+      "B. Rp16.000,00",
+      "C. Rp17.000,00",
+      "D. Rp18.000,00"
+     ],
+     "answer": "C",
+     "bahas": "Tabungan Edo membentuk pola membesar dengan kenaikan tetap: 8.000 − 5.000 = 3.000, 11.000 − 8.000 = 3.000, dan 14.000 − 11.000 = 3.000. Minggu kelima = Rp14.000,00 + Rp3.000,00 = Rp17.000,00. Jawabannya C."
+    },
+    {
+     "n": 7,
+     "type": "mc",
+     "text": "Bilangan yang tepat untuk melengkapi barisan bilangan berikut adalah ....\n85, 76, 67, 58, .... , 40",
+     "img": null,
+     "options": [
+      "A. 50",
+      "B. 49",
+      "C. 48",
+      "D. 47"
+     ],
+     "answer": "B",
+     "bahas": "Barisan ini mengecil dengan aturan dikurangi 9 setiap suku: 85 − 9 = 76, 76 − 9 = 67, dan 67 − 9 = 58. Suku berikutnya = 58 − 9 = 49, dan memang 49 − 9 = 40 sesuai ujung barisan. Jawabannya B."
+    },
+    {
+     "n": 8,
+     "type": "mc",
+     "text": "(Soal Cerita) Seorang pedagang buah memiliki persediaan 96 buah jeruk pada hari Senin. Setiap hari jeruk tersebut terjual sebanyak 12 buah. Sisa jeruk pedagang tersebut pada hari Kamis setelah berjualan adalah ....",
+     "img": null,
+     "options": [
+      "A. 72 buah",
+      "B. 60 buah",
+      "C. 48 buah",
+      "D. 36 buah"
+     ],
+     "answer": "C",
+     "bahas": "Jeruk terjual 12 buah setiap hari selama 4 hari (Senin sampai Kamis), jadi 4 × 12 = 48 buah. Sisa jeruk = 96 − 48 = 48 buah. Jawabannya C."
+    },
+    {
+     "n": 9,
+     "type": "mc",
+     "text": "Perhatikan susunan batang korek api yang membentuk rangkaian segitiga berikut! Banyaknya batang korek api pada Gambar ke-4 adalah ....",
+     "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 605 105\" width=\"605\" height=\"105\"><rect x=\"5\" y=\"3\" width=\"142\" height=\"80\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect x=\"155\" y=\"3\" width=\"142\" height=\"80\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect x=\"305\" y=\"3\" width=\"142\" height=\"80\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect x=\"455\" y=\"3\" width=\"142\" height=\"80\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><path d=\"M54 70 L98 70 L76 16 Z\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M182 70 L226 70 L204 16 Z\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M204 16 L226 70 L248 16 Z\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M310 70 L354 70 L332 16 Z\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M332 16 L354 70 L376 16 Z\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M354 70 L398 70 L376 16 Z\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><text x=\"526\" y=\"58\" font-family=\"Arial, sans-serif\" font-size=\"26\" fill=\"#dc2626\" font-weight=\"bold\" text-anchor=\"middle\">?</text><text x=\"76\" y=\"99\" font-family=\"Arial, sans-serif\" font-size=\"11\" fill=\"#475569\" text-anchor=\"middle\">Gambar 1 (3 batang)</text><text x=\"226\" y=\"99\" font-family=\"Arial, sans-serif\" font-size=\"11\" fill=\"#475569\" text-anchor=\"middle\">Gambar 2 (5 batang)</text><text x=\"376\" y=\"99\" font-family=\"Arial, sans-serif\" font-size=\"11\" fill=\"#475569\" text-anchor=\"middle\">Gambar 3 (7 batang)</text><text x=\"526\" y=\"99\" font-family=\"Arial, sans-serif\" font-size=\"11\" fill=\"#475569\" text-anchor=\"middle\">Gambar 4</text></svg>",
+     "options": [
+      "A. 8 batang",
+      "B. 9 batang",
+      "C. 10 batang",
+      "D. 12 batang"
+     ],
+     "answer": "B",
+     "bahas": "Jumlah batang korek api: Gambar 1 = 3, Gambar 2 = 5, dan Gambar 3 = 7. Setiap gambar berikutnya bertambah 2 batang karena segitiga baru hanya butuh 2 batang tambahan. Jadi, Gambar 4 = 7 + 2 = 9 batang. Jawabannya B."
+    },
+    {
+     "n": 10,
+     "type": "mc",
+     "text": "(Soal Cerita) Di dalam gedung pertunjukan, baris kursi paling depan (baris ke-1) berisi 15 kursi, baris ke-2 berisi 19 kursi, baris ke-3 berisi 23 kursi, dan baris ke-4 berisi 27 kursi. Aturan susunan jumlah kursi pada setiap baris ke belakang adalah ....",
+     "img": null,
+     "options": [
+      "A. Berkurang 4 kursi dari baris di depannya",
+      "B. Bertambah 4 kursi dari baris di depannya",
+      "C. Bertambah 5 kursi dari baris di depannya",
+      "D. Dikali 2 dari baris di depannya"
+     ],
+     "answer": "B",
+     "bahas": "Hitung selisih kursi antarbaris: 19 − 15 = 4, 23 − 19 = 4, dan 27 − 23 = 4. Jadi, setiap baris di belakang selalu bertambah 4 kursi dari baris di depannya. Jawabannya B."
+    },
+    {
+     "n": 11,
+     "type": "isian",
+     "text": "Perhatikan dua barisan bilangan berikut:\nBarisan P: 12, 18, 24, 30, 36\nBarisan Q: 60, 52, 44, 36, 28\nManakah pernyataan yang benar mengenai kedua barisan bilangan tersebut? (Pilih semua pernyataan yang benar)\n\nPernyataan:\nA. Barisan P merupakan pola bilangan membesar dengan aturan ditambah 6.\nB. Barisan Q merupakan pola bilangan mengecil dengan aturan dikurangi 8.\nC. Suku ke-6 pada Barisan P adalah 40.\nD. Suku ke-6 pada Barisan Q adalah 20.\n\nTulis huruf semua pernyataan yang benar (tanpa spasi atau koma, contoh: AC).",
+     "img": null,
+     "options": [],
+     "answer": "ABD",
+     "bahas": "Pernyataan yang benar: A dan B dan D. Barisan P bertambah 6 setiap suku (A benar) sehingga suku ke-6 = 36 + 6 = 42, bukan 40 (C salah). Barisan Q berkurang 8 setiap suku (B benar) sehingga suku ke-6 = 28 − 8 = 20 (D benar). Jawabannya A, B, dan D."
+    },
+    {
+     "n": 12,
+     "type": "isian",
+     "text": "(Soal Cerita) Lani membuat pola susunan persegi berwarna biru untuk menghias bingkai foto seperti pada gambar berikut. Berdasarkan gambar susunan persegi Lani, pernyataan yang tepat adalah .... (Pilih semua pernyataan yang benar)\n\nPernyataan:\nA. Banyak persegi membentuk pola bilangan ganjil: 1, 3, 5, ....\nB. Setiap susunan berikutnya bertambah 2 persegi.\nC. Pada Susunan ke-4 terdapat 8 buah persegi.\nD. Pada Susunan ke-5 terdapat 9 buah persegi.\n\nTulis huruf semua pernyataan yang benar (tanpa spasi atau koma, contoh: AC).",
+     "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 486 108\" width=\"486\" height=\"108\"><rect x=\"5\" y=\"3\" width=\"148\" height=\"84\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect x=\"165\" y=\"3\" width=\"148\" height=\"84\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect x=\"325\" y=\"3\" width=\"148\" height=\"84\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect x=\"69\" y=\"42\" width=\"20\" height=\"20\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" rx=\"1.5\"/><rect x=\"217\" y=\"40\" width=\"20\" height=\"20\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" rx=\"1.5\"/><rect x=\"217\" y=\"62\" width=\"20\" height=\"20\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" rx=\"1.5\"/><rect x=\"239\" y=\"62\" width=\"20\" height=\"20\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" rx=\"1.5\"/><rect x=\"377\" y=\"18\" width=\"20\" height=\"20\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" rx=\"1.5\"/><rect x=\"377\" y=\"40\" width=\"20\" height=\"20\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" rx=\"1.5\"/><rect x=\"377\" y=\"62\" width=\"20\" height=\"20\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" rx=\"1.5\"/><rect x=\"399\" y=\"62\" width=\"20\" height=\"20\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" rx=\"1.5\"/><rect x=\"421\" y=\"62\" width=\"20\" height=\"20\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" rx=\"1.5\"/><text x=\"79\" y=\"103\" font-family=\"Arial, sans-serif\" font-size=\"11\" fill=\"#475569\" text-anchor=\"middle\">Susunan 1</text><text x=\"239\" y=\"103\" font-family=\"Arial, sans-serif\" font-size=\"11\" fill=\"#475569\" text-anchor=\"middle\">Susunan 2</text><text x=\"399\" y=\"103\" font-family=\"Arial, sans-serif\" font-size=\"11\" fill=\"#475569\" text-anchor=\"middle\">Susunan 3</text></svg>",
+     "options": [],
+     "answer": "ABD",
+     "bahas": "Pernyataan yang benar: A dan B dan D. Banyak persegi: Susunan 1 = 1, Susunan 2 = 3, dan Susunan 3 = 5, membentuk pola bilangan ganjil (A benar) dengan setiap susunan berikutnya bertambah 2 persegi (B benar). Susunan ke-4 = 5 + 2 = 7 persegi, bukan 8 (C salah), dan Susunan ke-5 = 9 persegi (D benar). Jawabannya A, B, dan D."
+    },
+    {
+     "n": 13,
+     "type": "isian",
+     "text": "Perhatikan barisan simbol berikut:\n★ ● ● ▲ ★ ● ● ▲ ★ ● ● ▲\nManakah pernyataan yang benar mengenai pola berulang tersebut? (Pilih semua pernyataan yang benar)\n\nPernyataan:\nA. Satu unit pola berulang terdiri atas 4 simbol, yaitu ★ ● ● ▲.\nB. Simbol ke-13 adalah ★.\nC. Simbol ke-14 adalah ▲.\nD. Dalam 3 kali pengulangan unit pola terdapat seluruhnya 6 simbol ●.\n\nTulis huruf semua pernyataan yang benar (tanpa spasi atau koma, contoh: AC).",
+     "img": null,
+     "options": [],
+     "answer": "ABD",
+     "bahas": "Pernyataan yang benar: A dan B dan D. Satu unit pola berisi 4 simbol ★ ● ● ▲ (A benar). Setelah 12 simbol (3 unit penuh), simbol ke-13 kembali ke awal unit yaitu ★ (B benar), sedangkan simbol ke-14 adalah ●, bukan ▲ (C salah). Dalam satu unit ada 2 simbol ●, sehingga 3 unit berisi 3 × 2 = 6 simbol ● (D benar). Jawabannya A, B, dan D."
+    },
+    {
+     "n": 14,
+     "type": "isian",
+     "text": "(Soal Cerita) Pak Rahmat mencatat hasil panen tomat dari kebunnya setiap minggu selama 4 minggu pertama dalam tabel berikut:\nMinggu ke-1: 18 kg\nMinggu ke-2: 24 kg\nMinggu ke-3: 30 kg\nMinggu ke-4: 36 kg\nJika kenaikan hasil panen mengikuti pola yang sama, pernyataan yang benar adalah .... (Pilih semua pernyataan yang benar)\n\nPernyataan:\nA. Hasil panen tomat selalu bertambah 6 kg setiap minggu.\nB. Hasil panen pada Minggu ke-5 diperkirakan mencapai 42 kg.\nC. Hasil panen pada Minggu ke-6 diperkirakan mencapai 46 kg.\nD. Selisih hasil panen Minggu ke-1 dan Minggu ke-5 adalah 24 kg.\n\nTulis huruf semua pernyataan yang benar (tanpa spasi atau koma, contoh: AC).",
+     "img": null,
+     "options": [],
+     "answer": "ABD",
+     "bahas": "Pernyataan yang benar: A dan B dan D. Hasil panen bertambah 6 kg setiap minggu: 24 − 18 = 6, 30 − 24 = 6, dan 36 − 30 = 6 (A benar). Minggu ke-5 = 36 + 6 = 42 kg (B benar), dan Minggu ke-6 = 48 kg, bukan 46 kg (C salah). Selisih Minggu ke-1 dan ke-5 = 42 − 18 = 24 kg (D benar). Jawabannya A, B, dan D."
+    },
+    {
+     "n": 15,
+     "type": "isian",
+     "text": "Perhatikan pola bilangan berikut: 3, 6, 12, 24, .... Manakah pernyataan yang benar tentang pola bilangan tersebut? (Pilih semua pernyataan yang benar)\n\nPernyataan:\nA. Aturan pola bilangan tersebut adalah dikali 2 dari suku sebelumnya.\nB. Suku ke-5 pada pola bilangan tersebut adalah 36.\nC. Suku ke-5 pada pola bilangan tersebut adalah 48.\nD. Pola bilangan tersebut termasuk jenis pola bilangan membesar.\n\nTulis huruf semua pernyataan yang benar (tanpa spasi atau koma, contoh: AC).",
+     "img": null,
+     "options": [],
+     "answer": "ACD",
+     "bahas": "Pernyataan yang benar: A dan C dan D. Setiap suku dikalikan 2 dari suku sebelumnya: 3 × 2 = 6, 6 × 2 = 12, dan 12 × 2 = 24 (A benar), dan nilainya semakin besar sehingga termasuk pola membesar (D benar). Suku ke-5 = 24 × 2 = 48 (C benar), bukan 36 (B salah). Jawabannya A, C, dan D."
+    },
+    {
+     "n": 16,
+     "type": "isian",
+     "text": "Perhatikan susunan noktah (titik) pada gambar di bawah ini! Banyaknya noktah pada Pola ke-4 adalah .... noktah.",
+     "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 450 108\" width=\"450\" height=\"108\"><rect x=\"5\" y=\"3\" width=\"104\" height=\"84\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect x=\"117\" y=\"3\" width=\"104\" height=\"84\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect x=\"229\" y=\"3\" width=\"104\" height=\"84\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect x=\"341\" y=\"3\" width=\"104\" height=\"84\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><circle cx=\"57\" cy=\"52\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"160\" cy=\"43\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"160\" cy=\"61\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"178\" cy=\"43\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"178\" cy=\"61\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"263\" cy=\"34\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"263\" cy=\"52\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"263\" cy=\"70\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"281\" cy=\"34\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"281\" cy=\"52\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"281\" cy=\"70\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"299\" cy=\"34\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"299\" cy=\"52\" r=\"6\" fill=\"#0f766e\"/><circle cx=\"299\" cy=\"70\" r=\"6\" fill=\"#0f766e\"/><text x=\"393\" y=\"60\" font-family=\"Arial, sans-serif\" font-size=\"26\" fill=\"#dc2626\" font-weight=\"bold\" text-anchor=\"middle\">?</text><text x=\"57\" y=\"103\" font-family=\"Arial, sans-serif\" font-size=\"11\" fill=\"#475569\" text-anchor=\"middle\">Pola ke-1</text><text x=\"169\" y=\"103\" font-family=\"Arial, sans-serif\" font-size=\"11\" fill=\"#475569\" text-anchor=\"middle\">Pola ke-2</text><text x=\"281\" y=\"103\" font-family=\"Arial, sans-serif\" font-size=\"11\" fill=\"#475569\" text-anchor=\"middle\">Pola ke-3</text><text x=\"393\" y=\"103\" font-family=\"Arial, sans-serif\" font-size=\"11\" fill=\"#475569\" text-anchor=\"middle\">Pola ke-4</text></svg>",
+     "answer": "16",
+     "bahas": "Banyak noktah membentuk pola bilangan persegi: Pola ke-1 = 1 × 1 = 1, Pola ke-2 = 2 × 2 = 4, dan Pola ke-3 = 3 × 3 = 9. Maka Pola ke-4 = 4 × 4 = 16 noktah."
+    },
+    {
+     "n": 17,
+     "type": "isian",
+     "text": "(Soal Cerita) Ibu membeli 1 kotak berisi 50 buah biskuit. Setiap hari anak-anak memakan 6 buah biskuit. Sisa biskuit di dalam kotak setelah hari ke-4 adalah .... buah.",
+     "img": null,
+     "answer": "26",
+     "bahas": "Sisa biskuit berkurang 6 setiap hari: Hari ke-1 = 50 − 6 = 44, Hari ke-2 = 38, Hari ke-3 = 32, dan Hari ke-4 = 32 − 6 = 26. Jadi, sisa biskuit di dalam kotak adalah 26 buah."
+    },
+    {
+     "n": 18,
+     "type": "isian",
+     "text": "Perhatikan barisan bilangan berikut: 100, 85, 70, 55, 40. Aturan pola bilangan tersebut adalah ....",
+     "img": null,
+     "answer": "Dikurangi 15 setiap suku",
+     "bahas": "Selisih antarsuku selalu sama: 100 − 85 = 15, 85 − 70 = 15, 70 − 55 = 15, dan 55 − 40 = 15. Jadi, aturan pola bilangan tersebut adalah dikurangi 15 setiap suku."
+    },
+    {
+     "n": 19,
+     "type": "isian",
+     "text": "(Soal Cerita) Dayu merangkai manik-manik gelang dengan urutan warna berulang: Putih, Ungu, Ungu, Merah Muda. Jika Dayu merangkai 3 unit pola secara utuh, maka seluruh manik-manik yang digunakan berjumlah .... butir.",
+     "img": null,
+     "answer": "12",
+     "bahas": "Satu unit pola berulang terdiri atas 4 manik-manik: Putih, Ungu, Ungu, Merah Muda. Merangkai 3 unit pola utuh berarti 3 × 4 = 12 butir manik-manik."
+    },
+    {
+     "n": 20,
+     "type": "isian",
+     "text": "(Soal Cerita) Dalam sebuah acara gerak jalan, peserta berbaris rapi membentuk barisan. Baris pertama terdiri atas 4 orang, baris kedua 7 orang, baris ketiga 10 orang, dan baris keempat 13 orang. Banyaknya peserta pada baris ke-6 adalah .... orang.",
+     "img": null,
+     "answer": "19",
+     "bahas": "Jumlah peserta per baris bertambah 3 orang: Baris ke-1 = 4, ke-2 = 7, ke-3 = 10, ke-4 = 13, ke-5 = 16, dan ke-6 = 19. Jadi, baris ke-6 berisi 19 orang."
+    }
+   ]
+  }
+ ]
+};
+
+/* ================= state & util ================= */
+const SEC = SOAL.sections;
+const APP = { name:'', perQ:[], cur:null, data:[] };
+const $ = s => document.querySelector(s);
+const fmtT = s => {
+  s = Math.max(0, Math.round(s));
+  const j = Math.floor(s/3600), m = Math.floor((s%3600)/60), d = s%60;
+  return (j ? j + ':' + String(m).padStart(2,'0') : String(m)) + ':' + String(d).padStart(2,'0');
+};
+const norm = v => String(v).trim().toLowerCase().replace(/\s+/g,'').replace(/,/g,'.');
+let toastTimer = null;
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove('show'), 2400);
+}
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  $('#page-' + id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+/* ================= cover ================= */
+(function initCover(){
+  document.title = SOAL.meta.title;
+  $('#cover-title').textContent = SOAL.meta.title;
+  $('#cover-sub').textContent = SOAL.meta.subtitle;
+  const tot = SEC.reduce((a,s)=>a+s.questions.length,0);
+  $('#cover-info').textContent = `📚 ${SEC.length} bagian • ${tot} soal • timer per soal diatur oleh tutor`;
+  $('#btn-mulai').addEventListener('click', () => {
+    const v = $('#nama').value.trim();
+    if(!v){ toast('Tulis dulu namamu ya 😊'); $('#nama').focus(); return; }
+    APP.name = v;
+    buildSettings();
+    showPage('settings');
+  });
+  $('#nama').addEventListener('keydown', e => { if(e.key==='Enter') $('#btn-mulai').click(); });
+})();
+
+/* ================= settings ================= */
+function buildSettings(){
+  const preset = $('#preset-row');
+  preset.innerHTML = '';
+  [30,60,120,180,300,600].forEach(sec => {
+    const b = document.createElement('button');
+    b.className = 'btn small';
+    b.textContent = fmtT(sec) + ' / soal';
+    b.addEventListener('click', () => {
+      SEC.forEach((s,i) => $('#perq-'+i).value = sec);
+      toast('Semua bagian diatur ' + fmtT(sec) + ' per soal');
+    });
+    preset.appendChild(b);
+  });
+
+  const wrap = $('#set-rows'); wrap.innerHTML = '';
+  SEC.forEach((s,i) => {
+    const row = document.createElement('div');
+    row.className = 'set-row';
+    const tot = s.questions.length;
+    row.innerHTML = `<div class="nm">${s.icon} ${s.name}<small>${tot} soal</small></div>`;
+    const inp = document.createElement('input');
+    inp.type = 'number'; inp.id = 'perq-'+i; inp.min = 10; inp.max = 3600; inp.step = 5;
+    inp.value = APP.perQ[i] || 120;
+    row.appendChild(inp);
+    wrap.appendChild(row);
+  });
+}
+$('#btn-set-kembali').addEventListener('click', () => showPage('cover'));
+$('#btn-simpan').addEventListener('click', () => {
+  const adaProgres = APP.data.some(d => d);
+  if(adaProgres && !confirm('Mengubah pengaturan waktu akan MENGHAPUS semua progres jawaban. Lanjutkan?')) return;
+  APP.perQ = SEC.map((s,i) => {
+    let v = parseInt($('#perq-'+i).value, 10);
+    if(isNaN(v) || v < 10) v = 10;
+    if(v > 3600) v = 3600;
+    return v;
+  });
+  APP.data = SEC.map(()=>null);
+  buildMenu();
+  showPage('menu');
+});
+
+/* ================= menu ================= */
+function statusOf(si){
+  const d = APP.data[si];
+  if(!d) return {cls:'blink', txt:'Belum dikerjakan'};
+  const t = SEC[si].questions.length;
+  const done = d.filter(a=>a.checked||a.timeout).length;
+  if(done === 0) return {cls:'blink', txt:'Belum dikerjakan'};
+  if(done >= t) return {cls:'selesai', txt:'Selesai ✓'};
+  return {cls:'progres', txt:`Progres ${done}/${t}`};
+}
+function buildMenu(){
+  $('#halo').textContent = `Halo, ${APP.name}! 👋`;
+  const grid = $('#menu-grid'); grid.innerHTML = '';
+  SEC.forEach((s,i) => {
+    const st = statusOf(i);
+    const card = document.createElement('button');
+    card.className = 'sec-card';
+    card.innerHTML = `
+      <div class="top"><span class="ico">${s.icon}</span><span class="nm">${s.name}</span></div>
+      <div class="meta"><span>📋 ${s.questions.length} soal</span><span>⏱ ${fmtT(APP.perQ[i]||120)}/soal</span></div>
+      <span class="chip ${st.cls}">${st.txt}</span>`;
+    card.addEventListener('click', () => startSection(i));
+    grid.appendChild(card);
+  });
+}
+$('#btn-ubah-waktu').addEventListener('click', () => { buildSettings(); showPage('settings'); });
+function keHasil(){
+  if(!APP.data.some(d=>d)){ toast('Belum ada soal yang dikerjakan'); return; }
+  buildResults(); showPage('results');
+}
+$('#btn-akhiri').addEventListener('click', keHasil);
+$('#btn-akhiri2').addEventListener('click', () => {
+  if(confirm('Akhiri latihan sekarang dan lihat hasil?')) keHasil();
+});
+$('#btn-menu').addEventListener('click', () => { buildMenu(); showPage('menu'); });
+
+/* ================= practice ================= */
+function startSection(si){
+  if(!APP.data[si]){
+    APP.data[si] = SEC[si].questions.map(() => ({
+      choice:null, val:'', checked:false, correct:null, spent:0, remaining:APP.perQ[si], timeout:false
+    }));
+  }
+  const d = APP.data[si];
+  let qi = d.findIndex(a => !a.checked && !a.timeout);
+  if(qi < 0) qi = 0;
+  APP.cur = {si, qi};
+  renderQ();
+  showPage('practice');
+}
+function curQ(){ return SEC[APP.cur.si].questions[APP.cur.qi]; }
+function curA(){ return APP.data[APP.cur.si][APP.cur.qi]; }
+
+function renderQ(){
+  const si = APP.cur.si, qi = APP.cur.qi;
+  const s = SEC[si], q = curQ(), a = curA();
+  $('#pr-title').textContent = s.icon + ' ' + s.name;
+  $('#pr-progress').textContent = `Soal ${qi+1} dari ${s.questions.length}`;
+  $('#q-no').textContent = 'Soal ' + q.n;
+  $('#q-type').textContent = q.type === 'mc' ? '📝 Pilihan Ganda' : '✏️ Isian Singkat';
+
+  const st = $('#q-status');
+  st.style.display = 'none';
+  if(a.checked){ st.style.display=''; st.className='badge-status '+(a.correct?'benar':'salah'); st.textContent = a.correct?'✔ Benar':'✘ Belum tepat'; }
+  else if(a.timeout){ st.style.display=''; st.className='badge-status timeout'; st.textContent='⏰ Waktu habis'; }
+
+  $('#q-text').textContent = q.text;
+  const imgBox = $('#q-img');
+  if(q.img){ imgBox.style.display=''; imgBox.innerHTML = q.img; } else { imgBox.style.display='none'; imgBox.innerHTML=''; }
+
+  const kunciTeks = q.type === 'mc'
+    ? q.options.find(o => o.trim().startsWith(q.answer + '.')).trim()
+    : String(q.answer);
+
+  // opsi / isian
+  const opts = $('#q-opts'); opts.innerHTML = '';
+  const iwrap = $('#isian-wrap');
+  if(q.type === 'mc'){
+    iwrap.style.display = 'none';
+    q.options.forEach(o => {
+      const huruf = o.trim().charAt(0);
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.textContent = o.trim();
+      if(a.checked || a.timeout){
+        b.disabled = true;
+        if(huruf === q.answer) b.classList.add('benar');
+        else if(huruf === a.choice) b.classList.add('salah');
+        else b.classList.add('dim');
+      } else {
+        if(a.choice === huruf) b.classList.add('selected');
+        b.addEventListener('click', () => {
+          a.choice = huruf;
+          opts.querySelectorAll('.opt').forEach(x => x.classList.remove('selected'));
+          b.classList.add('selected');
+        });
+      }
+      opts.appendChild(b);
+    });
+  } else {
+    iwrap.style.display = '';
+    const inp = $('#q-input');
+    inp.disabled = a.checked || a.timeout;
+    inp.value = a.val;
+    if(a.checked){
+      inp.style.borderColor = a.correct ? 'var(--hijau)' : 'var(--merah)';
+    } else { inp.style.borderColor = 'var(--biru)'; }
+    inp.oninput = () => { a.val = inp.value; };
+    inp.onkeydown = e => { if(e.key==='Enter') $('#btn-cek').click(); };
+  }
+
+  // feedback
+  const fb = $('#feedback');
+  if(a.checked || a.timeout){
+    fb.className = 'show ' + (a.timeout ? 'timeout' : (a.correct ? 'benar' : 'salah'));
+    $('#verdict').textContent = a.timeout
+      ? '⏰ Waktu habis!'
+      : (a.correct ? '🎉 Benar! Hebat!' : '😔 Belum tepat. Semangat!');
+    $('#kunci').innerHTML = '🔑 Jawaban benar: <b>' + kunciTeks + '</b>';
+    $('#bahas').innerHTML = '<b>💡 Pembahasan:</b>\n' + q.bahas;
+  } else {
+    fb.className = ''; 
+  }
+
+  // tombol
+  $('#btn-prev').disabled = qi === 0;
+  const cek = $('#btn-cek');
+  if(a.checked){ cek.disabled = true; cek.textContent = '✓ Sudah diperiksa'; }
+  else if(a.timeout){ cek.disabled = true; cek.textContent = '⏰ Waktu habis'; }
+  else { cek.disabled = false; cek.textContent = '✔ Cek Jawaban'; }
+  $('#btn-next').textContent = qi === s.questions.length - 1 ? 'Selesai ✓' : 'Berikutnya ▶';
+
+  updateTimer();
+}
+function updateTimer(){
+  const a = curA();
+  const t = $('#timer');
+  t.textContent = fmtT(a.checked || a.timeout ? a.spent : a.remaining);
+  const berjalan = !a.checked && !a.timeout;
+  t.classList.toggle('low', berjalan && a.remaining <= 10);
+}
+$('#btn-prev').addEventListener('click', () => {
+  if(APP.cur.qi > 0){ APP.cur.qi--; renderQ(); }
+});
+$('#btn-next').addEventListener('click', () => {
+  const si = APP.cur.si, n = SEC[si].questions.length;
+  if(APP.cur.qi < n - 1){ APP.cur.qi++; renderQ(); }
+  else {
+    const st = statusOf(si);
+    toast(`${st.txt === 'Selesai ✓' ? 'Bagian ' + SEC[si].name + ' selesai! 🎉' : 'Masih ada soal yang belum diperiksa'} `);
+    buildMenu(); showPage('menu');
+  }
+});
+$('#btn-cek').addEventListener('click', () => {
+  const a = curA(), q = curQ();
+  if(a.checked || a.timeout) return;
+  if(q.type === 'mc'){
+    if(!a.choice){ toast('Pilih salah satu jawaban dulu 😊'); return; }
+  } else {
+    if(!a.val.trim()){ toast('Tulis jawabanmu dulu 😊'); $('#q-input').focus(); return; }
+  }
+  const ok = q.type === 'mc'
+    ? a.choice === q.answer
+    : norm(a.val) === norm(q.answer);
+  a.checked = true; a.correct = ok;
+  a.spent = APP.perQ[APP.cur.si] - a.remaining;
+  renderQ();
+  if(ok) toast('🎉 Jawaban benar!');
+});
+
+/* timer per soal — hanya berjalan saat soal sedang ditampilkan & belum diperiksa */
+setInterval(() => {
+  if(APP.cur && $('#page-practice').classList.contains('active')){
+    const a = curA();
+    if(!a.checked && !a.timeout){
+      a.remaining--;
+      if(a.remaining <= 0){
+        a.remaining = 0; a.timeout = true; a.spent = APP.perQ[APP.cur.si];
+        renderQ();
+      } else updateTimer();
+    }
+  }
+}, 1000);
+
+/* ================= hasil ================= */
+function buildResults(){
+  $('#res-name').textContent = 'Siswa: ' + APP.name + ' • ' + SOAL.meta.title;
+  const body = $('#res-body'); body.innerHTML = '';
+  let gB=0, gS=0, gT=0, gTot=0, gSoal=0;
+  SEC.forEach((s,si) => {
+    const d = APP.data[si];
+    const n = s.questions.length;
+    let benar=0, salah=0, tidak=n, waktu=0, attempted=0;
+    if(d){
+      tidak = 0;
+      d.forEach(a => {
+        if(a.checked){ a.correct ? benar++ : salah++; attempted++; waktu += a.spent; }
+        else if(a.timeout){ attempted++; waktu += a.spent; }
+        else tidak++;
+      });
+    }
+    const avg = attempted ? waktu/attempted : 0;
+    const skor = d ? Math.round(benar/n*100) + '%' : '—';
+    const tr = document.createElement('tr');
+    if(!d){
+      tr.innerHTML = `<td>${s.icon} ${s.name}</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>`;
+    } else {
+      tr.innerHTML = `<td>${s.icon} ${s.name}</td>
+        <td><span class="pill-b">${benar}</span></td>
+        <td><span class="pill-s">${salah}</span></td>
+        <td><span class="pill-t">${tidak}</span></td>
+        <td>${fmtT(waktu)}</td>
+        <td>${attempted ? fmtT(avg) : '—'}</td>
+        <td><b>${skor}</b></td>`;
+      gB+=benar; gS+=salah; gT+=tidak; gTot+=waktu; gSoal+=n;
+    }
+    body.appendChild(tr);
+  });
+  const tr = document.createElement('tr');
+  tr.className = 'total';
+  const attemptedAll = gB + gS;
+  tr.innerHTML = `<td>TOTAL KESELURUHAN</td>
+    <td><span class="pill-b">${gB}</span></td>
+    <td><span class="pill-s">${gS}</span></td>
+    <td><span class="pill-t">${gT}</span></td>
+    <td>${fmtT(gTot)}</td>
+    <td>${attemptedAll ? fmtT(gTot/attemptedAll) : '—'}</td>
+    <td><b>${gSoal ? Math.round(gB/gSoal*100)+'%' : '—'}</b></td>`;
+  body.appendChild(tr);
+}
+$('#btn-home').addEventListener('click', () => { buildMenu(); showPage('menu'); });
+$('#btn-ulang').addEventListener('click', () => {
+  if(confirm('Hapus semua hasil dan mulai latihan baru dari awal?')){
+    APP.data = SEC.map(()=>null);
+    buildMenu(); showPage('menu');
+    toast('Latihan baru siap dimulai 💪');
+  }
+});
+</script>
+</body>
+</html>
