@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petualangan Bilangan Tersembunyi — Matematika Kelas 1 SD</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕵️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ============ DASAR ============ */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --ink:#33305e;
+  --ink-soft:#5c5890;
+  --paper:#ffffff;
+  --purple:#7c6cf0;
+  --purple-d:#5b4bd4;
+  --pink:#ff6b9d;
+  --pink-d:#e94e83;
+  --orange:#ff9f43;
+  --orange-d:#e8842a;
+  --yellow:#ffd93d;
+  --green:#3ec27e;
+  --green-d:#2ba264;
+  --blue:#4d96ff;
+  --blue-d:#3a7be0;
+  --red:#ff5e5e;
+  --line:rgba(51,48,94,.14);
+}
+html,body{height:100%}
+body{
+  font-family:'Nunito','Baloo 2','Comic Sans MS','Trebuchet MS',sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(rgba(124,108,240,.10) 1.6px, transparent 1.7px) 0 0/26px 26px,
+    linear-gradient(160deg,#fff7e6 0%,#f2efff 46%,#e8f7ef 100%);
+  overflow:hidden;
+}
+h1,h2,h3,h4,.display{font-family:'Baloo 2','Nunito','Comic Sans MS','Trebuchet MS',sans-serif;line-height:1.15}
+button{font-family:inherit;cursor:pointer}
+.wrap{width:min(980px,100% - 32px);margin:0 auto}
+
+/* ============ BILAH ATAS ============ */
+#topbar{
+  position:fixed;top:0;left:0;right:0;z-index:50;height:60px;
+  display:flex;align-items:center;gap:12px;padding:0 16px;
+  background:rgba(255,255,255,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:3px solid rgba(51,48,94,.08);
+}
+.brand{font-family:'Baloo 2';font-weight:800;font-size:1.02rem;white-space:nowrap;color:var(--purple-d);display:flex;align-items:center;gap:6px}
+.ptrack{flex:1;height:12px;background:#e8e5ff;border-radius:99px;overflow:hidden;min-width:60px}
+.pfill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--purple),var(--pink));transition:width .45s ease}
+#scount{font-weight:900;font-size:.85rem;color:var(--ink-soft);white-space:nowrap;background:#fff;border:2px solid var(--line);border-radius:99px;padding:5px 12px}
+
+/* ============ BILAH BAWAH / NAVIGASI ============ */
+#bottombar{
+  position:fixed;bottom:0;left:0;right:0;z-index:50;height:72px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px;
+  background:rgba(255,255,255,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-top:3px solid rgba(51,48,94,.08);
+}
+#seclabel{font-weight:900;font-size:.85rem;color:var(--ink-soft);letter-spacing:.4px;text-transform:uppercase;
+  max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.navbtns{display:flex;gap:10px}
+.nb{
+  border:none;border-radius:99px;padding:12px 20px;font-weight:900;font-size:.95rem;
+  background:var(--ink);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.25);transition:transform .12s,opacity .2s;
+}
+.nb:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.nb:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.nb.next{background:linear-gradient(135deg,var(--purple),var(--purple-d))}
+.nb.home{background:linear-gradient(135deg,var(--orange),var(--orange-d))}
+
+/* ============ SLIDE ============ */
+.slide{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;padding:76px 0 92px;display:none;scrollbar-width:thin}
+.slide.active{display:block;animation:fadeUp .45s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.pad-top{padding-top:14px}
+
+/* ============ KOMPONEN UMUM ============ */
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:24px;box-shadow:0 8px 0 rgba(51,48,94,.16);padding:20px}
+.card.soft{border-color:var(--line);box-shadow:0 8px 24px rgba(51,48,94,.08)}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:.78rem;letter-spacing:1.6px;
+  text-transform:uppercase;color:var(--purple-d);background:#efeaff;border:2px solid rgba(124,108,240,.35);
+  padding:8px 16px;border-radius:99px}
+.h-title{font-size:clamp(1.7rem,4.6vw,2.6rem);font-weight:800;margin:14px 0 6px;color:var(--ink)}
+.h-sub{font-size:clamp(.95rem,2.4vw,1.08rem);color:var(--ink-soft);font-weight:700;max-width:62ch}
+.chip{display:inline-flex;align-items:center;gap:7px;background:#fff;border:2.5px solid var(--ink);border-radius:99px;
+  padding:8px 14px;font-weight:900;font-size:.88rem;box-shadow:0 4px 0 rgba(51,48,94,.15)}
+.btn{
+  border:3px solid var(--ink);border-radius:99px;padding:14px 26px;font-weight:900;font-size:1rem;
+  box-shadow:0 6px 0 rgba(51,48,94,.35);transition:transform .12s,box-shadow .12s,opacity .2s;color:var(--ink);background:#fff;
+}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(51,48,94,.35)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.big{font-size:clamp(1.05rem,3vw,1.25rem);padding:18px 38px}
+.btn.purple{background:linear-gradient(135deg,var(--purple),var(--purple-d));color:#fff}
+.btn.pink{background:linear-gradient(135deg,var(--pink),var(--pink-d));color:#fff}
+.btn.green{background:linear-gradient(135deg,var(--green),var(--green-d));color:#fff}
+.btn.orange{background:linear-gradient(135deg,var(--orange),var(--orange-d));color:#fff}
+.btn.ghost{background:#fff;color:var(--purple-d)}
+.note{border-radius:18px;padding:14px 16px;font-weight:800;font-size:.95rem;line-height:1.55}
+.note.info{background:#eef4ff;border:2.5px dashed var(--blue);color:#2b5fb8}
+.note.tip{background:#fff8e1;border:2.5px dashed var(--orange);color:#a35b0f}
+.note.warn{background:#ffeef1;border:2.5px dashed var(--pink);color:#c2355f}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.center{text-align:center}
+.mt{margin-top:18px}.mt-s{margin-top:10px}.mb{margin-bottom:16px}
+
+/* ============ COVER ============ */
+#s-cover .wrap{position:relative;min-height:calc(100dvh - 170px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:18px}
+.cover-title{font-size:clamp(2.3rem,7.5vw,4.2rem);font-weight:800}
+.cover-title .grad{background:linear-gradient(90deg,var(--purple),var(--pink),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cover-sub{font-size:clamp(1rem,2.6vw,1.2rem);color:var(--ink-soft);font-weight:800;max-width:56ch}
+.cover-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.fnum{position:absolute;font-family:'Baloo 2';font-weight:800;opacity:.5;user-select:none;pointer-events:none;animation:floaty 6s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-16px) rotate(6deg)}}
+.hint{font-size:.82rem;color:var(--ink-soft);font-weight:800}
+
+/* ============ AGENDA ============ */
+.stops{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.stop{display:flex;align-items:center;gap:14px;background:#fff;border:3px solid var(--ink);border-radius:20px;
+  padding:14px 16px;box-shadow:0 6px 0 rgba(51,48,94,.14);cursor:pointer;transition:transform .15s}
+.stop:hover{transform:translateX(6px)}
+.stop .bub{flex:0 0 46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:'Baloo 2';font-weight:800;font-size:1.2rem;color:#fff;background:var(--purple);border:3px solid var(--ink)}
+.stop:nth-child(2) .bub{background:var(--blue)}
+.stop:nth-child(3) .bub{background:var(--pink)}
+.stop:nth-child(4) .bub{background:var(--orange)}
+.stop:nth-child(5) .bub{background:var(--green)}
+.stop:nth-child(6) .bub{background:var(--purple-d)}
+.stop:nth-child(7) .bub{background:var(--red)}
+.stop .st-t{font-weight:900;font-size:1.02rem}
+.stop .st-d{font-weight:700;font-size:.85rem;color:var(--ink-soft)}
+.stop .go{margin-left:auto;font-weight:900;color:var(--purple-d);white-space:nowrap;font-size:.9rem}
+
+/* ============ PAPAN ANGKA (GENAP/GANJIL) ============ */
+.nboard{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:10px}
+.nbtn{
+  aspect-ratio:1;border:3px solid var(--ink);border-radius:16px;background:#fff;font-family:'Baloo 2';
+  font-weight:800;font-size:clamp(1.1rem,3.4vw,1.5rem);box-shadow:0 5px 0 rgba(51,48,94,.18);transition:transform .12s;
+}
+.nbtn:hover{transform:translateY(-3px)}
+.nbtn:active{transform:translateY(2px)}
+.nbtn.genap{background:#d9f6e6;border-color:var(--green-d);color:var(--green-d)}
+.nbtn.ganjil{background:#ffe1ea;border-color:var(--pink-d);color:var(--pink-d)}
+.legend{display:flex;gap:12px;flex-wrap:wrap}
+.legend span{font-weight:900;font-size:.85rem;display:inline-flex;align-items:center;gap:6px}
+.dotsw{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:34px}
+.pair{display:inline-flex;gap:4px;background:#eef7ff;border:2px solid var(--blue);border-radius:12px;padding:5px 7px}
+.pair.left{background:#fff0f3;border-color:var(--pink)}
+.pdot{width:13px;height:13px;border-radius:50%;background:var(--blue);display:inline-block}
+.pair.left .pdot{background:var(--pink)}
+.pmsg{font-weight:900;font-size:1rem;line-height:1.6}
+
+/* ============ PERBANDINGAN ============ */
+.croc{display:flex;align-items:center;justify-content:center;gap:14px;font-family:'Baloo 2';font-weight:800;
+  font-size:clamp(2rem,7vw,3.2rem);background:#fff;border:3px solid var(--ink);border-radius:20px;
+  padding:16px;box-shadow:0 6px 0 rgba(51,48,94,.15)}
+.croc .sym{color:var(--orange)}
+.symrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.symbtn{
+  min-width:74px;border:3px solid var(--ink);border-radius:16px;background:#fff;font-family:'Baloo 2';font-weight:800;
+  font-size:1.8rem;padding:10px 16px;box-shadow:0 5px 0 rgba(51,48,94,.2);transition:transform .12s;
+}
+.symbtn:hover{transform:translateY(-3px)}
+.symbtn.good{background:#d9f6e6;border-color:var(--green-d);color:var(--green-d)}
+.symbtn.bad{background:#ffe1ea;border-color:var(--pink-d);color:var(--pink-d)}
+#cmp-score{font-weight:900;color:var(--purple-d)}
+
+/* ============ GARIS BILANGAN (KATA AJAIB) ============ */
+.numline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 4px}
+.nlchip{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:.95rem;
+  background:#eceafc;color:#9c96c9;border:2px solid transparent}
+.nlchip.on{background:#c9f4dd;color:var(--green-d);border-color:var(--green-d)}
+.nlchip.start{box-shadow:0 0 0 3px var(--yellow)}
+.nllabel{font-weight:900;font-size:.92rem;margin-top:12px}
+.miniq{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:16px;box-shadow:0 6px 0 rgba(51,48,94,.14)}
+.miniq .mq-q{font-weight:900;font-size:1rem;margin-bottom:10px}
+.mq-opts{display:flex;gap:10px;flex-wrap:wrap}
+.mq-opt{border:2.5px solid var(--ink);border-radius:14px;background:#fafaff;padding:10px 14px;font-weight:800;font-size:.92rem;box-shadow:0 4px 0 rgba(51,48,94,.15)}
+.mq-opt.good{background:#d9f6e6;border-color:var(--green-d)}
+.mq-opt.bad{background:#ffe1ea;border-color:var(--pink-d)}
+.mq-msg{margin-top:10px;font-weight:900;font-size:.92rem;min-height:1.3em}
+
+/* ============ FLIP CARD OPERASI ============ */
+.flipgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.flip{perspective:1100px;cursor:pointer;height:250px}
+.flip-inner{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid var(--ink);
+  border-radius:24px;box-shadow:0 6px 0 rgba(51,48,94,.18);display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:8px;padding:16px;text-align:center}
+.face.front{background:#fff}
+.face.front .op-ico{font-size:clamp(2.6rem,8vw,3.6rem);font-family:'Baloo 2';font-weight:800}
+.face.front .op-nm{font-weight:900;font-size:1.15rem}
+.face.front .op-tap{font-size:.8rem;font-weight:800;color:var(--ink-soft)}
+.face.back{transform:rotateY(180deg);color:#fff;font-weight:800;font-size:.98rem;line-height:1.55}
+.face.back.add{background:linear-gradient(150deg,#63b3ff,#3a7be0)}
+.face.back.sub{background:linear-gradient(150deg,#ff8bb0,#e94e83)}
+.face.back.mul{background:linear-gradient(150deg,#ffb75e,#e8842a)}
+.face.back.div{background:linear-gradient(150deg,#5fd59b,#2ba264)}
+.face.back .ex{font-family:'Baloo 2';font-size:1.5rem;font-weight:800}
+
+/* ============ TABEL KATA AJAIB ============ */
+.tscroll{overflow-x:auto;border-radius:20px;border:3px solid var(--ink);background:#fff;box-shadow:0 6px 0 rgba(51,48,94,.14)}
+table.magic{width:100%;border-collapse:collapse;min-width:520px}
+table.magic th{background:var(--purple);color:#fff;font-family:'Baloo 2';font-size:1rem;padding:12px 14px;text-align:left}
+table.magic td{padding:12px 14px;border-top:2px solid var(--line);font-weight:800;font-size:.95rem;vertical-align:top}
+table.magic tr:nth-child(even) td{background:#f8f7ff}
+table.magic .kw{color:var(--pink-d);white-space:nowrap}
+table.magic .mv{color:var(--green-d)}
+
+/* ============ TRIK 3 LANGKAH ============ */
+.steps{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+.stepcard{display:flex;gap:16px;align-items:flex-start;background:#fff;border:3px solid var(--ink);border-radius:22px;
+  padding:18px;box-shadow:0 6px 0 rgba(51,48,94,.15)}
+.stepcard .ic{flex:0 0 58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:1.8rem;border:3px solid var(--ink);background:var(--yellow)}
+.stepcard:nth-child(2) .ic{background:#cde4ff}
+.stepcard:nth-child(3) .ic{background:#d9f6e6}
+.stepcard h3{font-size:1.12rem;margin-bottom:4px}
+.stepcard p{font-weight:700;font-size:.94rem;color:var(--ink-soft);line-height:1.55}
+.stepcard .tag{display:inline-block;margin-top:8px;background:#efeaff;color:var(--purple-d);border-radius:99px;padding:4px 12px;font-size:.78rem;font-weight:900}
+
+/* ============ CONTOH REVEAL ============ */
+.bubble{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:18px 20px;box-shadow:0 6px 0 rgba(51,48,94,.15);
+  font-weight:800;font-size:1.02rem;line-height:1.7;position:relative}
+.rstep{display:none;background:#fff;border:3px solid var(--ink);border-radius:20px;padding:16px;box-shadow:0 6px 0 rgba(51,48,94,.14);margin-top:12px;animation:fadeUp .4s ease both}
+.rstep.show{display:block}
+.rstep h4{color:var(--purple-d);margin-bottom:8px;font-size:1.02rem}
+.rstep p{font-weight:700;font-size:.95rem;line-height:1.7}
+.answercard{display:none;margin-top:12px;background:linear-gradient(135deg,#fff3c4,#ffe9a8);border:3px solid var(--orange-d);
+  border-radius:20px;padding:18px;text-align:center;animation:pop .5s ease both}
+.answercard.show{display:block}
+@keyframes pop{0%{transform:scale(.8);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+.answercard .ans-big{font-family:'Baloo 2';font-size:clamp(2.4rem,8vw,3.4rem);font-weight:800;color:var(--orange-d)}
+.cand{display:inline-flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.cand span{background:#efeaff;border:2px solid var(--purple);color:var(--purple-d);border-radius:10px;padding:4px 10px;font-weight:900}
+.cand span.cut{text-decoration:line-through;opacity:.5;background:#ffe1ea;border-color:var(--pink)}
+.cand span.keep{background:#d9f6e6;border-color:var(--green-d);color:var(--green-d)}
+
+/* ============ KUIS ============ */
+.qhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.qchips{display:flex;gap:8px;flex-wrap:wrap}
+.qchip{background:#fff;border:2.5px solid var(--ink);border-radius:99px;padding:7px 14px;font-weight:900;font-size:.85rem;box-shadow:0 3px 0 rgba(51,48,94,.14)}
+.qchip.accent{background:linear-gradient(135deg,#e6f9ef,#d9f6e6);border-color:var(--green-d);color:var(--green-d)}
+.qbar{height:12px;background:#e8e5ff;border-radius:99px;overflow:hidden;margin:12px 0 16px}
+.qbarfill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--green),var(--blue));transition:width .4s}
+.qtext{font-size:clamp(1.02rem,2.8vw,1.18rem);font-weight:800;line-height:1.75}
+.optgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.opt{
+  display:flex;align-items:center;justify-content:center;gap:10px;border:3px solid var(--ink);border-radius:20px;
+  background:#fff;font-family:'Baloo 2';font-weight:800;font-size:clamp(1.5rem,5vw,2.1rem);padding:18px 10px;
+  box-shadow:0 6px 0 rgba(51,48,94,.18);transition:transform .12s,background .2s;
+}
+.opt:hover{transform:translateY(-3px)}
+.opt .ol{font-size:.9rem;color:var(--ink-soft)}
+.opt.sel{background:#efeaff;border-color:var(--purple-d);color:var(--purple-d);transform:translateY(-3px)}
+.opt.correct{background:#d9f6e6;border-color:var(--green-d);color:var(--green-d)}
+.opt.wrong{background:#ffe1ea;border-color:var(--pink-d);color:var(--pink-d);animation:shake .35s ease}
+.opt:disabled{cursor:default;opacity:1}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.qbtns{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+.feedback{display:none;margin-top:16px}
+.feedback.show{display:block}
+.fb-banner{border-radius:16px;padding:14px 16px;font-weight:900;font-size:1.05rem;margin-bottom:12px}
+.fb-banner.ok{background:#d9f6e6;border:3px solid var(--green-d);color:var(--green-d)}
+.fb-banner.no{background:#ffe9ed;border:3px solid var(--pink-d);color:#c2355f}
+.expl{background:#fffbe8;border:3px dashed var(--orange);border-radius:16px;padding:14px 16px;font-weight:700;
+  font-size:.95rem;line-height:1.8;color:#7c4a12}
+.expl b{color:#c96a10}
+.locknote{font-size:.85rem;font-weight:800;color:var(--ink-soft);margin-top:12px}
+
+/* ============ SKOR ============ */
+.scorewrap{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.scorecircle{
+  width:min(300px,72vw);aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:conic-gradient(var(--green) calc(var(--pc)*1%),#e8e5ff 0);border:6px solid var(--ink);
+  box-shadow:0 10px 0 rgba(51,48,94,.18);position:relative;
+}
+.scorecircle::before{content:"";position:absolute;inset:22px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+.scorecircle .sc-in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:2px}
+.sc-frac{font-family:'Baloo 2';font-weight:800;font-size:clamp(2.2rem,7vw,3.2rem)}
+.sc-pct{font-weight:900;color:var(--ink-soft)}
+.stars{font-size:clamp(1.8rem,6vw,2.6rem);letter-spacing:6px}
+.stars .off{opacity:.22;filter:grayscale(1)}
+#recap{max-width:60ch}
+
+/* ============ REFLEKSI & THANKS ============ */
+.refl{background:#fff;border:3px dashed var(--purple);border-radius:20px;padding:16px 18px;margin-top:12px;font-weight:700;line-height:1.6}
+.refl li{margin:8px 0 0 20px}
+.learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
+.learn .lcard{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:16px;box-shadow:0 6px 0 rgba(51,48,94,.14);font-weight:800;font-size:.93rem;line-height:1.55}
+.learn .lcard .lic{font-size:1.7rem;display:block;margin-bottom:6px}
+#s-thanks .wrap{min-height:calc(100dvh - 170px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px}
+.thanks-big{font-size:clamp(2.2rem,7vw,3.8rem);font-weight:800}
+.thanks-big .grad{background:linear-gradient(90deg,var(--pink),var(--orange),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
+#confetti{position:fixed;inset:0;z-index:200;pointer-events:none;display:none}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:640px){
+  #topbar{gap:8px;padding:0 10px}
+  .brand span.bname{display:none}
+  #scount{padding:4px 9px;font-size:.75rem}
+  .grid2{grid-template-columns:1fr}
+  .grid3{grid-template-columns:1fr}
+  .optgrid{gap:10px}
+  .nb{padding:11px 16px;font-size:.88rem}
+  .stop .go{display:none}
+  .fnum.small-hide{display:none}
+  .slide{padding:72px 0 88px}
+}
+@media (min-width:641px) and (max-width:900px){
+  .grid3{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- Bilah atas: progres -->
+<header id="topbar">
+  <div class="brand">🔢 <span class="bname">Bilangan Kelas 1 SD</span></div>
+  <div class="ptrack"><div class="pfill" id="pfill"></div></div>
+  <div id="scount">1 / 14</div>
+</header>
+
+<!-- Kanvas konfeti -->
+<canvas id="confetti"></canvas>
+
+<!-- ================= SLIDE 1 : COVER ================= -->
+<section class="slide" id="s-cover" data-sec="Selamat Datang">
+  <span class="fnum small-hide" style="top:12%;left:6%;font-size:3rem;color:#7c6cf0;animation-delay:.1s">2</span>
+  <span class="fnum" style="top:18%;right:8%;font-size:2.6rem;color:#ff6b9d;animation-delay:.8s">7</span>
+  <span class="fnum small-hide" style="bottom:20%;left:10%;font-size:2.4rem;color:#3ec27e;animation-delay:1.4s">8</span>
+  <span class="fnum" style="bottom:26%;right:6%;font-size:3rem;color:#ff9f43;animation-delay:.5s">13</span>
+  <span class="fnum small-hide" style="top:40%;left:3%;font-size:2rem;color:#4d96ff;animation-delay:2s">4</span>
+  <span class="fnum small-hide" style="top:52%;right:3%;font-size:2rem;color:#e94e83;animation-delay:1.7s">20</span>
+  <div class="wrap">
+    <span class="kicker">🧮 Matematika Seru • Kelas 1 SD</span>
+    <h1 class="cover-title">Misteri <span class="grad">Bilangan Tersembunyi</span> 🔍</h1>
+    <p class="cover-sub">Ayo jadi Detektif Bilangan! Kita akan mengenal bilangan genap &amp; ganjil,
+      bermain dengan <b>lebih dari</b> dan <b>kurang dari</b>, berlatih operasi hitung,
+      lalu menemukan bilangan rahasia dari ciri-cirinya!</p>
+    <div class="cover-chips">
+      <span class="chip">🔢 Bilangan 1 – 20</span>
+      <span class="chip">🟢🩷 Genap &amp; Ganjil</span>
+      <span class="chip">➕➖✖️➗ 4 Operasi Hitung</span>
+      <span class="chip">🎯 20 Soal Interaktif</span>
+    </div>
+    <button class="btn purple big" onclick="goNext()">🚀 Mulai Petualangan!</button>
+    <p class="hint">💡 Gunakan tombol ◀ ▶ di bawah, tombol panah di papan ketik, atau usap layar di ponsel</p>
+  </div>
+</section>
+
+<!-- ================= SLIDE 2 : PETA PETUALANGAN ================= -->
+<section class="slide" id="s-agenda" data-sec="Peta Petualangan">
+  <div class="wrap">
+    <span class="kicker">🗺️ Rencana Hari Ini</span>
+    <h2 class="h-title">Peta Petualangan Kita</h2>
+    <p class="h-sub">Klik salah satu pemberhentian untuk langsung melompat ke sana! 👇</p>
+    <div class="stops">
+      <div class="stop" onclick="goId('s-genap')"><div class="bub">1</div>
+        <div><div class="st-t">🟢🩷 Keluarga Genap &amp; Ganjil</div>
+        <div class="st-d">Bilangan yang punya pasangan vs yang jomblo — dan cara cepat mengenalinya.</div></div>
+        <span class="go">Lihat →</span></div>
+      <div class="stop" onclick="goId('s-band')"><div class="bub">2</div>
+        <div><div class="st-t">⚖️ Lebih dari &amp; Kurang dari</div>
+        <div class="st-d">Rahasia mulut buaya 🐊 dan latihan kilat memilih tanda &gt;, &lt;, =.</div></div>
+        <span class="go">Lihat →</span></div>
+      <div class="stop" onclick="goId('s-ajaib')"><div class="bub">3</div>
+        <div><div class="st-t">✨ Kata Ajaib &ldquo;Tidak Kurang&rdquo; &amp; &ldquo;Tidak Lebih&rdquo;</div>
+        <div class="st-d">Kata-kata yang sering mengecoh — jangan sampai tertukar!</div></div>
+        <span class="go">Lihat →</span></div>
+      <div class="stop" onclick="goId('s-ops')"><div class="bub">4</div>
+        <div><div class="st-t">➕➖✖️➗ Operasi Hitung</div>
+        <div class="st-d">Tambah, kurang, kali, dan bagi — dengan kartu ajaib yang bisa dibalik!</div></div>
+        <span class="go">Lihat →</span></div>
+      <div class="stop" onclick="goId('s-kata')"><div class="bub">5</div>
+        <div><div class="st-t">📖 Kamus Kata Soal Cerita</div>
+        <div class="st-d">Menerjemahkan kalimat panjang menjadi petunjuk yang mudah.</div></div>
+        <span class="go">Lihat →</span></div>
+      <div class="stop" onclick="goId('s-trik')"><div class="bub">6</div>
+        <div><div class="st-t">🕵️ Trik Detektif: 3 Langkah Ajaib</div>
+        <div class="st-d">Resep rahasia menemukan bilangan tersembunyi, plus contoh bersama.</div></div>
+        <span class="go">Lihat →</span></div>
+      <div class="stop" onclick="goId('s-intro')"><div class="bub">7</div>
+        <div><div class="st-t">🎯 Latihan 20 Soal + Skor Akhir</div>
+        <div class="st-d">Saatnya beraksi! Jawab, cek, baca pembahasan, dan raih skor terbaikmu.</div></div>
+        <span class="go">Mulai →</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 3 : GENAP & GANJIL ================= -->
+<section class="slide" id="s-genap" data-sec="Materi 1 • Genap & Ganjil">
+  <div class="wrap">
+    <span class="kicker">🟢🩷 Materi 1</span>
+    <h2 class="h-title">Keluarga Genap &amp; Keluarga Ganjil</h2>
+    <p class="h-sub">Bayangkan kita <b>memasangkan kaus kaki 👟👟</b>. Bilangan <b>genap</b> adalah bilangan yang
+      semua kakinya punya pasangan. Bilangan <b>ganjil</b> selalu menyisakan <b>satu kaus kaki yang jomblo</b> —
+      tidak punya pasangan!</p>
+
+    <div class="grid2 mt">
+      <div class="card" style="border-color:var(--green-d)">
+        <h3 style="color:var(--green-d)">💚 Bilangan GENAP</h3>
+        <div class="dotsw mt-s">
+          <span class="pair"><span class="pdot"></span><span class="pdot"></span></span>
+          <span class="pair"><span class="pdot"></span><span class="pdot"></span></span>
+          <span class="pair"><span class="pdot"></span><span class="pdot"></span></span>
+        </div>
+        <p class="mt-s" style="font-weight:800;font-size:.93rem;line-height:1.6">Contoh <b>6</b>: bisa jadi 3 pasang rata.
+          Semua punya teman! → 2, 4, 6, 8, 10, 12, 14, 16, 18, 20 …</p>
+      </div>
+      <div class="card" style="border-color:var(--pink-d)">
+        <h3 style="color:var(--pink-d)">🩷 Bilangan GANJIL</h3>
+        <div class="dotsw mt-s">
+          <span class="pair"><span class="pdot"></span><span class="pdot"></span></span>
+          <span class="pair"><span class="pdot"></span><span class="pdot"></span></span>
+          <span class="pair left"><span class="pdot"></span></span>
+        </div>
+        <p class="mt-s" style="font-weight:800;font-size:.93rem;line-height:1.6">Contoh <b>5</b>: 2 pasang + <b>1 jomblo</b>.
+          Selalu sisa satu! → 1, 3, 5, 7, 9, 11, 13, 15, 17, 19 …</p>
+      </div>
+    </div>
+
+    <div class="note tip mt">⚡ <b>Trik cepat!</b> Tidak perlu memasangkan satu-satu. Lihat saja <b>angka TERAKHIR</b>-nya:
+      berakhir <b>0, 2, 4, 6, 8</b> → GENAP. Berakhir <b>1, 3, 5, 7, 9</b> → GANJIL.
+      Contoh: 1<b>4</b> berakhir 4 → genap. 1<b>7</b> berakhir 7 → ganjil.</div>
+
+    <div class="card soft mt">
+      <h3>🖱️ Yuk, Uji Sendiri! Klik Angkanya:</h3>
+      <p style="font-weight:700;color:var(--ink-soft);font-size:.9rem;margin-top:4px">Setiap angka yang kamu klik akan
+        menunjukkan pasangan-pasangannya. Hijau = genap, merah muda = ganjil.</p>
+      <div class="nboard mt" id="nboard"></div>
+      <div class="mt" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <div class="dotsw" id="dotviz"></div>
+        <button class="btn ghost" style="margin-left:auto" onclick="resetBoard()">🧹 Bersihkan</button>
+      </div>
+      <p class="pmsg mt-s" id="genmsg">Klik salah satu angka di atas untuk melihat pasangannya! 👆</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 4 : LEBIH DARI & KURANG DARI ================= -->
+<section class="slide" id="s-band" data-sec="Materi 2 • Lebih & Kurang">
+  <div class="wrap">
+    <span class="kicker">⚖️ Materi 2</span>
+    <h2 class="h-title">Lebih dari &amp; Kurang dari</h2>
+    <p class="h-sub">Kenalan dengan <b>buaya lapar 🐊</b>! Mulut buaya selalu terbuka lebar ke arah bilangan yang
+      <b>LEBIH BESAR</b>, karena dia ingin memakan yang paling banyak!</p>
+
+    <div class="grid2 mt">
+      <div class="card center">
+        <div class="croc"><span>8</span><span class="sym">&gt;</span><span>3</span></div>
+        <p class="mt-s" style="font-weight:800">Dibaca: <b>&ldquo;delapan lebih besar dari tiga&rdquo;</b>.
+          Mulut terbuka ke arah 8 karena 8 lebih besar.</p>
+      </div>
+      <div class="card center">
+        <div class="croc"><span>3</span><span class="sym">&lt;</span><span>8</span></div>
+        <p class="mt-s" style="font-weight:800">Dibaca: <b>&ldquo;tiga kurang dari delapan&rdquo;</b>.
+          Mulut tetap terbuka ke arah 8!</p>
+      </div>
+    </div>
+
+    <div class="note info mt">📌 <b>Ingat:</b> &ldquo;<b>lebih dari / lebih kecil dari</b>&rdquo; artinya sama dengan
+      &ldquo;<b>lebih besar dari / kurang dari</b>&rdquo;. Kalau kedua bilangan sama, gunakan tanda <b>=</b> (sama dengan).
+      Contoh: 6 = 6.</div>
+
+    <div class="card soft mt">
+      <h3>🎮 Latihan Kilat: Pilih Tanda yang Tepat!</h3>
+      <p style="font-weight:700;color:var(--ink-soft);font-size:.9rem;margin-top:4px">Klik tanda yang benar untuk setiap
+        pasangan bilangan. Ada <span id="cmp-total">5</span> ronde. Semangat! 💪</p>
+      <div class="croc mt"><span id="cmp-left">8</span><span class="sym" id="cmp-slot">?</span><span id="cmp-right">3</span></div>
+      <div class="symrow mt">
+        <button class="symbtn" onclick="judge('&gt;')">&gt;</button>
+        <button class="symbtn" onclick="judge('&lt;')">&lt;</button>
+        <button class="symbtn" onclick="judge('=')">=</button>
+      </div>
+      <p class="pmsg mt-s" id="cmp-msg">Ronde 1 dari 5 — pilih tanda yang tepat! 👆</p>
+      <div class="mt-s" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+        <span id="cmp-score">Benar: 0</span>
+        <button class="btn ghost" style="margin-left:auto" onclick="cmpReset()">🔄 Ulangi Permainan</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 5 : KATA AJAIB ================= -->
+<section class="slide" id="s-ajaib" data-sec="Materi 3 • Kata Ajaib">
+  <div class="wrap">
+    <span class="kicker">✨ Materi 3</span>
+    <h2 class="h-title">Kata Ajaib: &ldquo;Tidak Kurang&rdquo; &amp; &ldquo;Tidak Lebih&rdquo;</h2>
+    <p class="h-sub">Kata <b>&ldquo;tidak&rdquo;</b> mengubah arti kalimat! Ini kunci untuk membuka soal misteri.
+      Perhatikan garis bilangan di bawah — angka <b>hijau</b> adalah yang <b>boleh dipilih</b>, angka <b>abu-abu</b> gugur.</p>
+
+    <div class="card soft mt">
+      <div class="nllabel">🔻 &ldquo;<b style="color:var(--pink-d)">Lebih besar dari 5</b>&rdquo; → 5 <u>tidak</u> termasuk! Hijau mulai di 6.</div>
+      <div class="numline" id="nl1"></div>
+      <div class="nllabel">🔻 &ldquo;<b style="color:var(--green-d)">Tidak kurang dari 5</b>&rdquo; = &ldquo;5 ATAU lebih dari 5&rdquo; → hijau mulai di 5!</div>
+      <div class="numline" id="nl2"></div>
+      <div class="nllabel">🔻 &ldquo;<b style="color:var(--blue-d)">Tidak lebih dari 6</b>&rdquo; = &ldquo;6 ATAU kurang dari 6&rdquo; → hijau sampai 6 saja.</div>
+      <div class="numline" id="nl3"></div>
+    </div>
+
+    <div class="grid2 mt">
+      <div class="miniq">
+        <div class="mq-q">🧠 Kuis kilat: &ldquo;Bilangan <b>tidak kurang dari 5</b>&rdquo; artinya bilangan itu …</div>
+        <div class="mq-opts">
+          <button class="mq-opt" onclick="mqPick(this,true,'mq1')">5, atau lebih besar dari 5</button>
+          <button class="mq-opt" onclick="mqPick(this,false,'mq1')">Lebih kecil dari 5 saja</button>
+        </div>
+        <p class="mq-msg" id="mq1"></p>
+      </div>
+      <div class="miniq">
+        <div class="mq-q">🧠 Kuis kilat: &ldquo;Bilangan <b>tidak lebih dari 6</b>&rdquo; artinya bilangan itu …</div>
+        <div class="mq-opts">
+          <button class="mq-opt" onclick="mqPick(this,false,'mq2')">Lebih besar dari 6 saja</button>
+          <button class="mq-opt" onclick="mqPick(this,true,'mq2')">6, atau lebih kecil dari 6</button>
+        </div>
+        <p class="mq-msg" id="mq2"></p>
+      </div>
+    </div>
+
+    <div class="note tip mt">💡 <b>Cara gampang mengingat:</b> &ldquo;tidak kurang&rdquo; = tidak boleh lebih kecil =
+      <b>malah boleh sama dengan</b> angka itu. Jadi <b>angka itu sendiri ikut masuk</b>!</div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 6 : OPERASI HITUNG ================= -->
+<section class="slide" id="s-ops" data-sec="Materi 4 • Operasi Hitung">
+  <div class="wrap">
+    <span class="kicker">➕➖✖️➗ Materi 4</span>
+    <h2 class="h-title">Empat Sahabat Operasi Hitung</h2>
+    <p class="h-sub">Klik setiap kartu untuk membaliknya dan melihat contohnya! Kartu-kartu ini akan menjadi
+      senjatamu saat menguji calon bilangan tersembunyi. 👆</p>
+
+    <div class="flipgrid mt">
+      <div class="flip" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="face front"><div class="op-ico">➕</div><div class="op-nm">TAMBAH ( + )</div>
+            <div class="op-tap">menggabungkan — klik aku! 👆</div></div>
+          <div class="face back add"><div class="ex">3 + 2 = 5</div>
+            🍎🍎 lalu 🍎🍎🍎 → jadi 5 apel.<br>Jumlahnya makin <b>banyak</b>!</div>
+        </div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="face front"><div class="op-ico">➖</div><div class="op-nm">KURANG ( − )</div>
+            <div class="op-tap">mengambil / berkurang — klik aku! 👆</div></div>
+          <div class="face back sub"><div class="ex">8 − 4 = 4</div>
+            🍪🍪🍪🍪🍪🍪🍪 Cookie 8 buah, 4 dimakan.<br>Sisanya 4 — jadi <b>berkurang</b>!</div>
+        </div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="face front"><div class="op-ico">✖️</div><div class="op-nm">KALI ( × )</div>
+            <div class="op-tap">penjumlahan berulang — klik aku! 👆</div></div>
+          <div class="face back mul"><div class="ex">4 × 2 = 4 + 4 = 8</div>
+            <b>Kali 2 = ditambah dirinya sendiri!</b><br>4 ditambah 4 sama dengan 8.</div>
+        </div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="face front"><div class="op-ico">➗</div><div class="op-nm">BAGI ( ÷ )</div>
+            <div class="op-tap">membagi rata — klik aku! 👆</div></div>
+          <div class="face back div"><div class="ex">8 ÷ 2 = 4</div>
+            8 permen 🍬 dibagi rata ke 2 teman,<br>masing-masing dapat <b>4 permen</b>.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note warn mt">🔍 <b>Penting untuk soal misteri!</b> Kalau di soal ada kata
+      &ldquo;<b>dikalikan 2</b>&rdquo;, artinya bilangan itu <b>ditambah dirinya sendiri</b>. Contoh: 4 dikali 2 = 4 + 4 = 8.
+      Ini muncul di salah satu soal latihan lho! 😉</div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 7 : KAMUS KATA ================= -->
+<section class="slide" id="s-kata" data-sec="Materi 5 • Kamus Kata">
+  <div class="wrap">
+    <span class="kicker">📖 Materi 5</span>
+    <h2 class="h-title">Kamus Kata Soal Cerita</h2>
+    <p class="h-sub">Soal cerita itu seperti teka-teki berbahasa rahasia. Tabel ini adalah <b>kamus penerjemahmu</b> —
+      kalau ada kata yang kamu temukan di soal, cari artinya di sini!</p>
+
+    <div class="tscroll mt">
+      <table class="magic">
+        <thead><tr><th>Kata Ajaib di Soal</th><th>Artinya</th><th>Contoh</th></tr></thead>
+        <tbody>
+          <tr><td class="kw">&ldquo;antara 1 dan 9&rdquo;</td><td class="mv">Bilangan di tengah-tengahnya saja</td><td>2, 3, 4, 5, 6, 7, 8 (1 dan 9 tidak ikut)</td></tr>
+          <tr><td class="kw">&ldquo;bilangan genap&rdquo;</td><td class="mv">Hanya keluarga genap</td><td>2, 4, 6, 8, 10, …</td></tr>
+          <tr><td class="kw">&ldquo;bilangan ganjil&rdquo;</td><td class="mv">Hanya keluarga ganjil</td><td>1, 3, 5, 7, 9, …</td></tr>
+          <tr><td class="kw">&ldquo;lebih besar dari 5&rdquo;</td><td class="mv">&gt; 5 → 5 tidak termasuk</td><td>6, 7, 8, 9, …</td></tr>
+          <tr><td class="kw">&ldquo;kurang dari 5&rdquo;</td><td class="mv">&lt; 5 → 5 tidak termasuk</td><td>4, 3, 2, 1, …</td></tr>
+          <tr><td class="kw">&ldquo;tidak kurang dari 5&rdquo;</td><td class="mv">≥ 5 → 5 <b>ikut termasuk</b>!</td><td>5, 6, 7, 8, …</td></tr>
+          <tr><td class="kw">&ldquo;tidak lebih dari 6&rdquo;</td><td class="mv">≤ 6 → 6 <b>ikut termasuk</b>!</td><td>6, 5, 4, 3, …</td></tr>
+          <tr><td class="kw">&ldquo;ditambah&rdquo;</td><td class="mv">operasi +</td><td>&ldquo;ditambah 2&rdquo; → … + 2</td></tr>
+          <tr><td class="kw">&ldquo;dikurangi&rdquo;</td><td class="mv">operasi −</td><td>&ldquo;dikurangi 4&rdquo; → … − 4</td></tr>
+          <tr><td class="kw">&ldquo;dikalikan&rdquo;</td><td class="mv">operasi ×</td><td>&ldquo;dikalikan 2&rdquo; → … × 2 (= + dirinya sendiri)</td></tr>
+          <tr><td class="kw">&ldquo;dibagi&rdquo;</td><td class="mv">operasi ÷</td><td>&ldquo;dibagi 2&rdquo; → … ÷ 2</td></tr>
+          <tr><td class="kw">&ldquo;hasilnya&rdquo;</td><td class="mv">Jawaban dari operasi hitungnya</td><td>&ldquo;6 − 4, hasilnya&rdquo; → 2</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note info mt">🎯 <b>Strategi:</b> saat membaca soal cerita, garis bawahi (atau tandai di kepalamu)
+      setiap kata ajaib yang kamu temukan. Semua kata ajaib adalah <b>syarat</b> yang harus dipenuhi bilangan rahasia —
+      tidak boleh ada satu pun yang dilanggar!</div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 8 : TRIK 3 LANGKAH ================= -->
+<section class="slide" id="s-trik" data-sec="Trik Detektif">
+  <div class="wrap">
+    <span class="kicker">🕵️ Trik Detektif</span>
+    <h2 class="h-title">3 Langkah Ajaib Menemukan Bilangan Tersembunyi</h2>
+    <p class="h-sub">Ini resep rahasia para detektif bilangan. Hafalkan tiga langkah ini, dan tidak ada bilangan
+      rahasia yang bisa bersembunyi darimu! 🧢🔍</p>
+
+    <div class="steps">
+      <div class="stepcard">
+        <div class="ic">📝</div>
+        <div>
+          <h3>Langkah 1 — Kumpulkan Semua Calon!</h3>
+          <p>Tulis semua bilangan yang memenuhi petunjuk <b>rentang</b> (misal &ldquo;antara 1 dan 9&rdquo;),
+            lalu saring dengan keluarga bilangannya: <b>genap</b> atau <b>ganjil</b>. Semua calon ini masih boleh
+            ikut berlomba!</p>
+          <span class="tag">contoh: antara 1 &amp; 9, genap → calon: 2, 4, 6, 8</span>
+        </div>
+      </div>
+      <div class="stepcard">
+        <div class="ic">🔎</div>
+        <div>
+          <h3>Langkah 2 — Saring dengan Kata Ajaib!</h3>
+          <p>Gunakan petunjuk <b>perbandingan</b> (&ldquo;tidak kurang dari 5&rdquo;, &ldquo;kurang dari 8&rdquo;, dst.)
+          untuk <b>menggugurkan</b> calon yang tidak lolos. Lingkari calon yang masih bertahan.</p>
+          <span class="tag">contoh: tidak kurang dari 5 → 2 dan 4 gugur, tersisa 6 dan 8</span>
+        </div>
+      </div>
+      <div class="stepcard">
+        <div class="ic">🧮</div>
+        <div>
+          <h3>Langkah 3 — Uji dengan Hitungan!</h3>
+          <p>Kalau masih ada lebih dari satu calon, lakukan <b>operasi hitung</b> dari soal (ditambah, dikurangi,
+            dikalikan, atau dibagi) pada setiap calon. Pilih calon yang <b>hasilnya sesuai syarat terakhir</b>.
+            Selalu <b>cek ulang</b> jawabanmu dengan semua syarat! ✅</p>
+          <span class="tag">contoh: 6 − 4 = 2 ❌ | 8 − 4 = 4 ✅ → jawabannya 8</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="note warn mt">⚠️ <b>Hati-hati jebakan!</b> Calon pertama yang kamu temukan belum tentu jawabannya.
+      Selalu <b>uji dengan hitungan</b> (Langkah 3) sebelum memilih jawaban. Detektif hebat tidak menebak asal-asalan!</div>
+
+    <div class="center mt"><button class="btn pink big" onclick="goNext()">Lihat Contoh Bersama → 🔍</button></div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 9 : CONTOH STEP REVEAL ================= -->
+<section class="slide" id="s-contoh" data-sec="Trik Detektif • Contoh">
+  <div class="wrap">
+    <span class="kicker">🔍 Demo Detektif</span>
+    <h2 class="h-title">Ayo Berdetektif Bersama!</h2>
+    <p class="h-sub">Ini soal yang sama persis dengan yang akan kamu temui di latihan. Klik tombol
+      <b>&ldquo;Tampilkan Langkah&rdquo;</b> satu per satu dan ikuti berpikirnya!</p>
+
+    <div class="bubble mt">🗣️ <b>Soalnya:</b> &ldquo;Ada sebuah bilangan <b>antara 1 dan 9</b> yang
+      <b>tidak kurang dari 5</b> dan merupakan <b>bilangan genap</b>. Jika bilangan tersebut <b>dikurangi 4</b>,
+      hasilnya <b>lebih besar dari 3</b>. Bilangan tersebut adalah …&rdquo;</div>
+
+    <div class="center mt">
+      <button class="btn purple" id="btn-reveal" onclick="revealStep()">🔍 Tampilkan Langkah 1</button>
+    </div>
+
+    <div class="rstep" id="rs1">
+      <h4>📝 Langkah 1 — Kumpulkan semua calon</h4>
+      <p>&ldquo;Antara 1 dan 9&rdquo; → calonnya 2, 3, 4, 5, 6, 7, 8.<br>
+        &ldquo;Tidak kurang dari 5&rdquo; (5 ikut!) → gugur 2, 3, 4. Calon: <b>5, 6, 7, 8</b>.<br>
+        &ldquo;Bilangan genap&rdquo; → gugur 5 dan 7. Calon tersisa:</p>
+      <div class="cand">
+        <span>6</span><span class="keep">8</span>
+        <span class="cut">2</span><span class="cut">3</span><span class="cut">4</span><span class="cut">5</span><span class="cut">7</span>
+      </div>
+    </div>
+
+    <div class="rstep" id="rs2">
+      <h4>🧮 Langkah 2 — Uji dengan hitungan (dikurangi 4)</h4>
+      <p>Calon <b>6</b>: 6 − 4 = <b>2</b>. Apakah 2 lebih besar dari 3? <b>TIDAK!</b> ❌ Gugur.<br>
+        Calon <b>8</b>: 8 − 4 = <b>4</b>. Apakah 4 lebih besar dari 3? <b>YA!</b> ✅ Lolos!</p>
+    </div>
+
+    <div class="answercard" id="rs3">
+      <h4 style="color:var(--orange-d)">🎉 Langkah 3 — Cek jawaban!</h4>
+      <p style="font-weight:800">8 antara 1 dan 9 ✔ &nbsp; 8 tidak kurang dari 5 ✔ &nbsp; 8 genap ✔ &nbsp; 8 − 4 = 4 lebih besar dari 3 ✔</p>
+      <div class="ans-big">Jawabannya: 8!</div>
+    </div>
+
+    <div class="note tip mt-s">💡 Perhatikan: kalau kita asal pilih <b>6</b> (calon pertama), jawabannya akan salah
+      karena 6 − 4 = 2 <b>tidak</b> lebih besar dari 3. Itulah pentingnya Langkah 3!</div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 10 : PETUNJUK LATIHAN ================= -->
+<section class="slide" id="s-intro" data-sec="Latihan • Petunjuk">
+  <div class="wrap">
+    <span class="kicker">🎯 Saatnya Beraksi</span>
+    <h2 class="h-title">Latihan Detektif: 20 Soal Misteri!</h2>
+    <p class="h-sub">Sekarang giliranmu! Ada <b>20 soal cerita</b> dari lembar latihan
+      <b>&ldquo;Menebak Bilangan Tersembunyi (1–20)&rdquo;</b>. Setiap soal punya <b>4 pilihan jawaban</b>.</p>
+
+    <div class="card soft mt">
+      <h3>📜 Cara Bermain:</h3>
+      <p style="font-weight:700;line-height:1.8;margin-top:8px">
+        1️⃣ Baca soalnya dengan teliti, tandai kata-kata ajaibnya.<br>
+        2️⃣ Klik <b>satu pilihan jawaban</b> yang menurutmu benar.<br>
+        3️⃣ Klik tombol <b>✅ Cek Jawaban</b> untuk melihat hasilnya.<br>
+        4️⃣ Baca <b>pembahasannya</b> — di situ ada langkah detektifnya!<br>
+        5️⃣ Lanjut ke soal berikutnya, sampai selesai 20 soal.<br>
+        6️⃣ Di akhir, <b>skor dan bintangmu</b> akan muncul! 🌟
+      </p>
+    </div>
+
+    <div class="note info mt">🧢 <b>Ingat 3 Langkah Ajaib:</b> ① Kumpulkan calon (rentang + genap/ganjil) →
+      ② Saring dengan kata ajaib → ③ Uji dengan hitungan. Kerjakan dengan jujur dan teliti ya!</div>
+
+    <div class="center mt"><button class="btn purple big" onclick="startQuiz()">🚀 Mulai Soal Pertama!</button></div>
+    <p class="hint center mt-s">Skor dihitung dari jawaban pertamamu di setiap soal. Baca pembahasannya dengan saksama!</p>
+  </div>
+</section>
+
+<!-- ================= SLIDE 11 : KUIS (DINAMIS) ================= -->
+<section class="slide" id="s-kuis" data-sec="Latihan • Soal Interaktif">
+  <div class="wrap">
+    <div class="qhead">
+      <div class="qchips">
+        <span class="qchip" id="q-num">Soal 1 / 20</span>
+        <span class="qchip accent" id="q-score">Benar: 0</span>
+      </div>
+      <button class="btn ghost" style="padding:9px 16px;font-size:.85rem" onclick="goId('s-intro')">📜 Petunjuk</button>
+    </div>
+    <div class="qbar"><div class="qbarfill" id="qbarfill"></div></div>
+
+    <div class="card" id="qcard">
+      <p class="qtext" id="q-text">…</p>
+      <div class="optgrid" id="q-opts"></div>
+      <div class="qbtns">
+        <button class="btn purple" id="btn-check" onclick="checkAnswer()" disabled>✅ Cek Jawaban</button>
+        <button class="btn green" id="btn-next" onclick="nextSoal()" style="display:none">Soal Berikutnya →</button>
+      </div>
+      <div class="feedback" id="fb">
+        <div class="fb-banner" id="fb-banner"></div>
+        <div class="expl" id="fb-expl"></div>
+      </div>
+      <p class="locknote" id="q-note">👆 Pilih satu jawaban dulu, lalu klik <b>Cek Jawaban</b> untuk melihat pembahasannya.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 12 : SKOR ================= -->
+<section class="slide" id="s-skor" data-sec="Hasil Akhir">
+  <div class="wrap scorewrap">
+    <span class="kicker">🏆 Hasil Petualanganmu</span>
+    <div class="scorecircle" id="scorecircle" style="--pc:0">
+      <div class="sc-in">
+        <div class="sc-frac" id="sc-frac">0 / 20</div>
+        <div class="sc-pct" id="sc-pct">0%</div>
+      </div>
+    </div>
+    <div class="stars" id="stars"></div>
+    <h2 class="h-title" id="sc-title" style="margin:0">Skor kamu muncul di sini!</h2>
+    <p class="h-sub" id="sc-msg" style="text-align:center">Selesaikan dulu 20 soal latihannya, ya! 😊</p>
+    <div class="note info" id="recap">Skor akan dihitung setelah kamu menjawab semua soal.</div>
+    <div class="qbtns" style="justify-content:center">
+      <button class="btn orange" onclick="retryQuiz()">🔄 Ulangi Latihan</button>
+      <button class="btn ghost" onclick="goId('s-cover')">🏠 Kembali ke Cover</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 13 : REFLEKSI & KESIMPULAN ================= -->
+<section class="slide" id="s-refleksi" data-sec="Refleksi & Kesimpulan">
+  <div class="wrap">
+    <span class="kicker">🌈 Refleksi &amp; Kesimpulan</span>
+    <h2 class="h-title">Apa yang Sudah Kamu Kuasai Hari Ini?</h2>
+    <p class="h-sub">Sebelum pulang, mari kita rapihkan semua &ldquo;harta karun&rdquo; pengetahuan yang sudah kamu
+      temukan hari ini!</p>
+
+    <div class="learn">
+      <div class="lcard"><span class="lic">🟢🩷</span><b>Genap &amp; Ganjil</b><br>Genap = semua punya pasangan
+        (berakhir 0,2,4,6,8). Ganjil = selalu sisa satu (berakhir 1,3,5,7,9).</div>
+      <div class="lcard"><span class="lic">⚖️</span><b>Lebih dari &amp; Kurang dari</b><br>Mulut buaya &gt; dan &lt;
+        selalu terbuka ke bilangan yang lebih besar. Sama besar pakai =.</div>
+      <div class="lcard"><span class="lic">✨</span><b>Kata Ajaib</b><br>&ldquo;Tidak kurang dari 5&rdquo; = 5 ikut
+        (5,6,7,…). &ldquo;Tidak lebih dari 6&rdquo; = 6 ikut (6,5,4,…). Kata &ldquo;tidak&rdquo; mengubah semuanya!</div>
+      <div class="lcard"><span class="lic">➕➖✖️➗</span><b>Operasi Hitung</b><br>Tambah menggabungkan, kurang
+        mengambil, kali = ditambah diri sendiri, bagi = membagi rata.</div>
+      <div class="lcard"><span class="lic">🕵️</span><b>3 Langkah Detektif</b><br>① Kumpulkan calon →
+        ② Saring dengan kata ajaib → ③ Uji dengan hitungan, lalu cek lagi!</div>
+      <div class="lcard"><span class="lic">🧘</span><b>Sifat Detektif Hebat</b><br>Teliti, sabar, dan tidak
+        asal menebak. Semua syarat harus terpenuhi, tidak boleh ada yang terlewat!</div>
+    </div>
+
+    <h2 class="h-title" style="font-size:clamp(1.4rem,3.6vw,1.9rem)">🪞 Bicara di Hati (Refleksi)</h2>
+    <div class="refl">
+      Diskusikan dengan guru, teman, atau ayah/ibumu di rumah:
+      <ul>
+        <li>😊 <b>Bagian mana yang paling kamu sukai</b> hari ini? Memasangkan angka, mulut buaya, kartu ajaib, atau berburu bilangan rahasia?</li>
+        <li>🤔 <b>Kata ajaib mana yang paling sering mengecoh?</b> &ldquo;Tidak kurang dari&rdquo; atau &ldquo;tidak lebih dari&rdquo;? Jelaskan alasannya!</li>
+        <li>🗣️ <b>Ceritakan kembali</b> 3 Langkah Ajaib kepada ayah/ibumu dengan contohmu sendiri.</li>
+        <li>🎮 <b>Tantangan kreatif:</b> buat satu soal bilangan rahasia buatanmu sendiri beserta ciri-cirinya, lalu suruh temanmu menebak!</li>
+      </ul>
+    </div>
+
+    <div class="note tip mt">🌟 <b>Pesan untukmu:</b> Tidak apa-apa salah — setiap kesalahan adalah petunjuk baru
+      untuk menjadi detektif yang lebih jago. Terus berlatih, ya!</div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 14 : THANK YOU ================= -->
+<section class="slide" id="s-thanks" data-sec="Sampai Jumpa">
+  <span class="fnum small-hide" style="top:14%;left:7%;font-size:2.6rem;color:#7c6cf0">🎉</span>
+  <span class="fnum" style="top:20%;right:9%;font-size:2.4rem;color:#ff6b9d;animation-delay:.7s">⭐</span>
+  <span class="fnum small-hide" style="bottom:22%;left:9%;font-size:2.4rem;color:#3ec27e;animation-delay:1.3s">🎈</span>
+  <span class="fnum" style="bottom:28%;right:7%;font-size:2.6rem;color:#ff9f43;animation-delay:1.9s">🔢</span>
+  <div class="wrap">
+    <span class="kicker">👋 Sampai Jumpa</span>
+    <h1 class="thanks-big">Thank You <span class="grad">for Today!</span> 🎉</h1>
+    <p class="cover-sub">Terima kasih sudah belajar bersama hari ini, Detektif Bilangan hebat! Kamu sudah mengenal
+      keluarga genap &amp; ganjil, membaca tanda lebih–kurang, berlatih operasi hitung, dan menemukan 20 bilangan
+      tersembunyi. Sampai jumpa di petualangan seru berikutnya! 👋✨</p>
+    <div class="cover-chips">
+      <span class="chip">🏆 Kamu Hebat!</span>
+      <span class="chip">📚 Terus Berlatih</span>
+      <span class="chip">🕵️ Sampai Jumpa!</span>
+    </div>
+    <div class="qbtns" style="justify-content:center">
+      <button class="btn pink big" onclick="goId('s-refleksi')">🪞 Baca Refleksi Lagi</button>
+      <button class="btn ghost big" onclick="restartAll()">🔁 Mulai Lagi dari Awal</button>
+    </div>
+  </div>
+</section>
+
+<!-- Bilah bawah: navigasi -->
+<footer id="bottombar">
+  <div id="seclabel">Selamat Datang</div>
+  <div class="navbtns">
+    <button class="nb" id="btn-prev" onclick="goPrev()">◀ Sebelumnya</button>
+    <button class="nb next" id="btn-nextg" onclick="goNext()">Berikutnya ▶</button>
+  </div>
+</footer>
+
+<script>
+"use strict";
+/* =====================================================
+   PETUALANGAN BILANGAN TERSEMBUNYI — Kelas 1 SD
+   Data soal diambil dari lembar latihan
+   "Menebak Bilangan Tersembunyi (1–20)"
+   ===================================================== */
+
+/* ---------- DATA 20 SOAL ---------- */
+const SOAL = [
+{q:"Ada sebuah bilangan antara 1 dan 9 yang tidak kurang dari 5 dan merupakan bilangan genap. Jika bilangan tersebut dikurangi 4, hasilnya lebih besar dari 3. Bilangan tersebut adalah …",
+ opts:[6,7,8,9], ans:8,
+ exp:"<b>Langkah 1 — kumpulkan calon:</b> antara 1 dan 9, tidak kurang dari 5 (artinya 5, 6, 7, 8), lalu genap → calonnya <b>6</b> dan <b>8</b>.<br><b>Langkah 3 — uji hitungan:</b> 6 − 4 = 2 (tidak lebih besar dari 3 ❌), sedangkan 8 − 4 = 4 (lebih besar dari 3 ✅).<br><b>Jadi, bilangan itu adalah 8.</b>"},
+{q:"Aku adalah sebuah bilangan ganjil di antara 1 dan 10 yang nilainya tidak lebih dari 6. Jika aku ditambah 2, hasilnya adalah bilangan yang lebih besar dari 6. Bilangan berapakah aku?",
+ opts:[3,5,7,9], ans:5,
+ exp:"<b>Langkah 1:</b> ganjil di antara 1 dan 10, tidak lebih dari 6 (6 ikut, tapi 6 genap) → calon ganjilnya <b>3</b> dan <b>5</b>.<br><b>Langkah 3:</b> 3 + 2 = 5 (tidak lebih besar dari 6 ❌), sedangkan 5 + 2 = 7 (lebih besar dari 6 ✅).<br><b>Jadi, kamu adalah bilangan 5.</b>"},
+{q:"Sebuah bilangan genap terletak di antara 10 dan 20 dan nilainya tidak lebih dari 15. Jika bilangan tersebut dikurangi 5, hasilnya masih lebih besar dari 7. Bilangan tersebut adalah …",
+ opts:[12,14,16,18], ans:14,
+ exp:"<b>Langkah 1:</b> genap di antara 10 dan 20, tidak lebih dari 15 → calonnya <b>12</b> dan <b>14</b>.<br><b>Langkah 3:</b> 12 − 5 = 7 (tidak lebih besar dari 7 ❌), sedangkan 14 − 5 = 9 (lebih besar dari 7 ✅).<br><b>Jadi, bilangan itu adalah 14.</b>"},
+{q:"Ada sebuah bilangan ganjil yang lebih besar dari 10 tetapi kurang dari 18. Jika bilangan itu ditambah 3, hasilnya tidak lebih dari 15. Bilangan yang dimaksud adalah …",
+ opts:[11,13,15,17], ans:11,
+ exp:"<b>Langkah 1:</b> ganjil lebih besar dari 10 dan kurang dari 18 → calonnya <b>11, 13, 15, 17</b>.<br><b>Langkah 3:</b> 11 + 3 = 14 (tidak lebih dari 15 ✅); 13 + 3 = 16 (sudah melebihi 15 ❌); 15 dan 17 pasti lebih besar lagi ❌.<br><b>Jadi, bilangan itu adalah 11.</b>"},
+{q:"Terdapat sebuah bilangan genap di antara 5 dan 15 yang tidak kurang dari 10. Apabila bilangan tersebut dikurangi 3, hasilnya kurang dari 9. Bilangan tersebut adalah …",
+ opts:[8,10,12,14], ans:10,
+ exp:"<b>Langkah 1:</b> genap di antara 5 dan 15, tidak kurang dari 10 → calonnya <b>10, 12, 14</b>.<br><b>Langkah 3:</b> 10 − 3 = 7 (kurang dari 9 ✅); 12 − 3 = 9 (9 TIDAK kurang dari 9 ❌); 14 − 3 = 11 ❌.<br><b>Jadi, bilangan itu adalah 10.</b>"},
+{q:"Sebuah bilangan ganjil berada di antara 12 dan 20 dan nilainya tidak kurang dari 16. Jika bilangan itu dikurangi 6, hasilnya lebih kecil dari 12. Bilangan berapakah itu?",
+ opts:[15,16,17,19], ans:17,
+ exp:"<b>Langkah 1:</b> ganjil di antara 12 dan 20, tidak kurang dari 16 → calonnya <b>17</b> dan <b>19</b> (16 genap, gugur).<br><b>Langkah 3:</b> 17 − 6 = 11 (lebih kecil dari 12 ✅), sedangkan 19 − 6 = 13 (tidak lebih kecil dari 12 ❌).<br><b>Jadi, bilangan itu adalah 17.</b>"},
+{q:"Aku adalah bilangan genap yang kurang dari 10 tetapi tidak kurang dari 4. Jika aku dikalikan 2 (atau ditambah diriku sendiri), hasilnya kurang dari 10. Aku adalah bilangan …",
+ opts:[2,4,6,8], ans:4,
+ exp:"<b>Langkah 1:</b> genap kurang dari 10 tapi tidak kurang dari 4 → calonnya <b>4, 6, 8</b>.<br><b>Langkah 3 — ingat, dikali 2 = ditambah diri sendiri:</b> 4 + 4 = 8 (kurang dari 10 ✅); 6 + 6 = 12 ❌; 8 + 8 = 16 ❌.<br><b>Jadi, kamu adalah bilangan 4.</b>"},
+{q:"Ada sebuah bilangan ganjil antara 1 dan 12 yang lebih besar dari 6. Jika bilangan tersebut ditambah 4, hasilnya lebih besar dari 12 dan kurang dari 15. Bilangan tersebut adalah …",
+ opts:[7,9,11,13], ans:9,
+ exp:"<b>Langkah 1:</b> ganjil antara 1 dan 12 yang lebih besar dari 6 → calonnya <b>7, 9, 11</b>.<br><b>Langkah 3:</b> 7 + 4 = 11 ❌; 9 + 4 = 13 (lebih besar dari 12 dan kurang dari 15 ✅); 11 + 4 = 15 (15 TIDAK kurang dari 15 ❌).<br><b>Jadi, bilangan itu adalah 9.</b>"},
+{q:"Sebuah bilangan genap berada di antara 11 dan 19 dan nilainya tidak kurang dari 15. Jika bilangan tersebut ditambah 2, hasilnya kurang dari 20. Bilangan yang dimaksud adalah …",
+ opts:[14,15,16,18], ans:16,
+ exp:"<b>Langkah 1:</b> genap di antara 11 dan 19, tidak kurang dari 15 → calonnya <b>16</b> dan <b>18</b>.<br><b>Langkah 3:</b> 16 + 2 = 18 (kurang dari 20 ✅), sedangkan 18 + 2 = 20 (20 TIDAK kurang dari 20 ❌).<br><b>Jadi, bilangan itu adalah 16.</b>"},
+{q:"Terdapat sebuah bilangan ganjil antara 1 dan 8 yang tidak lebih dari 4. Apabila bilangan tersebut ditambah 5, hasilnya lebih besar dari 7. Bilangan tersebut adalah …",
+ opts:[1,3,5,7], ans:3,
+ exp:"<b>Langkah 1:</b> ganjil antara 1 dan 8 → 3, 5, 7. Yang tidak lebih dari 4 (4 ikut, tapi 4 genap) → hanya <b>3</b>!<br><b>Langkah 3:</b> cek 3 + 5 = 8 (lebih besar dari 7 ✅).<br><b>Jadi, bilangan itu adalah 3.</b>"},
+{q:"Ada sebuah bilangan genap yang lebih besar dari 12 dan kurang dari 20. Jika bilangan itu dikurangi 8, hasilnya tidak kurang dari 10. Bilangan berapakah itu?",
+ opts:[12,14,16,18], ans:18,
+ exp:"<b>Langkah 1:</b> genap lebih besar dari 12 dan kurang dari 20 → calonnya <b>14, 16, 18</b>.<br><b>Langkah 3:</b> 14 − 8 = 6 ❌; 16 − 8 = 8 ❌; 18 − 8 = 10 (tidak kurang dari 10 ✅).<br><b>Jadi, bilangan itu adalah 18.</b>"},
+{q:"Aku adalah sebuah bilangan ganjil di antara 8 dan 16 yang tidak lebih dari 13. Jika aku dikurangi 4, hasilnya tidak kurang dari 9. Bilangan berapakah aku?",
+ opts:[9,11,13,15], ans:13,
+ exp:"<b>Langkah 1:</b> ganjil di antara 8 dan 16, tidak lebih dari 13 → calonnya <b>9, 11, 13</b>.<br><b>Langkah 3:</b> 9 − 4 = 5 ❌; 11 − 4 = 7 ❌; 13 − 4 = 9 (tidak kurang dari 9 ✅).<br><b>Jadi, kamu adalah bilangan 13.</b>"},
+{q:"Sebuah bilangan genap terletak di antara 2 dan 10 dan tidak kurang dari 6. Jika bilangan tersebut dikurangi 2, hasilnya tidak lebih dari 4. Bilangan tersebut adalah …",
+ opts:[4,6,8,10], ans:6,
+ exp:"<b>Langkah 1:</b> genap di antara 2 dan 10, tidak kurang dari 6 → calonnya <b>6</b> dan <b>8</b>.<br><b>Langkah 3:</b> 6 − 2 = 4 (tidak lebih dari 4 ✅), sedangkan 8 − 2 = 6 ❌.<br><b>Jadi, bilangan itu adalah 6.</b>"},
+{q:"Ada sebuah bilangan ganjil antara 14 dan 20 yang nilainya kurang dari 19. Jika bilangan itu ditambah 1, hasilnya lebih besar dari 16. Bilangan tersebut adalah …",
+ opts:[13,15,17,19], ans:17,
+ exp:"<b>Langkah 1:</b> ganjil antara 14 dan 20 yang kurang dari 19 → calonnya <b>15</b> dan <b>17</b>.<br><b>Langkah 3:</b> 15 + 1 = 16 (tidak lebih besar dari 16 ❌), sedangkan 17 + 1 = 18 (lebih besar dari 16 ✅).<br><b>Jadi, bilangan itu adalah 17.</b>"},
+{q:"Terdapat sebuah bilangan genap di antara 7 dan 15 yang tidak lebih dari 12. Jika bilangan tersebut dikurangi 6, hasilnya lebih besar dari 4. Bilangan yang dimaksud adalah …",
+ opts:[8,10,12,14], ans:12,
+ exp:"<b>Langkah 1:</b> genap di antara 7 dan 15, tidak lebih dari 12 → calonnya <b>8, 10, 12</b>.<br><b>Langkah 3:</b> 8 − 6 = 2 ❌; 10 − 6 = 4 (tidak lebih besar dari 4 ❌); 12 − 6 = 6 (lebih besar dari 4 ✅).<br><b>Jadi, bilangan itu adalah 12.</b>"},
+{q:"Sebuah bilangan ganjil antara 1 dan 10 nilainya tidak kurang dari 5. Jika bilangan tersebut ditambah 3, hasilnya tidak lebih dari 9. Bilangan berapakah itu?",
+ opts:[3,5,7,9], ans:5,
+ exp:"<b>Langkah 1:</b> ganjil antara 1 dan 10, tidak kurang dari 5 → calonnya <b>5, 7, 9</b>.<br><b>Langkah 3:</b> 5 + 3 = 8 (tidak lebih dari 9 ✅); 7 + 3 = 10 (10 TIDAK lebih dari 9 ❌); 9 + 3 = 12 ❌.<br><b>Jadi, bilangan itu adalah 5.</b>"},
+{q:"Ada sebuah bilangan genap antara 10 dan 18 yang tidak kurang dari 14. Jika bilangan itu dikurangi 7, hasilnya kurang dari 8. Bilangan tersebut adalah …",
+ opts:[12,14,16,18], ans:14,
+ exp:"<b>Langkah 1:</b> genap antara 10 dan 18, tidak kurang dari 14 → calonnya <b>14</b> dan <b>16</b>.<br><b>Langkah 3:</b> 14 − 7 = 7 (kurang dari 8 ✅), sedangkan 16 − 7 = 9 ❌.<br><b>Jadi, bilangan itu adalah 14.</b>"},
+{q:"Aku adalah bilangan ganjil yang lebih besar dari 10 dan tidak lebih dari 16. Jika angka puluhan dan angka satuanku dijumlahkan, hasilnya adalah 6. Aku adalah bilangan …",
+ opts:[11,13,15,17], ans:15,
+ exp:"<b>Langkah 1:</b> ganjil lebih besar dari 10 dan tidak lebih dari 16 → calonnya <b>11, 13, 15</b>.<br><b>Langkah 3 — jumlahkan angkanya:</b> 11 → 1 + 1 = 2 ❌; 13 → 1 + 3 = 4 ❌; 15 → 1 + 5 = <b>6</b> ✅.<br><b>Jadi, kamu adalah bilangan 15.</b>"},
+{q:"Sebuah bilangan genap berada di antara 15 dan 20. Jika bilangan tersebut dikurangi 10, hasilnya merupakan bilangan genap yang lebih besar dari 6. Bilangan tersebut adalah …",
+ opts:[14,16,18,20], ans:18,
+ exp:"<b>Langkah 1:</b> genap di antara 15 dan 20 → calonnya <b>16</b> dan <b>18</b>.<br><b>Langkah 3:</b> 16 − 10 = 6 (6 tidak lebih besar dari 6 ❌), sedangkan 18 − 10 = 8 (8 genap dan lebih besar dari 6 ✅).<br><b>Jadi, bilangan itu adalah 18.</b>"},
+{q:"Terdapat sebuah bilangan ganjil yang kurang dari 12 dan tidak kurang dari 8. Apabila bilangan tersebut ditambah 6, hasilnya kurang dari 16. Bilangan yang dimaksud adalah …",
+ opts:[7,9,11,13], ans:9,
+ exp:"<b>Langkah 1:</b> ganjil kurang dari 12 dan tidak kurang dari 8 → calonnya <b>9</b> dan <b>11</b>.<br><b>Langkah 3:</b> 9 + 6 = 15 (kurang dari 16 ✅), sedangkan 11 + 6 = 17 ❌.<br><b>Jadi, bilangan itu adalah 9.</b>"}
+];
+
+/* ---------- GARIS BILANGAN KATA AJAIB ---------- */
+function buildNumline(id, okFn, startN){
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.innerHTML = '';
+  for(let n = 1; n <= 10; n++){
+    const c = document.createElement('span');
+    c.className = 'nlchip' + (okFn(n) ? ' on' : '') + (n === startN ? ' start' : '');
+    c.textContent = n;
+    el.appendChild(c);
+  }
+}
+buildNumline('nl1', n => n > 5, 6);   // lebih besar dari 5
+buildNumline('nl2', n => n >= 5, 5);  // tidak kurang dari 5
+buildNumline('nl3', n => n <= 6, null); // tidak lebih dari 6
+
+/* ---------- NAVIGASI SLIDE ---------- */
+const slides = Array.from(document.querySelectorAll('.slide'));
+const TOTAL = slides.length;
+let cur = 0;
+
+function goSlide(i){
+  if(i < 0 || i >= TOTAL || i === cur) return;
+  slides[cur].classList.remove('active');
+  cur = i;
+  slides[cur].classList.add('active');
+  slides[cur].scrollTop = 0;
+  updateChrome();
+  if(slides[cur].id === 's-kuis') renderSoal();
+  if(slides[cur].id === 's-skor') showScore();
+  if(slides[cur].id === 's-thanks') burst(150);
+}
+function goNext(){
+  if(slides[cur].id === 's-intro'){ startQuiz(); return; }
+  goSlide(cur + 1);
+}
+function goPrev(){ goSlide(cur - 1); }
+function goId(id){
+  const i = slides.findIndex(s => s.id === id);
+  if(i >= 0) goSlide(i);
+}
+function updateChrome(){
+  document.getElementById('pfill').style.width = ((cur + 1) / TOTAL * 100) + '%';
+  document.getElementById('scount').textContent = (cur + 1) + ' / ' + TOTAL;
+  const sec = slides[cur].getAttribute('data-sec') || '';
+  document.getElementById('seclabel').textContent = sec;
+  document.getElementById('btn-prev').disabled = (cur === 0);
+  const inQuiz = slides[cur].id === 's-kuis';
+  const last = cur === TOTAL - 1;
+  document.getElementById('btn-nextg').disabled = inQuiz || last;
+}
+
+/* ---------- PAPAN ANGKA GENAP/GANJIL ---------- */
+const NB = document.getElementById('nboard');
+for(let n = 1; n <= 20; n++){
+  const b = document.createElement('button');
+  b.className = 'nbtn'; b.textContent = n;
+  b.addEventListener('click', () => pickNum(n, b));
+  NB.appendChild(b);
+}
+const pickedNums = new Map();
+function pickNum(n, b){
+  const genap = n % 2 === 0;
+  pickedNums.set(n, genap);
+  document.querySelectorAll('.nbtn').forEach(x => {
+    const v = Number(x.textContent);
+    x.classList.remove('genap','ganjil');
+    x.style.outline = '';
+    if(pickedNums.has(v)){
+      const g = pickedNums.get(v);
+      x.classList.add(g ? 'genap' : 'ganjil');
+      if(v === n) x.style.outline = '4px solid ' + (g ? 'var(--green-d)' : 'var(--pink-d)');
+    }
+  });
+  // titik-titik berpasangan
+  let html = '';
+  for(let i = 0; i < Math.floor(n / 2); i++)
+    html += '<span class="pair"><span class="pdot"></span><span class="pdot"></span></span>';
+  if(!genap) html += '<span class="pair left"><span class="pdot"></span></span>';
+  document.getElementById('dotviz').innerHTML = html;
+  const msg = document.getElementById('genmsg');
+  if(genap){
+    msg.innerHTML = '💚 <b>' + n + ' adalah GENAP</b> — semua titik punya pasangan (' + (n / 2) + ' pasang rata). Angka terakhirnya ' + (n % 10) + ' → genap!';
+  } else {
+    msg.innerHTML = '🩷 <b>' + n + ' adalah GANJIL</b> — ada 1 titik yang jomblo (tidak punya pasangan). Angka terakhirnya ' + (n % 10) + ' → ganjil!';
+  }
+}
+function resetBoard(){
+  pickedNums.clear();
+  document.querySelectorAll('.nbtn').forEach(x => { x.classList.remove('genap','ganjil'); x.style.outline = ''; });
+  document.getElementById('dotviz').innerHTML = '';
+  document.getElementById('genmsg').textContent = 'Klik salah satu angka di atas untuk melihat pasangannya! 👆';
+}
+
+/* ---------- PERMAINAN TANDA (> < =) ---------- */
+const CMP_ROUNDS = [[8,3],[5,9],[7,7],[12,2],[6,10]];
+let cmp = { r: 0, ok: 0, lock: false };
+document.querySelectorAll('.symbtn').forEach(b => {
+  const t = b.textContent.trim();
+  b.dataset.sym = t === '=' ? '=' : t;
+  b.removeAttribute('onclick');
+  b.addEventListener('click', () => judge(b.dataset.sym, b));
+});
+function cmpShow(){
+  const [l, r] = CMP_ROUNDS[cmp.r];
+  document.getElementById('cmp-left').textContent = l;
+  document.getElementById('cmp-right').textContent = r;
+  document.getElementById('cmp-slot').textContent = '?';
+  document.getElementById('cmp-msg').innerHTML = 'Ronde ' + (cmp.r + 1) + ' dari ' + CMP_ROUNDS.length + ' — pilih tanda yang tepat! 👆';
+  document.querySelectorAll('.symbtn').forEach(x => x.classList.remove('good','bad'));
+  cmp.lock = false;
+}
+function judge(sym, btn){
+  if(cmp.lock) return;
+  cmp.lock = true;
+  const [l, r] = CMP_ROUNDS[cmp.r];
+  const truth = l > r ? '>' : (l < r ? '<' : '=');
+  const ok = sym === truth;
+  if(ok) cmp.ok++;
+  document.querySelectorAll('.symbtn').forEach(x => {
+    if(x.dataset.sym === truth) x.classList.add('good');
+    else if(x === btn) x.classList.add('bad');
+  });
+  document.getElementById('cmp-slot').textContent = truth;
+  document.getElementById('cmp-score').textContent = 'Benar: ' + cmp.ok;
+  const msg = document.getElementById('cmp-msg');
+  if(ok){
+    msg.innerHTML = '🎉 Benar! ' + l + ' ' + truth + ' ' + r + ' — ' + (truth === '=' ? 'keduanya sama besar.' : ('mulut buaya terbuka ke ' + Math.max(l, r) + ' yang lebih besar.'));
+  } else {
+    msg.innerHTML = '🌈 Belum tepat. Tanda yang benar: <b>' + truth + '</b>. Ingat, mulut buaya terbuka ke bilangan yang lebih besar!';
+  }
+  setTimeout(() => {
+    cmp.r++;
+    if(cmp.r < CMP_ROUNDS.length) cmpShow();
+    else {
+      document.getElementById('cmp-msg').innerHTML = '🏁 Permainan selesai! Kamu menjawab <b>' + cmp.ok + ' dari ' + CMP_ROUNDS.length + '</b> dengan benar. ' + (cmp.ok === CMP_ROUNDS.length ? 'Sempurna, kamu jago membandingkan! 🏆' : 'Tidak apa-apa, coba lagi sampai jago! 💪');
+    }
+  }, 1600);
+}
+function cmpReset(){ cmp = { r: 0, ok: 0, lock: false }; document.getElementById('cmp-score').textContent = 'Benar: 0'; cmpShow(); }
+
+/* ---------- KUIS KILAT KATA AJAIB ---------- */
+function mqPick(el, good, box){
+  const wrap = el.parentElement;
+  wrap.querySelectorAll('.mq-opt').forEach(x => { x.classList.remove('good','bad'); x.disabled = true; });
+  el.classList.add(good ? 'good' : 'bad');
+  const msg = document.getElementById(box);
+  msg.style.color = good ? 'var(--green-d)' : 'var(--pink-d)';
+  msg.textContent = good ? '✅ Tepat sekali! Angka itu sendiri ikut termasuk.' : '❌ Belum tepat. Ingat: kata “tidak kurang/tidak lebih” berarti angka itu ikut termasuk.';
+  setTimeout(() => { wrap.querySelectorAll('.mq-opt').forEach(x => x.disabled = false); }, 1800);
+}
+
+/* ---------- DEMO REVEAL ---------- */
+let rv = 0;
+const RV_LABEL = ['🔍 Tampilkan Langkah 1', '🔍 Tampilkan Langkah 2', '🎉 Tampilkan Jawaban!', '🔄 Ulangi Demo dari Awal'];
+function revealStep(){
+  rv++;
+  if(rv === 1) document.getElementById('rs1').classList.add('show');
+  if(rv === 2) document.getElementById('rs2').classList.add('show');
+  if(rv === 3) document.getElementById('rs3').classList.add('show');
+  const btn = document.getElementById('btn-reveal');
+  btn.textContent = RV_LABEL[Math.min(rv, 3)];
+  if(rv === 4){
+    rv = 0;
+    ['rs1','rs2','rs3'].forEach(id => document.getElementById(id).classList.remove('show'));
+    btn.textContent = RV_LABEL[0];
+  }
+}
+
+/* ---------- KUIS 20 SOAL ---------- */
+const quiz = { idx: 0, score: 0, results: Array(SOAL.length).fill(null), sel: null, answered: false, started: false, done: false };
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function startQuiz(){
+  if(!quiz.started || quiz.done || quiz.results.every(r => r === null)){ resetQuizState(); }
+  goId('s-kuis');
+  renderSoal();
+}
+function resetQuizState(){
+  quiz.idx = 0; quiz.score = 0; quiz.results = Array(SOAL.length).fill(null);
+  quiz.sel = null; quiz.answered = false; quiz.started = true; quiz.done = false;
+}
+function renderSoal(){
+  const s = SOAL[quiz.idx];
+  document.getElementById('q-num').textContent = 'Soal ' + (quiz.idx + 1) + ' / ' + SOAL.length;
+  document.getElementById('q-score').textContent = 'Benar: ' + quiz.score;
+  document.getElementById('qbarfill').style.width = (quiz.idx / SOAL.length * 100) + '%';
+  document.getElementById('q-text').textContent = s.q;
+  const box = document.getElementById('q-opts');
+  box.innerHTML = '';
+  const letters = ['A','B','C','D','E'];
+  shuffle(s.opts).forEach((v, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.innerHTML = '<span class="ol">' + letters[i] + '.</span> ' + v;
+    b.dataset.val = v;
+    b.addEventListener('click', () => selectOpt(v, b));
+    box.appendChild(b);
+  });
+  quiz.sel = null; quiz.answered = false;
+  const chk = document.getElementById('btn-check');
+  chk.disabled = true; chk.style.display = '';
+  document.getElementById('btn-next').style.display = 'none';
+  document.getElementById('fb').classList.remove('show');
+  const note = document.getElementById('q-note');
+  note.style.display = '';
+  note.innerHTML = '👆 Pilih satu jawaban dulu, lalu klik <b>Cek Jawaban</b> untuk melihat pembahasannya.';
+  document.getElementById('s-kuis').scrollTop = 0;
+}
+function selectOpt(v, b){
+  if(quiz.answered) return;
+  quiz.sel = v;
+  document.querySelectorAll('#q-opts .opt').forEach(x => x.classList.remove('sel'));
+  b.classList.add('sel');
+  document.getElementById('btn-check').disabled = false;
+}
+function checkAnswer(){
+  if(quiz.answered || quiz.sel === null) return;
+  quiz.answered = true;
+  const s = SOAL[quiz.idx];
+  const ok = quiz.sel === s.ans;
+  if(quiz.results[quiz.idx] === null) quiz.results[quiz.idx] = ok;
+  if(ok) quiz.score++;
+  document.querySelectorAll('#q-opts .opt').forEach(x => {
+    x.disabled = true;
+    const val = Number(x.dataset.val);
+    if(val === s.ans) x.classList.add('correct');
+    else if(x.classList.contains('sel')) x.classList.add('wrong');
+  });
+  const fb = document.getElementById('fb');
+  const ban = document.getElementById('fb-banner');
+  ban.className = 'fb-banner ' + (ok ? 'ok' : 'no');
+  ban.innerHTML = ok
+    ? '🎉 <b>Benar sekali!</b> Jawabanmu ' + s.ans + ' adalah bilangan yang dicari. Kamu detektif hebat!'
+    : '🌈 <b>Belum tepat.</b> Jawaban yang benar adalah <b>' + s.ans + '</b>. Tidak apa-apa, baca pembahasannya ya!';
+  document.getElementById('fb-expl').innerHTML = s.exp;
+  fb.classList.add('show');
+  document.getElementById('btn-check').style.display = 'none';
+  document.getElementById('q-note').style.display = 'none';
+  const nxt = document.getElementById('btn-next');
+  nxt.style.display = '';
+  nxt.textContent = quiz.idx === SOAL.length - 1 ? '🏆 Lihat Skor!' : 'Soal Berikutnya →';
+  document.getElementById('q-score').textContent = 'Benar: ' + quiz.score;
+  fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+function nextSoal(){
+  if(quiz.idx < SOAL.length - 1){
+    quiz.idx++;
+    renderSoal();
+  } else {
+    quiz.done = true;
+    goId('s-skor');
+    showScore();
+  }
+}
+function showScore(){
+  const answered = quiz.results.filter(r => r !== null).length;
+  const pct = Math.round(quiz.score / SOAL.length * 100);
+  if(!quiz.done){
+    document.getElementById('sc-frac').textContent = quiz.score + ' / ' + SOAL.length;
+    document.getElementById('sc-pct').textContent = pct + '%';
+    document.getElementById('sc-title').textContent = 'Skor sementara';
+    document.getElementById('sc-msg').textContent = 'Kamu baru menjawab ' + answered + ' dari ' + SOAL.length + ' soal. Selesaikan dulu latihannya untuk skor lengkap! 😊';
+    document.getElementById('recap').textContent = 'Semangat, Detektif! Soal-soal menantimu di slide sebelumnya.';
+    setStars(pct);
+    return;
+  }
+  document.getElementById('scorecircle').style.setProperty('--pc', pct);
+  document.getElementById('sc-frac').textContent = quiz.score + ' / ' + SOAL.length;
+  document.getElementById('sc-pct').textContent = pct + '% terjawab benar';
+  setStars(pct);
+  let title, msg;
+  if(pct >= 90){ title = '🏆 SEMPURNA! Kamu Detektif Bilangan Sejati!'; msg = 'Hampir semua bilangan tersembunyi berhasil kamu temukan. Kehebatanmu luar biasa!'; }
+  else if(pct >= 75){ title = '🌟 HEBAT SEKALI!'; msg = 'Kamu hampir menangkap semua bilangan rahasia. Sedikit lagi menuju sempurna!'; }
+  else if(pct >= 60){ title = '💪 KERJA BAGUS!'; msg = 'Lebih dari separuh misteri sudah terpecahkan. Terus berlatih, kamu pasti bisa lebih jauh!'; }
+  else if(pct >= 40){ title = '🚀 AYO SEMANGAT!'; msg = 'Kamu sudah menemukan beberapa bilangan rahasia. Baca lagi slide materinya, lalu coba lagi ya!'; }
+  else { title = '🌈 JANGAN MENYERAH!'; msg = 'Perjalanan detektif memang butuh latihan. Baca ulang materi dan 3 Langkah Ajaib, lalu ulangi latihannya!'; }
+  document.getElementById('sc-title').textContent = title;
+  document.getElementById('sc-msg').textContent = msg;
+  const wrong = quiz.results.map((r, i) => r ? null : (i + 1)).filter(Boolean);
+  const recap = document.getElementById('recap');
+  if(wrong.length === 0){
+    recap.innerHTML = '🎉 <b>Luar biasa — semua jawaban benar!</b> Kamu siap menjadi juara olimpiade matematika!';
+  } else {
+    recap.innerHTML = '📌 <b>Soal yang perlu dipelajari lagi:</b> No. ' + wrong.join(', ') +
+      '. Baca kembali pembahasannya dengan pelan, lalu klik <b>🔄 Ulangi Latihan</b> untuk menguji dirimu lagi!';
+  }
+  burst(160);
+}
+function setStars(pct){
+  const n = pct >= 90 ? 5 : pct >= 75 ? 4 : pct >= 60 ? 3 : pct >= 40 ? 2 : 1;
+  const el = document.getElementById('stars');
+  el.innerHTML = '';
+  for(let i = 1; i <= 5; i++){
+    const s = document.createElement('span');
+    s.textContent = '⭐';
+    if(i > n) s.className = 'off';
+    el.appendChild(s);
+  }
+}
+function retryQuiz(){
+  resetQuizState();
+  goId('s-kuis');
+  renderSoal();
+}
+function restartAll(){
+  resetBoard(); cmpReset(); rv = 0;
+  ['rs1','rs2','rs3'].forEach(id => document.getElementById(id).classList.remove('show'));
+  document.getElementById('btn-reveal').textContent = RV_LABEL[0];
+  document.getElementById('mq1').textContent = '';
+  document.getElementById('mq2').textContent = '';
+  document.querySelectorAll('.mq-opt').forEach(x => { x.classList.remove('good','bad'); x.disabled = false; });
+  resetQuizState();
+  goId('s-cover');
+}
+
+/* ---------- KONFETI ---------- */
+const cv = document.getElementById('confetti');
+const cx = cv.getContext('2d');
+let parts = [], cfOn = false;
+const CF_COLORS = ['#7c6cf0','#ff6b9d','#ffd93d','#3ec27e','#4d96ff','#ff9f43'];
+function burst(n){
+  cv.width = innerWidth; cv.height = innerHeight;
+  cv.style.display = 'block';
+  for(let i = 0; i < n; i++){
+    parts.push({
+      x: Math.random() * cv.width,
+      y: -20 - Math.random() * cv.height * 0.4,
+      w: 6 + Math.random() * 8, h: 8 + Math.random() * 10,
+      vx: -1.4 + Math.random() * 2.8,
+      vy: 2 + Math.random() * 3.2,
+      rot: Math.random() * Math.PI, vr: -0.14 + Math.random() * 0.28,
+      c: CF_COLORS[i % CF_COLORS.length]
+    });
+  }
+  if(!cfOn){ cfOn = true; cfLoop(); }
+  clearTimeout(burst._t);
+  burst._t = setTimeout(stopConfetti, 4500);
+}
+function cfLoop(){
+  if(!cfOn) return;
+  cx.clearRect(0, 0, cv.width, cv.height);
+  parts.forEach(p => {
+    p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+    cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot);
+    cx.fillStyle = p.c; cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+    cx.restore();
+  });
+  parts = parts.filter(p => p.y < cv.height + 30);
+  if(parts.length) requestAnimationFrame(cfLoop);
+  else stopConfetti();
+}
+function stopConfetti(){
+  cfOn = false;
+  cx.clearRect(0, 0, cv.width, cv.height);
+  cv.style.display = 'none';
+  parts = [];
+}
+
+/* ---------- KEYBOARD & SWIPE ---------- */
+document.addEventListener('keydown', e => {
+  const inQuiz = slides[cur].id === 's-kuis';
+  if(e.key === 'ArrowRight' && !inQuiz && cur < TOTAL - 1) goNext();
+  if(e.key === 'ArrowLeft' && cur > 0) goPrev();
+});
+let tsx = 0, tsy = 0;
+document.addEventListener('touchstart', e => {
+  tsx = e.changedTouches[0].clientX; tsy = e.changedTouches[0].clientY;
+}, { passive: true });
+document.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - tsx;
+  const dy = e.changedTouches[0].clientY - tsy;
+  if(Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6){
+    const inQuiz = slides[cur].id === 's-kuis';
+    if(dx < 0 && !inQuiz && cur < TOTAL - 1) goNext();
+    if(dx > 0 && cur > 0) goPrev();
+  }
+}, { passive: true });
+
+/* ---------- MULAI ---------- */
+slides[0].classList.add('active');
+updateChrome();
+addEventListener('resize', () => { if(cfOn){ cv.width = innerWidth; cv.height = innerHeight; } });
+</script>
+</body>
+</html>
