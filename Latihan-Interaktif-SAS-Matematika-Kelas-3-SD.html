@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petualangan Diamond — Latihan SAS Matematika Kelas 3 SD</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%8E%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100vh;font-family:'Nunito','Segoe UI','Trebuchet MS',ui-rounded,system-ui,-apple-system,sans-serif;background:linear-gradient(165deg,#1e1b4b 0%,#4c1d95 55%,#7c3aed 100%);color:#1f2937;padding-bottom:44px}
+.bgdeco{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.bgdeco span{position:absolute;font-size:clamp(26px,6vw,52px);opacity:.13;animation:float 9s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-20px) rotate(8deg)}}
+.screen{display:none;position:relative;z-index:1;max-width:920px;margin:0 auto;padding:clamp(14px,3vw,28px)}
+.screen.active{display:block;animation:fadein .4s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card{background:#fff;border-radius:22px;box-shadow:0 12px 34px rgba(0,0,0,.28);padding:clamp(18px,4vw,34px)}
+/* ---------- COVER ---------- */
+.cover{text-align:center}
+.gem-big{font-size:clamp(56px,12vw,88px);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.title{font-size:clamp(1.7rem,6vw,2.6rem);color:#4c1d95;font-weight:900;margin-top:6px}
+.subtitle{font-size:clamp(1rem,3vw,1.2rem);color:#6d28d9;font-weight:800;margin-top:4px}
+.banner-mapel{margin-top:8px;color:#374151;font-weight:700;font-size:clamp(.9rem,2.6vw,1.05rem)}
+.infoc{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.ichip{background:#ede9fe;color:#5b21b6;border-radius:999px;padding:7px 14px;font-weight:900;font-size:.9rem}
+.nmlabel{display:block;margin:22px auto 8px;font-weight:800;color:#312e81;font-size:1.05rem}
+.namein{width:100%;max-width:420px;font-size:1.2rem;padding:14px 18px;border:3px solid #c4b5fd;border-radius:16px;text-align:center;outline:none;font-family:inherit;font-weight:700;color:#312e81;display:block;margin:0 auto}
+.namein:focus{border-color:#7c3aed;box-shadow:0 0 0 4px rgba(124,58,237,.15)}
+.btn{border:none;border-radius:16px;font-family:inherit;font-weight:900;color:#fff;cursor:pointer;transition:.15s}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.start{display:block;width:100%;max-width:420px;margin:16px auto 0;padding:16px;font-size:clamp(1.05rem,3vw,1.25rem);background:linear-gradient(135deg,#7c3aed,#4f46e5)}
+.rules{text-align:left;background:#f5f3ff;border:2px dashed #a78bfa;border-radius:16px;padding:16px 18px;margin-top:22px}
+.rules h2{font-size:1.15rem;color:#5b21b6;margin-bottom:10px}
+.rules ol{margin-left:20px;display:grid;gap:8px;font-size:.97rem;line-height:1.55;color:#374151}
+.topics{margin-top:16px;font-size:.88rem;color:#6b7280;line-height:1.6}
+/* ---------- HUD ---------- */
+.hud{position:sticky;top:8px;z-index:20;background:rgba(23,20,60,.94);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:10px 12px;box-shadow:0 8px 20px rgba(0,0,0,.35);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.stat{background:rgba(255,255,255,.12);border-radius:12px;padding:8px 12px;color:#fff;font-weight:800;font-size:clamp(.95rem,2.6vw,1.1rem);white-space:nowrap}
+#timer-text{font-variant-numeric:tabular-nums}
+.stat.timer.warn{background:#b45309}
+.stat.timer.danger{background:#b91c1c;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.stat.diam.bump{animation:bump .5s}
+@keyframes bump{30%{transform:scale(1.3)}}
+.stat.who{max-width:190px;overflow:hidden;text-overflow:ellipsis;background:rgba(255,255,255,.18)}
+.mini-btn{border:none;border-radius:12px;padding:10px 13px;font-weight:900;font-size:.95rem;background:#f59e0b;color:#3b2603;cursor:pointer;font-family:inherit;transition:.15s;white-space:nowrap}
+.mini-btn:active{transform:scale(.94)}
+.mini-btn:disabled{opacity:.4;cursor:not-allowed}
+.mini-btn.sq{background:rgba(255,255,255,.15);color:#fff}
+.mini-btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.45);color:#e5e7eb;font-weight:700}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin:14px 2px 2px}
+.dot{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.22)}
+.dot.cur{background:#fbbf24;box-shadow:0 0 0 3px rgba(251,191,36,.35)}
+.dot.ok{background:#22c55e}
+.dot.no{background:#ef4444}
+.timeup-banner{background:#7f1d1d;color:#fecaca;border:1px solid #ef4444;border-radius:12px;padding:10px 14px;margin-top:12px;font-weight:700;font-size:.92rem;animation:fadein .3s}
+/* ---------- QUESTION ---------- */
+.qtext{font-size:clamp(1.05rem,3vw,1.28rem);line-height:1.6;font-weight:600;color:#111827}
+.qmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.chip{background:var(--c,#7c3aed);color:#fff;font-weight:800;font-size:.8rem;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.chip.muted{background:#e5e7eb;color:#4b5563}
+.qnum{margin-left:auto;font-weight:800;color:#6d28d9;font-size:.95rem;white-space:nowrap}
+.pattern{margin:14px 0;padding:14px;background:#fdf4ff;border:2px solid #f0abfc;border-radius:14px;font-size:clamp(1.3rem,5vw,1.8rem);letter-spacing:.16em;text-align:center;color:#6b21a8;font-weight:800;word-break:break-word}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:2.5px solid #ddd6fe;border-radius:14px;padding:13px 14px;font-size:clamp(1rem,2.8vw,1.12rem);font-weight:700;color:#312e81;cursor:pointer;transition:.15s;font-family:inherit}
+.opt:hover{border-color:#8b5cf6;background:#f5f3ff}
+.opt .badge{flex:0 0 auto;width:32px;height:32px;border-radius:10px;background:#ede9fe;color:#6d28d9;display:flex;align-items:center;justify-content:center;font-weight:900}
+.opt.selected{border-color:#7c3aed;background:#ede9fe}
+.opt.correct{border-color:#16a34a;background:#dcfce7}
+.opt.correct .badge{background:#16a34a;color:#fff}
+.opt.wrongpick{border-color:#dc2626;background:#fee2e2}
+.opt.dim{opacity:.55}
+.opt:disabled{cursor:default}
+.opt.big{justify-content:center;font-size:1.9rem}
+.opt.big .badge{display:none}
+.answer-wrap{margin-top:18px;display:flex;justify-content:center}
+.numin{width:min(240px,80%);font-size:1.6rem;font-weight:800;text-align:center;padding:12px;border:3px solid #c4b5fd;border-radius:16px;color:#312e81;outline:none;font-family:inherit}
+.numin:focus{border-color:#7c3aed;box-shadow:0 0 0 4px rgba(124,58,237,.15)}
+.numin.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+.bigtrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.bigc{min-width:86px;font-size:2rem;font-weight:900;padding:12px 18px;border:2.5px solid #ddd6fe;border-radius:16px;background:#fff;color:#312e81;cursor:pointer;font-family:inherit;transition:.15s}
+.bigc.selected{border-color:#7c3aed;background:#ede9fe}
+.bigc.correct{border-color:#16a34a;background:#dcfce7}
+.bigc.wrongpick{border-color:#dc2626;background:#fee2e2}
+.hint{margin-top:14px;text-align:center;color:#6b7280;font-size:.9rem}
+.actrow{margin-top:18px}
+.btn.check{display:block;width:100%;padding:16px;font-size:clamp(1.05rem,3vw,1.22rem);background:linear-gradient(135deg,#2563eb,#7c3aed)}
+.btn.next{display:block;width:100%;padding:16px;font-size:clamp(1.05rem,3vw,1.22rem);background:linear-gradient(135deg,#059669,#16a34a)}
+.feedback{margin-top:16px;border-radius:14px;padding:14px 16px;font-weight:800;font-size:1.03rem;animation:fadein .3s}
+.feedback.good{background:#dcfce7;color:#14532d;border:2px solid #22c55e}
+.feedback.bad{background:#fee2e2;color:#7f1d1d;border:2px solid #ef4444}
+.pemb{margin-top:12px;background:#fffbeb;border:2px solid #fcd34d;border-radius:14px;padding:14px 16px;animation:fadein .3s}
+.pemb h3{color:#92400e;font-size:1rem;margin-bottom:6px}
+.pemb p{color:#452c0a;line-height:1.65;font-size:.97rem}
+.sparkle{position:fixed;font-size:26px;pointer-events:none;z-index:50;animation:rise 1.1s ease-out forwards}
+@keyframes rise{to{transform:translateY(-110px) scale(1.4) rotate(20deg);opacity:0}}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#f59e0b;color:#3b2603;font-weight:900;padding:10px 18px;border-radius:999px;z-index:70;box-shadow:0 8px 20px rgba(0,0,0,.3);animation:fadein .25s}
+/* ---------- RESULT ---------- */
+.res-head{text-align:center;margin-bottom:18px}
+.res-head .trophy{font-size:clamp(48px,10vw,72px)}
+.res-head h1{font-size:clamp(1.4rem,5vw,2rem);color:#4c1d95;font-weight:900;margin-top:6px}
+.res-head p{color:#6b7280;font-weight:700;margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.statcard{background:#f5f3ff;border:2px solid #ddd6fe;border-radius:14px;padding:12px;text-align:center}
+.statcard .num{font-size:clamp(1.25rem,4vw,1.6rem);font-weight:900;color:#4c1d95}
+.statcard .lbl{font-size:.8rem;color:#6b7280;font-weight:700;margin-top:2px}
+.diambox{background:linear-gradient(135deg,#312e81,#6d28d9);border-radius:18px;color:#fff;text-align:center;padding:20px;margin:16px 0;box-shadow:0 10px 24px rgba(76,29,149,.35)}
+.diambox .lbl{font-weight:800;color:#ddd6fe;font-size:.95rem}
+.diambox .big{font-size:clamp(2.2rem,7vw,3.2rem);font-weight:900;margin:4px 0}
+.diambox .mult{display:inline-block;background:#f59e0b;color:#3b2603;border-radius:999px;padding:6px 18px;font-weight:900;margin:6px 0}
+.diambox .sub{font-size:.95rem;color:#e9d5ff;margin-top:6px;line-height:1.6}
+.review{margin-top:18px}
+.review h2,.kesimpulan h2{font-size:1.2rem;color:#4c1d95;margin-bottom:10px}
+.dots.r .dot{background:#e5e7eb}
+.dots.r .dot.ok{background:#22c55e}
+.dots.r .dot.no{background:#ef4444}
+.wronglist{background:#fef2f2;border:2px solid #fecaca;border-radius:14px;padding:12px 14px;color:#7f1d1d;font-weight:600;margin-top:12px;line-height:1.6}
+.perfectmsg{background:#ecfdf5;border:2px solid #6ee7b7;color:#065f46;border-radius:14px;padding:12px 14px;font-weight:800;margin-top:12px}
+.kesimpulan{margin-top:24px}
+.kintro{color:#475569;font-size:.95rem;line-height:1.6;margin-bottom:4px}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}
+.kcard{background:#f8fafc;border:2px solid #e2e8f0;border-left:6px solid var(--c,#7c3aed);border-radius:14px;padding:14px}
+.kcard h3{font-size:1rem;color:#1e293b;margin-bottom:6px}
+.kcard p{font-size:.92rem;line-height:1.62;color:#475569}
+.kcard .soal{margin-top:8px;font-size:.8rem;font-weight:800;color:var(--c,#7c3aed)}
+.btn.again{display:block;width:100%;padding:16px;font-size:1.15rem;margin-top:22px;background:linear-gradient(135deg,#7c3aed,#4f46e5)}
+.note-footer{text-align:center;color:rgba(255,255,255,.8);font-size:.8rem;margin-top:18px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60;display:none}
+</style>
+</head>
+<body>
+<div class="bgdeco" aria-hidden="true">
+  <span style="left:4%;top:6%">💎</span>
+  <span style="left:88%;top:10%;animation-delay:.8s">✨</span>
+  <span style="left:12%;top:38%;animation-delay:1.6s">⭐</span>
+  <span style="left:80%;top:44%;animation-delay:.4s">💎</span>
+  <span style="left:6%;top:72%;animation-delay:2s">✨</span>
+  <span style="left:90%;top:78%;animation-delay:1.2s">💎</span>
+</div>
+
+<!-- ================= SCREEN 1 : COVER ================= -->
+<div id="screen-cover" class="screen active">
+  <div class="card cover">
+    <div class="gem-big">💎</div>
+    <h1 class="title">Petualangan Diamond</h1>
+    <p class="subtitle">Media Latihan Soal Interaktif Persiapan SAS</p>
+    <p class="banner-mapel">🧮 Matematika • Kelas 3 SD • Kurikulum Merdeka 🧮</p>
+    <div class="infoc">
+      <span class="ichip">📊 40 Soal</span>
+      <span class="ichip">⏱️ 50 Menit</span>
+      <span class="ichip">💎 Diamond ×2 &amp; ×3</span>
+    </div>
+    <label class="nmlabel" for="inp-name">👋 Halo! Tulis namamu dulu ya:</label>
+    <input id="inp-name" class="namein" maxlength="30" placeholder="Contoh: Rafa" autocomplete="off">
+    <button id="btn-start" class="btn start" disabled>🚀 Mulai Bermain</button>
+    <div class="rules">
+      <h2>📜 Aturan Bermain</h2>
+      <ol>
+        <li>Tulis namamu, lalu tekan <b>Mulai Bermain</b>. Timer <b>50 menit</b> langsung berjalan mundur! ⏱️</li>
+        <li>Ada <b>40 soal</b>: Bagian A pilihan ganda (soal 1–30) dan Bagian B isian singkat (soal 31–40).</li>
+        <li>Pilih atau ketik jawabanmu, lalu tekan tombol <b>✔️ Cek Jawaban</b> untuk melihat hasil dan <b>💡 pembahasan</b> pada setiap soal.</li>
+        <li>Setiap jawaban <b>benar</b> = kamu mendapat <b>1 💎 diamond</b>.</li>
+        <li>Selesaikan <b>seluruh 40 soal</b> sebelum waktu habis → diamond-mu dijadikan <b>2× lipat</b>! ✨</li>
+        <li>Benar <b>semua</b> sebelum waktu habis → diamond-mu dijadikan <b>3× lipat</b>! 🤩</li>
+        <li>Waktu hampir habis? Tekan tombol <b>+15 Detik</b> untuk menambah waktu 15 detik. ⏰</li>
+        <li>Kerjakan dengan jujur, teliti, dan semangat ya! 💪</li>
+      </ol>
+    </div>
+    <p class="topics">Materi: nama bilangan • lambang bilangan • dekomposisi • nilai tempat • penjumlahan • pengurangan • perkalian • pembagian • pola bilangan • pola gambar</p>
+  </div>
+  <p class="note-footer">Dibuat untuk persiapan Sumatif Akhir Semester (SAS) • Bekerja offline, tanpa internet</p>
+</div>
+
+<!-- ================= SCREEN 2 : QUIZ ================= -->
+<div id="screen-quiz" class="screen">
+  <div class="hud" id="hud">
+    <div class="stat who" id="who">👩‍🎓 …</div>
+    <div class="stat timer" id="stat-timer">⏱️ <span id="timer-text">50:00</span></div>
+    <button id="btn-plus" class="mini-btn">+15 Detik ⏱️</button>
+    <div class="stat diam" id="stat-diam">💎 <span id="diam-text">0</span></div>
+    <div class="stat" id="stat-prog">📊 1/40</div>
+    <button id="btn-sound" class="mini-btn sq" aria-label="Hidupkan atau matikan suara">🔊</button>
+    <button id="btn-end" class="mini-btn ghost">Akhiri</button>
+  </div>
+  <div id="quiz-alerts"></div>
+  <div class="dots" id="dots"></div>
+  <div class="card qcard" id="qcard"></div>
+</div>
+
+<!-- ================= SCREEN 3 : RESULT ================= -->
+<div id="screen-result" class="screen">
+  <div class="card res" id="res-card"></div>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+const CATS = {
+  lambang:{l:"Lambang Bilangan",c:"#7c3aed"},
+  nama:{l:"Nama Bilangan",c:"#db2777"},
+  nilai:{l:"Nilai Tempat",c:"#ea580c"},
+  deko:{l:"Dekomposisi",c:"#16a34a"},
+  banding:{l:"Membandingkan Bilangan",c:"#0d9488"},
+  tambah:{l:"Penjumlahan",c:"#2563eb"},
+  kurang:{l:"Pengurangan",c:"#dc2626"},
+  kali:{l:"Perkalian",c:"#9333ea"},
+  bagi:{l:"Pembagian",c:"#0891b2"},
+  polabil:{l:"Pola Bilangan",c:"#ca8a04"},
+  polagambar:{l:"Pola Gambar",c:"#e11d48"}
+};
+
+const QS = [
+{cat:"lambang",type:"pg",q:"Lambang bilangan dari “tujuh ratus empat puluh sembilan” adalah ....",opts:["794","749","479","704"],a:1,p:"Tujuh ratus = 700, empat puluh = 40, sembilan = 9. Gabungkannya menjadi 700 + 40 + 9, jadi ditulis 749."},
+{cat:"nama",type:"pg",q:"Bilangan 806 dibaca ....",opts:["delapan ratus enam puluh","delapan puluh enam","delapan ratus enam","enam ratus delapan"],a:2,p:"Angka 8 bernilai ratusan (delapan ratus), angka 0 pada tempat puluhan tidak dibaca, dan angka 6 bernilai satuan (enam). Jadi 806 dibaca “delapan ratus enam”."},
+{cat:"lambang",type:"pg",q:"Nomor peserta lomba lari milik Rafa adalah lima ratus dua belas. Nomor peserta Rafa jika ditulis dengan angka adalah ....",opts:["521","502","520","512"],a:3,p:"Lima ratus = 500, dua belas = 12. Gabungannya ditulis 512. Hati-hati, 521 dan 502 adalah urutan angka yang tertukar."},
+{cat:"nilai",type:"pg",q:"Angka 6 pada bilangan 635 menempati nilai tempat ....",opts:["satuan","puluhan","ratusan","ribuan"],a:2,p:"Pada bilangan 635, angka 6 berada di posisi paling kiri (bilangan tiga angka), sehingga menempati nilai tempat ratusan."},
+{cat:"nilai",type:"pg",q:"Nilai angka 7 pada bilangan 472 adalah ....",opts:["7","70","72","700"],a:1,p:"Angka 7 pada 472 menempati nilai tempat puluhan, sehingga nilai angkanya adalah 7 × 10 = 70."},
+{cat:"nilai",type:"pg",q:"Sebuah bilangan terdiri atas 9 ratusan, 0 puluhan, dan 4 satuan. Bilangan yang dimaksud adalah ....",opts:["940","904","409","94"],a:1,p:"9 ratusan (900) + 0 puluhan (0) + 4 satuan (4) = 904. Posisi 0 di tengah harus tetap ditulis."},
+{cat:"deko",type:"pg",q:"Bentuk panjang dari bilangan 583 adalah ....",opts:["500 + 80 + 3","500 + 30 + 8","50 + 80 + 3","5 + 8 + 3"],a:0,p:"583 terdiri dari 5 ratusan (500), 8 puluhan (80), dan 3 satuan (3). Jadi bentuk panjangnya 500 + 80 + 3."},
+{cat:"banding",type:"pg",q:"Tanda perbandingan yang tepat untuk melengkapi titik-titik pada 468 ... 486 adalah ....",opts:[">","<","=","≥"],a:1,p:"Ratusannya sama-sama 4, lalu bandingkan puluhannya: 6 puluhan lebih kecil dari 8 puluhan, jadi 468 < 486."},
+{cat:"banding",type:"pg",q:"Perhatikan kumpulan bilangan berikut: 345, 354, 319, 391. Bilangan yang nilainya paling besar adalah ....",opts:["345","354","319","391"],a:3,p:"Semua ratusan bernilai 3, maka cari angka puluhan terbesar, yaitu 9 pada bilangan 391. Jadi 391 paling besar."},
+{cat:"banding",type:"pg",q:"Urutan bilangan 612, 598, 621, 589 dari yang terkecil ke yang terbesar adalah ....",opts:["589, 598, 612, 621","598, 589, 612, 621","621, 612, 598, 589","589, 612, 598, 621"],a:0,p:"Bandingkan ratusannya dahulu: bilangan 500-an (589 dan 598) lebih kecil dari bilangan 600-an (612 dan 621). Lalu urutkan puluhannya dari kecil ke besar: 589, 598, 612, 621."},
+{cat:"banding",type:"pg",q:"Pak Budi memanen 275 buah mangga, Pak Tono memanen 257 buah mangga, dan Pak Rudi memanen 280 buah mangga. Siapakah yang memanen mangga paling sedikit?",opts:["Pak Budi","Pak Tono","Pak Rudi","Pak Budi dan Pak Tono"],a:1,p:"Urutan hasil panen: 257 (Pak Tono) < 275 (Pak Budi) < 280 (Pak Rudi). Jadi yang memanen paling sedikit adalah Pak Tono."},
+{cat:"tambah",type:"pg",q:"Hasil dari 46 + 38 adalah ....",opts:["74","82","84","94"],a:2,p:"Satuan: 6 + 8 = 14 (tulis 4, simpan 1). Puluhan: 1 + 4 + 3 = 8. Hasilnya 84."},
+{cat:"tambah",type:"pg",q:"Di perpustakaan sekolah terdapat 54 buku cerita fiksi dan 39 buku pengetahuan alam. Jumlah seluruh buku tersebut adalah ....",opts:["83 buku","93 buku","95 buku","103 buku"],a:1,p:"54 + 39 = (50 + 30) + (4 + 9) = 80 + 13 = 93. Jadi jumlah seluruh buku adalah 93 buku."},
+{cat:"tambah",type:"pg",q:"Bilangan yang tepat untuk mengisi titik-titik pada 37 + ... = 85 adalah ....",opts:["48","52","58","42"],a:0,p:"Gunakan operasi kebalikan (pengurangan): 85 − 37 = 48. Jadi bilangan yang hilang adalah 48."},
+{cat:"kurang",type:"pg",q:"Hasil dari 92 − 47 adalah ....",opts:["55","45","53","43"],a:1,p:"Satuan 2 tidak cukup dikurangi 7, pinjam 1 puluhan menjadi 12 − 7 = 5. Sisa puluhan: 8 − 4 = 4. Hasilnya 45."},
+{cat:"kurang",type:"pg",q:"Ibu membuat 80 kue donat untuk acara arisan. Setelah acara selesai, tersisa 26 kue donat. Banyak kue donat yang dimakan tamu adalah ....",opts:["54 kue","64 kue","56 kue","66 kue"],a:0,p:"Kue yang dimakan = jumlah awal − sisa = 80 − 26 = 54. Jadi 54 kue donat dimakan tamu."},
+{cat:"kurang",type:"pg",q:"Selisih antara bilangan 75 dan 38 adalah ....",opts:["43","47","33","37"],a:3,p:"Selisih dicari dengan mengurangkan bilangan besar dengan bilangan kecil: 75 − 38 = 37."},
+{cat:"polagambar",type:"pg",big:true,pat:"▲ ■ ● ▲ ■ ● ▲ …",q:"Perhatikan pola susunan bangun datar di atas! Bangun datar yang tepat untuk melanjutkan pola tersebut adalah ....",opts:["▲","■","●","◆"],a:1,p:"Pola berulang setiap 3 bangun: ▲ (segitiga), ■ (persegi), ● (lingkaran). Susunan berakhir dengan ▲, sehingga bangun berikutnya adalah ■ (persegi)."},
+{cat:"polagambar",type:"pg",pat:"★ | ★★★ | ★★★★★ | …",q:"Perhatikan pola susunan bintang di atas! Banyak bintang pada kelompok keempat adalah ....",opts:["6 bintang","7 bintang","8 bintang","9 bintang"],a:1,p:"Pola bertambah 2 bintang setiap kelompok: 1, 3, 5, …. Maka kelompok ke-4 berisi 5 + 2 = 7 bintang."},
+{cat:"polagambar",type:"pg",pat:"●●●●●●●● | ●●●●●● | ●●●● | …",q:"Perhatikan susunan pola gambar mengecil di atas! Banyak lingkaran hitam pada bagian selanjutnya adalah ....",opts:["1 lingkaran","2 lingkaran","3 lingkaran","4 lingkaran"],a:1,p:"Pola berkurang 2 lingkaran setiap langkah: 8, 6, 4, …. Maka bagian berikutnya berisi 4 − 2 = 2 lingkaran."},
+{cat:"polabil",type:"pg",q:"Perhatikan barisan bilangan berikut: 14, 18, 22, 26, .... Bilangan yang tepat untuk mengisi titik-titik tersebut adalah ....",opts:["28","30","32","34"],a:1,p:"Aturan pola adalah +4 (14 + 4 = 18, 18 + 4 = 22, 22 + 4 = 26). Maka bilangan berikutnya 26 + 4 = 30."},
+{cat:"polabil",type:"pg",q:"Perhatikan pola bilangan mundur berikut: 65, 60, ..., 50, 45. Bilangan yang hilang pada pola tersebut adalah ....",opts:["58","56","55","54"],a:2,p:"Aturan pola adalah −5 (65 − 5 = 60). Maka bilangan berikutnya 60 − 5 = 55, dan 55 − 5 = 50 (sesuai)."},
+{cat:"polabil",type:"pg",q:"Siti menabung uang koin setiap hari. Hari pertama 4 koin, hari kedua 7 koin, hari ketiga 10 koin. Jika polanya tetap, banyak koin yang ditabung Siti pada hari kelima adalah ....",opts:["13 koin","15 koin","16 koin","19 koin"],a:2,p:"Pola bertambah 3 koin tiap hari: Hari 1 = 4, Hari 2 = 7, Hari 3 = 10, Hari 4 = 13, Hari 5 = 16 koin."},
+{cat:"kali",type:"pg",q:"Bentuk perkalian yang tepat untuk penjumlahan berulang 7 + 7 + 7 + 7 + 7 adalah ....",opts:["7 × 5","5 × 7","5 × 5","7 × 7"],a:1,p:"Bilangan 7 dijumlahkan berulang sebanyak 5 kali, sehingga bentuk perkaliannya adalah 5 × 7 (5 kali 7)."},
+{cat:"kali",type:"pg",q:"Hasil dari 8 × 9 adalah ....",opts:["63","64","72","81"],a:2,p:"8 × 9 = 72. Ini bagian dari tabel perkalian 8 dan 9, hafalkan ya!"},
+{cat:"kali",type:"pg",q:"Ayah membeli 6 kantong jeruk. Setiap kantong berisi 12 buah jeruk. Jumlah seluruh jeruk yang dibeli Ayah adalah ....",opts:["62 buah","72 buah","76 buah","84 buah"],a:1,p:"6 × 12 = (6 × 10) + (6 × 2) = 60 + 12 = 72. Jadi Ayah membeli 72 buah jeruk."},
+{cat:"bagi",type:"pg",q:"Hasil dari 63 ÷ 7 adalah ....",opts:["7","8","9","10"],a:2,p:"63 ÷ 7 = 9, karena 9 × 7 = 63. Pembagian adalah kebalikan dari perkalian."},
+{cat:"bagi",type:"pg",q:"Bentuk pengurangan berulang dari 24 ÷ 6 = 4 adalah ....",opts:["24 − 4 − 4 − 4 − 4 − 4 − 4 = 0","24 − 6 − 6 − 6 − 6 = 0","24 − 6 − 6 − 6 = 6","24 − 4 − 4 − 4 − 4 = 8"],a:1,p:"24 dibagi 6 berarti mengurangkan 24 dengan angka 6 secara berulang sampai habis (0), yaitu 24 − 6 − 6 − 6 − 6 = 0. Pengurangan terjadi 4 kali, sesuai hasil 24 ÷ 6 = 4."},
+{cat:"bagi",type:"pg",q:"Bu Guru memiliki 48 pensil warna yang akan dibagikan sama banyak kepada 8 kelompok belajar. Banyak pensil warna yang diterima setiap kelompok adalah ....",opts:["5 pensil","6 pensil","7 pensil","8 pensil"],a:1,p:"48 ÷ 8 = 6, karena 6 × 8 = 48. Jadi setiap kelompok menerima 6 pensil warna."},
+{cat:"bagi",type:"pg",q:"Diketahui 84 ÷ 4 = n. Nilai n yang tepat adalah ....",opts:["12","20","21","24"],a:2,p:"Gunakan dekomposisi: 84 ÷ 4 = (80 ÷ 4) + (4 ÷ 4) = 20 + 1 = 21. Jadi n = 21."},
+{cat:"lambang",type:"num",q:"Lambang bilangan dari “sembilan ratus dua puluh delapan” adalah ....",a:928,p:"Sembilan ratus (900) + dua puluh (20) + delapan (8) = 928."},
+{cat:"nilai",type:"num",q:"Pada bilangan 749, angka yang menempati nilai tempat puluhan adalah angka ....",a:4,p:"Pada 749, angka 7 menempati ratusan, angka 4 menempati puluhan, dan angka 9 menempati satuan. Jadi jawabannya angka 4."},
+{cat:"banding",type:"sign",q:"Tanda perbandingan yang tepat untuk membandingkan bilangan 815 ... 851 adalah ....",opts:["<",">","="],a:0,p:"Angka ratusannya sama (8), sedangkan angka puluhan 1 lebih kecil dari 5. Jadi 815 < 851."},
+{cat:"tambah",type:"num",q:"Dina mengumpulkan 48 kerang laut dan adiknya mengumpulkan 37 kerang laut. Jumlah seluruh kerang laut yang mereka kumpulkan adalah .... kerang.",a:85,p:"48 + 37 = (40 + 30) + (8 + 7) = 70 + 15 = 85. Jadi seluruhnya ada 85 kerang laut."},
+{cat:"kurang",type:"num",q:"Paman memetik 95 buah jambu air. Sebanyak 38 buah jambu dibagikan kepada tetangga. Sisa buah jambu air milik Paman sekarang adalah .... buah.",a:57,p:"Sisa = jumlah awal − dibagikan = 95 − 38 = 57. Jadi sisa buah jambu air Paman adalah 57 buah."},
+{cat:"polagambar",type:"shape",pat:"○ △ □ ○ △ □ ○ △ …",q:"Perhatikan pola gambar di atas! Gambar berikutnya untuk melengkapi pola tersebut adalah ....",opts:["○","△","□"],a:2,p:"Pola berulang setiap 3 bangun: lingkaran (○), segitiga (△), persegi (□). Susunan berakhir dengan △, sehingga gambar berikutnya adalah □ (persegi)."},
+{cat:"polabil",type:"num",q:"Bilangan yang tepat untuk melengkapi pola bilangan 12, 19, 26, ..., 40 adalah ....",a:33,p:"Aturan pola bertambah 7 (12 + 7 = 19, 19 + 7 = 26). Maka bilangan berikutnya 26 + 7 = 33, dan 33 + 7 = 40 (sesuai)."},
+{cat:"kali",type:"num",q:"Di atas meja terdapat 7 piring. Setiap piring berisi 13 potong kue bolu. Jumlah seluruh potongan kue bolu di atas meja adalah .... potong.",a:91,p:"7 × 13 = (7 × 10) + (7 × 3) = 70 + 21 = 91. Jadi ada 91 potong kue bolu."},
+{cat:"bagi",type:"num",q:"Pak Hasan memanen 72 ekor ikan lele dan memasukkannya sama banyak ke dalam 6 ember. Banyak ikan lele dalam setiap ember adalah .... ekor.",a:12,p:"72 ÷ 6 = 12, karena 6 × 12 = 72. Jadi setiap ember berisi 12 ekor ikan lele."},
+{cat:"bagi",type:"num",q:"Jika n × 6 = 96, maka nilai n adalah ....",a:16,p:"Gunakan pembagian sebagai kebalikan perkalian: n = 96 ÷ 6 = 16. Buktinya 16 × 6 = 96."}
+];
+
+const KESIMPULAN = [
+{i:"📖",t:"Nama Bilangan",d:"Bilangan tiga angka dibaca mulai dari ratusan: 512 dibaca “lima ratus dua belas”. Angka 0 pada tempat puluhan tidak dibaca, sehingga 806 dibaca “delapan ratus enam”. Membaca bilangan dengan teliti membantu kita mengenali nilai bilangan dengan benar.",s:"Dilatih pada soal 2 dan 3"},
+{i:"✍️",t:"Lambang Bilangan",d:"Menulis bilangan dari kata-katanya dilakukan dengan mengubah setiap bagian menjadi angka: “tujuh ratus empat puluh sembilan” ditulis 700 + 40 + 9 = 749. Perhatikan urutan angkanya agar tidak tertukar, karena 512 berbeda dengan 521 dan 502. “Lima ratus dua belas” berarti 5 ratusan, 1 puluhan, dan 2 satuan.",s:"Dilatih pada soal 1, 3, dan 31"},
+{i:"🧩",t:"Dekomposisi",d:"Dekomposisi adalah mengurai sebuah bilangan menjadi penjumlahan nilai tempatnya, disebut juga bentuk panjang, contohnya 583 = 500 + 80 + 3. Bentuk ini membuat perhitungan lebih mudah, misalnya 6 × 12 = (6 × 10) + (6 × 2) = 72 dan 84 ÷ 4 = (80 ÷ 4) + (4 ÷ 4) = 21.",s:"Dilatih pada soal 7, 26, 30, dan 38"},
+{i:"🏠",t:"Nilai Tempat",d:"Pada bilangan tiga angka, posisi dari kiri ke kanan adalah ratusan, puluhan, dan satuan. Angka yang sama memiliki nilai berbeda jika posisinya berbeda: pada 472 angka 7 berada di tempat puluhan sehingga bernilai 70. Sebagai contoh, 749 tersusun dari 7 ratusan, 4 puluhan, dan 9 satuan, sedangkan 904 tersusun dari 9 ratusan, 0 puluhan, dan 4 satuan.",s:"Dilatih pada soal 4, 5, 6, dan 32"},
+{i:"➕",t:"Penjumlahan",d:"Menjumlahkan bilangan dua angka dimulai dari satuan; jika hasilnya mencapai dua angka, tulis satu angka dan simpan 1 ke puluhan (teknik menyimpan). Contoh: 46 + 38 = 84 dan 54 + 39 = 93. Soal cerita seperti 48 + 37 = 85 kerang diselesaikan dengan cara yang sama.",s:"Dilatih pada soal 12, 13, 14, dan 34"},
+{i:"➖",t:"Pengurangan",d:"Pengurangan memakai teknik meminjam saat angka pengurangnya lebih besar: pada 92 − 47, satuan 2 meminjam 1 puluhan menjadi 12 − 7 = 5, sehingga hasilnya 45. Contoh lain: 80 − 26 = 54 kue dan 95 − 38 = 57 buah. Selisih dua bilangan dicari dengan mengurangkan bilangan besar dengan bilangan kecil, seperti 75 − 38 = 37.",s:"Dilatih pada soal 15, 16, 17, dan 35"},
+{i:"✖️",t:"Perkalian",d:"Perkalian adalah penjumlahan berulang: 7 + 7 + 7 + 7 + 7 sama dengan 5 × 7. Hasil perkalian dapat dihitung dengan dekomposisi, misalnya 6 × 12 = (6 × 10) + (6 × 2) = 72 dan 7 × 13 = (7 × 10) + (7 × 3) = 91. Hafalan tabel perkalian membuat hitungan semakin cepat, seperti 8 × 9 = 72.",s:"Dilatih pada soal 24, 25, 26, dan 38"},
+{i:"➗",t:"Pembagian",d:"Pembagian dapat dipandang sebagai pengurangan berulang: 24 ÷ 6 = 4 karena 24 − 6 − 6 − 6 − 6 = 0 (empat kali pengurangan). Pembagian juga merupakan kebalikan perkalian, sehingga 63 ÷ 7 = 9 karena 9 × 7 = 63. Untuk mencari n pada n × 6 = 96, hitung 96 ÷ 6 = 16; dan membagi sama banyak seperti 48 ÷ 8 = 6 serta 72 ÷ 6 = 12.",s:"Dilatih pada soal 27, 28, 29, 30, 39, dan 40"},
+{i:"🔢",t:"Pola Bilangan",d:"Cari aturan pola dengan memperhatikan selisih dua bilangan yang berdekatan. Pola bisa bertambah, seperti 14, 18, 22, 26, 30 (+4) dan 12, 19, 26, 33, 40 (+7), atau berkurang seperti 65, 60, 55, 50, 45 (−5). Pola juga muncul dalam cerita sehari-hari, misalnya tabungan Siti bertambah 3 koin setiap hari: 4, 7, 10, 13, 16.",s:"Dilatih pada soal 21, 22, 23, dan 37"},
+{i:"🎨",t:"Pola Gambar",d:"Pola gambar dapat berulang, seperti ▲ ■ ● ▲ ■ ● yang kembali ke ▲ setiap tiga bangun, dan ○ △ □ yang setelah △ diikuti □. Pola juga bisa bertambah atau berkurang isinya: kelompok bintang ★, ★★★, ★★★★★ bertambah 2 setiap kelompok, sedangkan lingkaran 8, 6, 4 berkurang 2 sehingga berikutnya berisi 2 lingkaran.",s:"Dilatih pada soal 18, 19, 20, dan 36"},
+{i:"⚖️",t:"Bonus: Membandingkan & Mengurutkan Bilangan",d:"Untuk membandingkan dua bilangan, lihat ratusannya dahulu; jika sama, bandingkan puluhannya, lalu satuannya, dan tandai dengan tanda <, >, atau =, misalnya 468 < 486 dan 815 < 851. Untuk mengurutkan banyak bilangan, bandingkan ratusannya dahulu, seperti urutan 589, 598, 612, 621 dari terkecil ke terbesar. Keterampilan ini berguna juga untuk soal cerita, misalnya menentukan hasil panen paling sedikit: 257 < 275 < 280.",s:"Dilatih pada soal 8, 9, 10, 11, dan 33"}
+];
+/* ================= LOGIKA PERMAINAN ================= */
+const GOOD = ["Hebat! 🎉","Keren! 🌟","Mantap! 👍","Pintar sekali! 💪","Wah, tepat! 😃"];
+const BAD  = ["Belum tepat, semangat! 🔁","Hampir! Baca pembahasannya ya 🙏","Tidak apa-apa, belajar dari pembahasan! 💡","Coba perhatikan lagi ya 🙂"];
+const TOTAL = 40, WAKTU = 50 * 60; // detik
+
+let S = null, audioCtx = null, soundOn = true;
+
+function initAudio(){ if(!audioCtx){ try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){} } }
+function tone(f, t0, dur, type, vol){
+  if(!audioCtx || !soundOn) return;
+  try{
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type || 'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(vol || .16, audioCtx.currentTime + t0);
+    g.gain.exponentialRampToValueAtTime(.001, audioCtx.currentTime + t0 + dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(audioCtx.currentTime + t0); o.stop(audioCtx.currentTime + t0 + dur + .05);
+  }catch(e){}
+}
+const sfx = {
+  ok(){ tone(660,0,.12); tone(880,.12,.2); },
+  no(){ tone(220,0,.25,'square',.07); },
+  gem(){ tone(1568,0,.12,'triangle',.1); tone(2093,.1,.18,'triangle',.08); },
+  click(){ tone(500,0,.06,'sine',.07); },
+  win(){ [523,659,784,1047].forEach((f,i)=>tone(f,i*.15,.3,'triangle',.13)); }
+};
+
+function fmtDur(sec){
+  const m = Math.floor(sec/60), s = Math.round(sec%60);
+  if(m > 0) return m + " menit " + s + " detik";
+  return s + " detik";
+}
+function toast(txt){
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = txt;
+  document.body.appendChild(t); setTimeout(()=>t.remove(), 1400);
+}
+function sparkles(){
+  const card = $('#qcard'), r = card.getBoundingClientRect();
+  const chars = ['💎','✨','💎','⭐','✨'];
+  for(let i=0;i<5;i++){
+    const sp = document.createElement('span'); sp.className = 'sparkle';
+    sp.textContent = chars[i];
+    sp.style.left = (r.left + r.width*.25 + Math.random()*r.width*.5) + 'px';
+    sp.style.top  = (r.top  + r.height*.4) + 'px';
+    sp.style.animationDelay = (i*.08) + 's';
+    document.body.appendChild(sp); setTimeout(()=>sp.remove(), 1300);
+  }
+}
+function updateDiamonds(){
+  $('#diam-text').textContent = S.diamonds;
+  const el = $('#stat-diam');
+  el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
+}
+function buildDots(){
+  $('#dots').innerHTML = QS.map((q,i)=>'<span class="dot" title="Soal '+(i+1)+'"></span>').join('');
+}
+function drawTimer(){
+  const m = Math.floor(S.left/60), s = S.left%60;
+  $('#timer-text').textContent = m + ':' + String(s).padStart(2,'0');
+  const el = $('#stat-timer');
+  el.classList.toggle('warn', S.left <= 300 && S.left > 60);
+  el.classList.toggle('danger', S.left <= 60);
+}
+function tick(){
+  if(!S || S.done) return;
+  S.left--;
+  if(S.left <= 0){ S.left = 0; S.timeUp = true; clearInterval(S.timerId); onTimeUp(); }
+  drawTimer();
+}
+function onTimeUp(){
+  $('#btn-plus').disabled = true;
+  $('#quiz-alerts').innerHTML = '<div class="timeup-banner">⏰ WAKTU HABIS! Kamu masih bisa melanjutkan soal, tetapi bonus diamond ×2/×3 tidak berlaku lagi. Diamond dari jawaban benar tetap kamu dapatkan. Tetap semangat! 💪</div>';
+  tone(180,0,.4,'square',.1); tone(150,.4,.4,'square',.08);
+}
+
+/* ---------- mulai ---------- */
+const inp = $('#inp-name'), btnStart = $('#btn-start');
+inp.addEventListener('input', ()=>{ btnStart.disabled = inp.value.trim().length === 0; });
+inp.addEventListener('keydown', e=>{ if(e.key === 'Enter' && !btnStart.disabled) start(); });
+btnStart.addEventListener('click', start);
+
+function start(){
+  initAudio();
+  S = {
+    name: inp.value.trim().replace(/\s+/g,' ').slice(0,30),
+    i: 0, diamonds: 0, results: [], durations: [],
+    left: WAKTU, timeUp: false, uses15: 0, finalLeft: null,
+    t0: Date.now(), qStart: Date.now(), done: false, chosen: null, checked: false, timerId: null
+  };
+  $('#who').textContent = '👩‍🎓 ' + S.name;
+  $('#quiz-alerts').innerHTML = '';
+  $('#btn-plus').disabled = false;
+  $('#screen-cover').classList.remove('active');
+  $('#screen-result').classList.remove('active');
+  $('#screen-quiz').classList.add('active');
+  buildDots();
+  renderQ();
+  drawTimer();
+  clearInterval(S.timerId);
+  S.timerId = setInterval(tick, 1000);
+  window.scrollTo({top:0});
+}
+
+/* ---------- render soal ---------- */
+function renderQ(){
+  const q = QS[S.i], cat = CATS[q.cat];
+  S.chosen = null; S.checked = false; S.qStart = Date.now();
+  $$('#dots .dot').forEach((d,idx)=>d.classList.toggle('cur', idx === S.i));
+  $('#stat-prog').textContent = '📊 ' + (S.i+1) + '/' + TOTAL;
+
+  let html = '<div class="qmeta">' +
+    '<span class="chip" style="--c:' + cat.c + '">' + cat.l + '</span>' +
+    '<span class="chip muted">' + (S.i + 1 <= 30 ? 'Bagian A • Pilihan Ganda' : 'Bagian B • Isian Singkat') + '</span>' +
+    '<span class="qnum">Soal ' + (S.i+1) + ' / ' + TOTAL + '</span></div>' +
+    '<div class="qtext">' + esc(q.q) + '</div>';
+  if(q.pat) html += '<div class="pattern">' + esc(q.pat) + '</div>';
+
+  if(q.type === 'pg'){
+    html += '<div class="opts">' + q.opts.map((o,idx)=>
+      '<button class="opt' + (q.big ? ' big' : '') + '" data-i="' + idx + '">' +
+      (q.big ? '' : '<span class="badge">' + 'abcd'[idx] + '</span>') +
+      '<span class="otxt">' + esc(o) + '</span></button>').join('') + '</div>' +
+      '<div class="hint">👆 Pilih satu jawaban, lalu tekan Cek Jawaban</div>';
+  } else if(q.type === 'num'){
+    html += '<div class="answer-wrap"><input id="numin" class="numin" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="?" aria-label="Ketik jawabanmu"></div>' +
+      '<div class="hint">✏️ Ketik jawabanmu di kotak, lalu tekan Cek Jawaban</div>';
+  } else {
+    html += '<div class="bigtrow">' + q.opts.map((o,idx)=>
+      '<button class="bigc" data-i="' + idx + '">' + esc(o) + '</button>').join('') + '</div>' +
+      '<div class="hint">👆 Pilih salah satu, lalu tekan Cek Jawaban</div>';
+  }
+  html += '<div class="actrow"><button id="btn-check" class="btn check" disabled>✔️ Cek Jawaban</button></div>' +
+    '<div id="fb"></div>' +
+    '<div class="actrow" id="nextrow" hidden><button id="btn-next" class="btn next">' +
+    (S.i === TOTAL-1 ? '🏆 Lihat Hasil' : 'Soal Berikutnya ➜') + '</button></div>';
+
+  $('#qcard').innerHTML = html;
+
+  $$('#qcard .opt, #qcard .bigc').forEach(b=>{
+    b.addEventListener('click', ()=>pick(parseInt(b.dataset.i,10), b));
+  });
+  const ni = $('#numin');
+  if(ni){
+    ni.addEventListener('input', setCheckEnabled);
+    ni.addEventListener('keydown', e=>{ if(e.key === 'Enter') tryCheck(); });
+  }
+  $('#btn-check').addEventListener('click', tryCheck);
+  $('#btn-next').addEventListener('click', ()=>{
+    sfx.click();
+    if(S.i === TOTAL-1){ finish(); }
+    else { S.i++; renderQ(); window.scrollTo({top:0, behavior:'smooth'}); }
+  });
+}
+
+function pick(i, btn){
+  if(S.checked) return;
+  S.chosen = i;
+  $$('#qcard .opt, #qcard .bigc').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  setCheckEnabled();
+  sfx.click();
+}
+function setCheckEnabled(){
+  const q = QS[S.i];
+  let ok = false;
+  if(q.type === 'num'){ const ni = $('#numin'); ok = !!(ni && ni.value.trim().length > 0); }
+  else ok = S.chosen !== null;
+  $('#btn-check').disabled = !ok;
+}
+
+/* ---------- cek jawaban ---------- */
+function tryCheck(){
+  if(!S || S.checked) return;
+  const q = QS[S.i];
+  let ok = false, raw = '';
+  if(q.type === 'num'){
+    const ni = $('#numin'); raw = ni.value.trim();
+    if(!raw){
+      ni.classList.remove('shake'); void ni.offsetWidth; ni.classList.add('shake');
+      toast('✏️ Ketik dulu jawabanmu ya!');
+      return;
+    }
+    ok = parseInt(raw, 10) === q.a;
+  } else {
+    if(S.chosen === null) return;
+    ok = S.chosen === q.a;
+  }
+  S.checked = true;
+  const dur = Math.max(1, Math.round((Date.now() - S.qStart)/1000));
+  S.durations.push(dur);
+  S.results.push({ok: ok, chosen: (q.type === 'num' ? raw : S.chosen)});
+
+  if(S.i === TOTAL-1){
+    clearInterval(S.timerId);
+    S.finalLeft = S.left;
+    $('#btn-plus').disabled = true;
+  }
+  if(ok){
+    S.diamonds++;
+    sfx.ok(); setTimeout(()=>sfx.gem(), 150);
+    updateDiamonds(); sparkles();
+  } else {
+    sfx.no();
+  }
+
+  $$('#qcard .opt, #qcard .bigc').forEach(b=>{
+    b.disabled = true;
+    const idx = parseInt(b.dataset.i,10);
+    if(q.type !== 'num'){
+      if(idx === q.a) b.classList.add('correct');
+      else if(!ok && idx === S.chosen) b.classList.add('wrongpick');
+      else b.classList.add('dim');
+    }
+  });
+  if(q.type === 'num') $('#numin').disabled = true;
+  $('#btn-check').disabled = true;
+
+  const rightText = q.type === 'num' ? String(q.a) : (q.type === 'pg' ? 'abcd'[q.a] + '. ' + q.opts[q.a] : q.opts[q.a]);
+  const pickText = q.type === 'num' ? ' Jawabanmu: <b>' + esc(raw) + '</b>.' : '';
+  let fb;
+  if(ok){
+    fb = '<div class="feedback good">' + GOOD[Math.floor(Math.random()*GOOD.length)] + ' Jawabanmu benar, +1 💎 diamond!' + '</div>';
+  } else {
+    fb = '<div class="feedback bad">' + BAD[Math.floor(Math.random()*BAD.length)] + pickText + ' Jawaban yang benar: <b>' + esc(rightText) + '</b></div>';
+  }
+  fb += '<div class="pemb"><h3>💡 Pembahasan</h3><p>' + esc(q.p) + '</p></div>';
+  $('#fb').innerHTML = fb;
+  $$('#dots .dot')[S.i].classList.remove('cur');
+  $$('#dots .dot')[S.i].classList.add(ok ? 'ok' : 'no');
+  $('#nextrow').hidden = false;
+}
+
+/* ---------- tombol HUD ---------- */
+$('#btn-plus').addEventListener('click', ()=>{
+  if(!S || S.timeUp || S.done) return;
+  S.left += 15; S.uses15++;
+  drawTimer(); sfx.click();
+  toast('⏱️ +15 detik ditambahkan! (dipakai ' + S.uses15 + '×)');
+});
+$('#btn-sound').addEventListener('click', function(){
+  soundOn = !soundOn;
+  this.textContent = soundOn ? '🔊' : '🔇';
+  if(soundOn){ initAudio(); sfx.click(); }
+});
+$('#btn-end').addEventListener('click', ()=>{
+  if(!S || S.done) return;
+  if(confirm('Akhiri latihan sekarang dan lihat hasil? Soal yang belum dijawab akan dianggap salah.')) finish();
+});
+
+/* ---------- selesai & hasil ---------- */
+function finish(){
+  if(!S || S.done) return;
+  S.done = true; clearInterval(S.timerId);
+  if(S.finalLeft === null) S.finalLeft = S.left;
+  const answered = S.results.length;
+  const correct = S.results.filter(r=>r.ok).length;
+  const wrong = answered - correct;
+  const elapsed = Math.max(1, Math.round((Date.now() - S.t0)/1000));
+  const avg = answered ? S.durations.reduce((a,b)=>a+b,0) / answered : 0;
+  const tuntas = answered === TOTAL;
+  const inTime = tuntas && S.finalLeft > 0;
+  const mult = inTime ? (correct === TOTAL ? 3 : 2) : 1;
+  const total = S.diamonds * mult;
+  const nilai = Math.round(correct / TOTAL * 100);
+  const salahNo = S.results.map((r,i)=>r.ok ? null : (i+1)).filter(Boolean);
+  const multMsg = mult === 3
+    ? '🤩 LUAR BIASA, ' + esc(S.name) + '! Semua jawaban benar dan selesai sebelum waktu habis. Diamond-mu dijadikan 3 kali lipat!'
+    : mult === 2
+    ? '✨ Hebat, ' + esc(S.name) + '! Kamu menyelesaikan seluruh 40 soal sebelum waktu habis, jadi diamond-mu dijadikan 2 kali lipat!'
+    : (S.timeUp
+      ? '⏰ Waktu sudah habis sebelum seluruh soal selesai, sehingga bonus ×2/×3 tidak berlaku. Jangan menyerah — coba lagi dan kejar bonusnya!'
+      : '📝 Kamu mengakhiri latihan sebelum menyelesaikan seluruh soal. Kerjakan seluruh 40 soal sebelum waktu habis untuk mendapat bonus ×2/×3!');
+
+  let dotsHtml = S.results.map((r,i)=>'<span class="dot ' + (r.ok?'ok':'no') + '" title="Soal ' + (i+1) + '"></span>').join('');
+  for(let i=S.results.length;i<TOTAL;i++) dotsHtml += '<span class="dot" title="Soal ' + (i+1) + ' (tidak dikerjakan)"></span>';
+
+  let review;
+  if(wrong === 0 && tuntas){
+    review = '<div class="perfectmsg">🎉 Luar biasa! Seluruh 40 soal jawabanmu benar. Kamu siap menghadapi SAS!</div>';
+  } else if(wrong === 0){
+    review = '<div class="perfectmsg">🎉 Semua soal yang kamu kerjakan benar!</div>';
+  } else {
+    review = '<div class="wronglist">📚 Soal yang masih salah: <b>' + salahNo.join(', ') + '</b>.<br>👉 Baca kembali pembahasan pada soal-soal tersebut, lalu minta gurumu menjelaskan bagian yang masih sulit.</div>';
+  }
+
+  const KCOL = {"Nama Bilangan":"#db2777","Lambang Bilangan":"#7c3aed","Dekomposisi":"#16a34a","Nilai Tempat":"#ea580c","Penjumlahan":"#2563eb","Pengurangan":"#dc2626","Perkalian":"#9333ea","Pembagian":"#0891b2","Pola Bilangan":"#ca8a04","Pola Gambar":"#e11d48","Bonus: Membandingkan & Mengurutkan Bilangan":"#0d9488"};
+  const kcards = KESIMPULAN.map(k=>
+    '<div class="kcard" style="--c:' + (KCOL[k.t] || '#7c3aed') + '">' +
+    '<h3>' + esc(k.i) + ' ' + esc(k.t) + '</h3><p>' + esc(k.d) + '</p><div class="soal">' + esc(k.s) + '</div></div>').join('');
+
+  $('#res-card').innerHTML =
+    '<div class="res-head"><div class="trophy">' + (mult === 3 ? '🏆' : correct >= 30 ? '🥇' : '🎓') + '</div>' +
+    '<h1>Hasil Latihan: ' + esc(S.name) + '</h1>' +
+    '<p>Persiapan SAS • Matematika Kelas 3 SD • Kurikulum Merdeka</p></div>' +
+
+    '<div class="stats">' +
+    '<div class="statcard"><div class="num">✅ ' + correct + '</div><div class="lbl">Jawaban Benar</div></div>' +
+    '<div class="statcard"><div class="num">❌ ' + wrong + '</div><div class="lbl">Jawaban Salah</div></div>' +
+    '<div class="statcard"><div class="num">' + (tuntas ? '40/40' : answered + '/40') + '</div><div class="lbl">Soal Dikerjakan</div></div>' +
+    '<div class="statcard"><div class="num">' + nilai + '</div><div class="lbl">Nilai (0–100)</div></div>' +
+    '<div class="statcard"><div class="num">⏱️ ' + fmtDur(elapsed) + '</div><div class="lbl">Total Waktu Pengerjaan</div></div>' +
+    '<div class="statcard"><div class="num">⏱️ ' + fmtDur(avg) + '</div><div class="lbl">Rata-rata Waktu per Soal</div></div>' +
+    '<div class="statcard"><div class="num">⏰ ' + fmtDur(S.finalLeft) + '</div><div class="lbl">Sisa Waktu (dari 50 menit)</div></div>' +
+    '<div class="statcard"><div class="num">➕ ' + S.uses15 + '×</div><div class="lbl">Tombol +15 Detik Digunakan</div></div>' +
+    '</div>' +
+
+    '<div class="diambox">' +
+    '<div class="lbl">💎 PEROLEHAN DIAMOND 💎</div>' +
+    '<div class="big">💎 ' + total + '</div>' +
+    '<div class="mult">' + (mult === 3 ? 'BONUS SEMPURNA ×3' : mult === 2 ? 'BONUS TEPAT WAKTU ×2' : 'TANPA BONUS') + '</div>' +
+    '<div class="sub">Diamond dari jawaban benar: <b>' + S.diamonds + '</b> × ' + mult + ' = <b>' + total + ' diamond</b><br>' + multMsg + '</div>' +
+    '</div>' +
+
+    '<div class="review"><h2>📝 Hasil Pengerjaan</h2>' +
+    '<div class="dots r">' + dotsHtml + '</div>' + review + '</div>' +
+
+    '<div class="kesimpulan"><h2>📚 Kesimpulan Materi</h2>' +
+    '<p class="kintro">Ini ringkasan materi yang sudah kamu latih hari ini. Bacalah kembali bagian yang masih terasa sulit, lalu berlatihlah lagi agar makin siap menghadapi SAS Matematika.</p>' +
+    '<div class="kgrid">' + kcards + '</div></div>' +
+
+    '<button id="btn-again" class="btn again">🔄 Ulangi Latihan</button>' +
+    '<p class="note-footer">Media Latihan Interaktif SAS Matematika Kelas 3 SD • Kurikulum Merdeka</p>';
+
+  $('#btn-again').addEventListener('click', ()=>location.reload());
+  $('#screen-quiz').classList.remove('active');
+  $('#screen-result').classList.add('active');
+  window.scrollTo({top:0});
+  sfx.win();
+  if(mult === 3) confetti(160);
+  else if(correct >= 32) confetti(90);
+}
+
+/* ---------- konfeti ---------- */
+function confetti(n){
+  const c = $('#confetti'), ctx = c.getContext('2d');
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  c.style.display = 'block';
+  const colors = ['#fbbf24','#f472b6','#34d399','#60a5fa','#c084fc','#f87171'];
+  const parts = Array.from({length:n},()=>({
+    x: Math.random()*c.width, y: -20 - Math.random()*c.height*.4,
+    w: 6+Math.random()*8, h: 8+Math.random()*10,
+    vy: 2+Math.random()*3.2, vx: -1.5+Math.random()*3,
+    rot: Math.random()*Math.PI, vr: -.1+Math.random()*.2,
+    col: colors[(Math.random()*colors.length)|0]
+  }));
+  let frames = 0;
+  (function loop(){
+    ctx.clearRect(0,0,c.width,c.height);
+    parts.forEach(p=>{
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+      ctx.fillStyle = p.col; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore();
+    });
+    frames++;
+    if(frames < 300){ requestAnimationFrame(loop); } else { c.style.display = 'none'; }
+  })();
+}
+
+/* ---------- keyboard ---------- */
+document.addEventListener('keydown', e=>{
+  if(!S || S.done || !$('#screen-quiz').classList.contains('active')) return;
+  if(e.key === 'Enter'){
+    const tag = e.target && e.target.tagName ? e.target.tagName : '';
+    if(tag === 'INPUT' || tag === 'BUTTON') return;
+    if(!S.checked){ tryCheck(); }
+    else { const nb = $('#btn-next'); if(nb && !$('#nextrow').hidden) nb.click(); }
+  } else if(!S.checked && QS[S.i].type === 'pg'){
+    const map = {'1':0,'2':1,'3':2,'4':3,'a':0,'b':1,'c':2,'d':3};
+    const k = e.key.toLowerCase();
+    if(k in map){ const b = $$('#qcard .opt')[map[k]]; if(b) b.click(); }
+  }
+});
+</script>
+</body>
+</html>
