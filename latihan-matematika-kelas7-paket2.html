@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Matematika</title>
+<style>
+:root{
+  --biru:#4f46e5; --biru2:#7c3aed; --cyan:#0ea5e9;
+  --bg:#eef2ff; --hijau:#16a34a; --hijau-bg:#dcfce7;
+  --merah:#dc2626; --merah-bg:#fee2e2; --kuning:#f59e0b;
+  --teks:#1e293b; --abu:#64748b; --garis:#e2e8f0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;
+  background:linear-gradient(160deg,#eef2ff 0%,#e0f2fe 60%,#faf5ff 100%);
+  min-height:100vh;color:var(--teks);
+}
+.page{display:none;max-width:920px;margin:0 auto;padding:28px 16px 70px}
+.page.active{display:block}
+h1,h2,h3{line-height:1.3}
+
+/* ===== tombol ===== */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;
+  font-weight:600;font-size:15px;border-radius:12px;padding:12px 22px;
+  background:#fff;color:var(--biru);box-shadow:0 2px 6px rgba(79,70,229,.15);
+  transition:transform .08s, box-shadow .15s;
+}
+.btn:hover{box-shadow:0 4px 14px rgba(79,70,229,.25)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(135deg,var(--biru),var(--biru2));color:#fff}
+.btn.danger{background:linear-gradient(135deg,#ef4444,#f97316);color:#fff}
+.btn.ghost{background:#f1f5f9;color:var(--abu);box-shadow:none}
+.btn.small{padding:8px 14px;font-size:13px;border-radius:10px}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+
+/* ===== cover ===== */
+#page-cover{display:none;min-height:100vh;align-items:center;justify-content:center;padding:24px 16px}
+#page-cover.active{display:flex}
+.cover-card{
+  background:#fff;border-radius:26px;box-shadow:0 20px 60px rgba(79,70,229,.22);
+  max-width:520px;width:100%;padding:42px 36px;text-align:center;
+  border-top:8px solid var(--biru);
+}
+.cover-emoji{font-size:56px}
+.cover-card h1{font-size:26px;margin:10px 0 6px;color:var(--biru)}
+.cover-card .sub{color:var(--abu);font-size:15px;margin-bottom:6px}
+.cover-card .info{font-size:13px;color:var(--abu);background:#f1f5f9;border-radius:10px;padding:8px;margin:14px 0 20px}
+.cover-card label{display:block;text-align:left;font-weight:600;font-size:14px;margin-bottom:6px}
+.cover-card input{
+  width:100%;padding:13px 16px;font-size:16px;border:2px solid var(--garis);
+  border-radius:12px;outline:none;transition:border .15s;
+}
+.cover-card input:focus{border-color:var(--biru)}
+.cover-card .btn{width:100%;justify-content:center;margin-top:18px;font-size:16px;padding:14px}
+
+/* ===== kartu umum ===== */
+.card{background:#fff;border-radius:18px;box-shadow:0 6px 24px rgba(30,41,59,.08);padding:24px}
+.head-title{color:var(--biru);margin-bottom:4px}
+.hint{color:var(--abu);font-size:14px;margin-bottom:18px}
+
+/* ===== settings ===== */
+.preset-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.preset-row .btn.small{background:#eef2ff;color:var(--biru);box-shadow:none}
+.set-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 14px;border:1.5px solid var(--garis);border-radius:12px;margin-bottom:10px;background:#f8fafc;
+}
+.set-row .nm{font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px}
+.set-row .nm small{display:block;font-weight:400;color:var(--abu);font-size:12px}
+.set-row input{
+  width:110px;padding:9px 10px;font-size:15px;text-align:center;
+  border:2px solid var(--garis);border-radius:10px;outline:none;
+}
+.set-row input:focus{border-color:var(--biru)}
+.settings-actions{display:flex;gap:10px;margin-top:18px}
+.settings-actions .btn{flex:1;justify-content:center}
+
+/* ===== menu ===== */
+#halo{color:var(--biru)}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin:18px 0}
+.sec-card{
+  background:#fff;border-radius:16px;padding:16px;cursor:pointer;text-align:left;
+  border:2px solid transparent;box-shadow:0 4px 14px rgba(30,41,59,.07);
+  transition:border .12s, transform .12s;position:relative;
+}
+.sec-card:hover{border-color:var(--biru);transform:translateY(-2px)}
+.sec-card .top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.sec-card .ico{font-size:26px}
+.sec-card .nm{font-weight:700;font-size:15px;color:var(--teks)}
+.sec-card .meta{font-size:13px;color:var(--abu);display:flex;gap:12px;margin-bottom:10px}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.chip.blink{background:#f1f5f9;color:var(--abu)}
+.chip.progres{background:#fef9c3;color:#a16207}
+.chip.selesai{background:var(--hijau-bg);color:var(--hijau)}
+.menu-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.menu-actions .btn{flex:1;justify-content:center;min-width:220px}
+
+/* ===== practice ===== */
+.pr-topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.pr-topbar .title{font-weight:800;color:var(--biru);font-size:16px;flex:1;min-width:150px}
+.pr-topbar .prog{font-size:13px;color:var(--abu);font-weight:600}
+#timer{
+  font-variant-numeric:tabular-nums;font-weight:800;font-size:16px;color:var(--biru);
+  background:#fff;border:2px solid var(--biru);border-radius:999px;padding:7px 16px;min-width:92px;text-align:center;
+}
+#timer.low{color:var(--merah);border-color:var(--merah);background:var(--merah-bg);animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.qcard{background:#fff;border-radius:18px;box-shadow:0 6px 24px rgba(30,41,59,.08);padding:24px;margin-bottom:14px}
+.qhead{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.badge-no{background:linear-gradient(135deg,var(--biru),var(--biru2));color:#fff;font-weight:800;border-radius:10px;padding:6px 12px;font-size:14px}
+.badge-type{background:#eef2ff;color:var(--biru);font-weight:700;font-size:12px;border-radius:999px;padding:5px 12px}
+.badge-status{margin-left:auto;font-weight:700;font-size:12px;border-radius:999px;padding:5px 12px}
+.badge-status.benar{background:var(--hijau-bg);color:var(--hijau)}
+.badge-status.salah{background:var(--merah-bg);color:var(--merah)}
+.badge-status.timeout{background:#fef9c3;color:#a16207}
+#q-text{white-space:pre-line;font-size:16px;line-height:1.65;margin-bottom:14px}
+.qimg{text-align:center;margin:6px 0 14px}
+.qimg svg{max-width:320px;width:100%;height:auto;background:#fff}
+.opt{
+  display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid var(--garis);
+  border-radius:12px;padding:12px 16px;font-size:15px;margin-bottom:10px;cursor:pointer;
+  transition:border .12s, background .12s;color:var(--teks);
+}
+.opt:hover{border-color:var(--biru)}
+.opt.selected{border-color:var(--biru);background:#eef2ff;font-weight:600}
+.opt.benar{border-color:var(--hijau);background:var(--hijau-bg);font-weight:700}
+.opt.salah{border-color:var(--merah);background:var(--merah-bg)}
+.opt.dim{opacity:.55}
+.opt:disabled{cursor:default}
+#isian-wrap input{
+  width:100%;max-width:320px;padding:13px 16px;font-size:17px;font-weight:600;
+  border:2px solid var(--biru);border-radius:12px;outline:none;display:block;
+}
+#isian-wrap input:disabled{background:#f1f5f9;color:var(--abu)}
+#feedback{display:none;border-radius:14px;padding:16px 18px;margin-top:16px}
+#feedback.show{display:block}
+#feedback.benar{background:var(--hijau-bg);border:2px solid var(--hijau)}
+#feedback.salah{background:var(--merah-bg);border:2px solid var(--merah)}
+#feedback.timeout{background:#fef9c3;border:2px solid var(--kuning)}
+.verdict{font-weight:800;font-size:16px;margin-bottom:6px}
+#feedback.benar .verdict{color:var(--hijau)}
+#feedback.salah .verdict{color:var(--merah)}
+#feedback.timeout .verdict{color:#a16207}
+.kunci{font-size:14px;margin-bottom:10px}
+.bahas-box{background:#fff;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.65;white-space:pre-line}
+.bahas-box b{color:var(--biru)}
+.pr-nav{display:flex;gap:10px;flex-wrap:wrap}
+.pr-nav .btn{flex:1;justify-content:center;min-width:140px}
+.pr-nav .btn.cek{min-width:200px}
+
+/* ===== results ===== */
+.res-wrap{overflow-x:auto}
+table.res{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.res th,table.res td{padding:10px 12px;border-bottom:1.5px solid var(--garis);text-align:center}
+table.res th{background:#eef2ff;color:var(--biru);font-size:13px}
+table.res td:first-child,table.res th:first-child{text-align:left}
+table.res tr.total td{font-weight:800;background:#f8fafc}
+.pill-b{background:var(--hijau-bg);color:var(--hijau);border-radius:999px;padding:3px 10px;font-weight:700}
+.pill-s{background:var(--merah-bg);color:var(--merah);border-radius:999px;padding:3px 10px;font-weight:700}
+.pill-t{background:#f1f5f9;color:var(--abu);border-radius:999px;padding:3px 10px;font-weight:700}
+.res-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.res-actions .btn{flex:1;justify-content:center;min-width:200px}
+.res-emoji{font-size:40px;text-align:center;margin-bottom:4px}
+
+/* ===== toast ===== */
+#toast{
+  position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
+  background:#1e293b;color:#fff;padding:11px 20px;border-radius:12px;font-size:14px;
+  opacity:0;pointer-events:none;transition:all .25s;z-index:99;max-width:90vw;text-align:center;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:560px){
+  .qcard{padding:18px 16px}
+  #q-text{font-size:15px}
+  .opt{padding:11px 13px;font-size:14px}
+  .cover-card{padding:32px 24px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div id="page-cover" class="page active">
+  <div class="cover-card">
+    <div class="cover-emoji">🏅</div>
+    <h1 id="cover-title">Latihan Matematika</h1>
+    <p class="sub" id="cover-sub">Media latihan interaktif</p>
+    <div class="info" id="cover-info"></div>
+    <label for="nama">👤 Nama Siswa</label>
+    <input id="nama" type="text" placeholder="Tulis namamu di sini..." autocomplete="off">
+    <button class="btn primary" id="btn-mulai">Mulai Latihan ➜</button>
+  </div>
+</div>
+
+<!-- ============ PENGATURAN TUTOR ============ -->
+<div id="page-settings" class="page">
+  <div class="card">
+    <h2 class="head-title">⚙️ Pengaturan Tutor</h2>
+    <p class="hint">Atur <b>waktu hitung mundur per soal</b> (detik) untuk setiap bagian. Waktu berhenti otomatis ketika siswa menekan tombol <b>Cek Jawaban</b>. Jika waktu habis, soal terkunci dan masuk hitungan "tidak dijawab".</p>
+    <div class="preset-row" id="preset-row"></div>
+    <div id="set-rows"></div>
+    <div class="settings-actions">
+      <button class="btn ghost" id="btn-set-kembali">◀ Kembali</button>
+      <button class="btn primary" id="btn-simpan">Simpan &amp; Lanjut ➜</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MENU BAGIAN ============ -->
+<div id="page-menu" class="page">
+  <div class="card">
+    <h2 id="halo">Halo! 👋</h2>
+    <p class="hint">Pilih bagian latihan di bawah. Kamu bisa berpindah bagian kapan saja — jawaban yang sudah diperiksa tersimpan.</p>
+    <div class="menu-grid" id="menu-grid"></div>
+    <div class="menu-actions">
+      <button class="btn ghost" id="btn-ubah-waktu">⚙️ Ubah Waktu per Soal</button>
+      <button class="btn danger" id="btn-akhiri">🏁 Akhiri Latihan &amp; Lihat Hasil</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ LATIHAN ============ -->
+<div id="page-practice" class="page">
+  <div class="pr-topbar">
+    <button class="btn small ghost" id="btn-menu">◀ Menu</button>
+    <span class="title" id="pr-title"></span>
+    <span class="prog" id="pr-progress"></span>
+    <span id="timer">--:--</span>
+    <button class="btn small danger" id="btn-akhiri2">🏁 Akhiri</button>
+  </div>
+  <div class="qcard">
+    <div class="qhead">
+      <span class="badge-no" id="q-no">Soal 1</span>
+      <span class="badge-type" id="q-type"></span>
+      <span class="badge-status" id="q-status" style="display:none"></span>
+    </div>
+    <div id="q-text"></div>
+    <div class="qimg" id="q-img" style="display:none"></div>
+    <div id="q-opts"></div>
+    <div id="isian-wrap" style="display:none">
+      <label style="font-size:13px;color:var(--abu);font-weight:600;display:block;margin-bottom:6px">✏️ Tulis jawabanmu:</label>
+      <input id="q-input" type="text" placeholder="contoh: 125" autocomplete="off">
+    </div>
+    <div id="feedback">
+      <div class="verdict" id="verdict"></div>
+      <div class="kunci" id="kunci"></div>
+      <div class="bahas-box" id="bahas"></div>
+    </div>
+  </div>
+  <div class="pr-nav">
+    <button class="btn ghost" id="btn-prev">◀ Sebelumnya</button>
+    <button class="btn primary cek" id="btn-cek">✔ Cek Jawaban</button>
+    <button class="btn" id="btn-next">Berikutnya ▶</button>
+  </div>
+</div>
+
+<!-- ============ HASIL ============ -->
+<div id="page-results" class="page">
+  <div class="card">
+    <div class="res-emoji">📊</div>
+    <h2 class="head-title" style="text-align:center">Hasil Latihan</h2>
+    <p class="hint" style="text-align:center" id="res-name"></p>
+    <div class="res-wrap">
+      <table class="res">
+        <thead>
+          <tr>
+            <th>Bagian</th><th>✔ Benar</th><th>✘ Salah</th><th>— Tidak Dijawab</th>
+            <th>Total Waktu</th><th>Rata-rata / Soal</th><th>Skor</th>
+          </tr>
+        </thead>
+        <tbody id="res-body"></tbody>
+      </table>
+    </div>
+    <div class="res-actions">
+      <button class="btn ghost" id="btn-home">🏠 Kembali ke Menu</button>
+      <button class="btn primary" id="btn-ulang">🔁 Ulangi Latihan</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const SOAL = { meta: { title: "Latihan Matematika Kelas 7 SMP — Paket 2", subtitle: "4 Materi: Bilangan Bulat, Bilangan Rasional, Perbandingan, Aljabar" }, sections: [
+{ name: "Bilangan bulat", icon: "🔢", questions: [
+{ n: 1, type: "mc", text: "Perhatikan pernyataan-pernyataan mengenai keadaan di sekitar kita berikut ini:\n(i) Kapal selam berada pada kedalaman 120 meter di bawah permukaan laut.\n(ii) Puncak Gunung Semeru memiliki ketinggian 3.676 meter di atas permukaan laut.\n(iii) Suhu udara di dataran tinggi Dieng pada dini hari mencapai 2°C di bawah titik beku air.\n(iv) Permukaan air laut digunakan sebagai titik acuan ketinggian 0 meter.\nPernyataan yang dapat dinyatakan dengan bilangan bulat negatif ditunjukkan oleh nomor …", img: null, options: ["A. (i) dan (ii)", "B. (i) dan (iii)", "C. (ii) dan (iii)", "D. (iii) dan (iv)"], answer: "B", bahas: "Pernyataan (i) menyatakan posisi di bawah permukaan laut (−120 meter) dan pernyataan (iii) menyatakan suhu di bawah titik beku (−2°C), sehingga keduanya merupakan bilangan bulat negatif. Pernyataan (ii) adalah bilangan bulat positif (+3.676) dan pernyataan (iv) adalah nol. Jadi jawabannya B." },
+{ n: 2, type: "mc", text: "Dalam sebuah laporan keuangan usaha kecil, tercatat arus kas harian sebagai berikut: pendapatan penjualan Rp250.000,00 ditulis sebagai +250.000, sedangkan biaya pembelian bahan baku Rp175.000,00 ditulis sebagai −175.000. Jika pada hari berikutnya usaha tersebut tidak memperoleh pemasukan maupun mengeluarkan biaya sama sekali, bilangan bulat yang tepat untuk mewakili kondisi tersebut beserta artinya adalah …", img: null, options: ["A. −1, artinya mengalami kerugian sebesar satu satuan", "B. 0, artinya posisi keuangan berada pada titik impas (tidak untung dan tidak rugi)", "C. +1, artinya modal usaha tetap bertahan", "D. 0, artinya seluruh modal usaha telah habis terpakai"], answer: "B", bahas: "Tidak ada pemasukan maupun pengeluaran berarti perubahan saldo adalah 0. Dalam konteks keuangan, angka 0 menunjukkan titik impas, yaitu tidak mengalami keuntungan maupun kerugian. Jawabannya B." },
+{ n: 3, type: "mc", text: "Diketahui himpunan bilangan bulat: −9, 4, −15, 0, 7, −2. Jika bilangan-bilangan tersebut diletakkan pada garis bilangan mendatar, urutan bilangan dari letak yang paling kiri ke paling kanan adalah …", img: null, options: ["A. −2, −9, −15, 0, 4, 7", "B. −15, −2, −9, 0, 4, 7", "C. −15, −9, −2, 0, 4, 7", "D. 7, 4, 0, −2, −9, −15"], answer: "C", bahas: "Pada garis bilangan mendatar, semakin ke kiri nilainya semakin kecil dan semakin ke kanan nilainya semakin besar. Urutan dari terkecil (paling kiri) ke terbesar (paling kanan) adalah −15, −9, −2, 0, 4, 7. Jawabannya C." },
+{ n: 4, type: "mc", text: "Pada sebuah garis bilangan, titik P berada pada posisi −6, titik Q berada 4 satuan di sebelah kiri titik P, dan titik R berada 9 satuan di sebelah kanan titik Q. Urutan letak ketiga titik tersebut dari nilai terbesar ke terkecil adalah …", img: null, options: ["A. R, P, Q", "B. R, Q, P", "C. P, R, Q", "D. Q, P, R"], answer: "A", bahas: "Posisi P = −6. Titik Q berada 4 satuan di kiri P, maka Q = −6 − 4 = −10. Titik R berada 9 satuan di kanan Q, maka R = −10 + 9 = −1. Urutan dari nilai terbesar ke terkecil adalah R (−1), P (−6), Q (−10), sehingga jawabannya A." },
+{ n: 5, type: "mc", text: "Bentuk faktorisasi prima dari bilangan 360 yang paling tepat beserta penjelasannya adalah …", img: null, options: ["A. 2³ × 3² × 5, karena 2, 3, dan 5 merupakan bilangan prima yang habis membagi 360", "B. 2² × 3² × 10, karena hasil perkaliannya sama dengan 360", "C. 2³ × 9 × 5, karena 9 merupakan faktor ganjil dari 360", "D. 2⁴ × 3 × 5, karena 16 × 15 menghasilkan 360"], answer: "A", bahas: "Faktorisasi prima menyatakan suatu bilangan sebagai perkalian faktor-faktor yang semuanya bilangan prima. 360 = 8 × 9 × 5 = 2³ × 3² × 5, sehingga pilihan A tepat. Pilihan B dan C salah karena 10 dan 9 bukan bilangan prima, dan pilihan D salah karena 2⁴ × 3 × 5 = 240, bukan 360." },
+{ n: 6, type: "mc", text: "Diketahui faktorisasi prima suatu bilangan bulat positif N adalah 2² × 3 × 7². Pernyataan berikut yang benar mengenai bilangan N adalah …", img: null, options: ["A. Nilai bilangan N adalah 294 dan memiliki 4 faktor prima berbeda", "B. Nilai bilangan N adalah 588 dan habis dibagi oleh 21", "C. Nilai bilangan N adalah 588 dan 4 termasuk salah satu faktor primanya", "D. Nilai bilangan N adalah 1.176 dan tidak habis dibagi 7"], answer: "B", bahas: "N = 2² × 3 × 7² = 4 × 3 × 49 = 588. Karena 588 memuat faktor prima 3 dan 7, maka 588 habis dibagi 3 × 7 = 21. Faktor prima berbeda N hanya ada 3, yaitu 2, 3, dan 7, dan angka 4 bukan bilangan prima, sehingga jawabannya B." },
+{ n: 7, type: "mc", text: "Hasil dari −48 + 36 : (−4) × 3 − (−15) adalah …", img: null, options: ["A. −60", "B. −42", "C. −36", "D. −6"], answer: "A", bahas: "Kerjakan pembagian dan perkalian dari kiri ke kanan terlebih dahulu: 36 : (−4) = −9, lalu (−9) × 3 = −27. Maka −48 + (−27) − (−15) = −48 − 27 + 15 = −75 + 15 = −60. Jawabannya A." },
+{ n: 8, type: "mc", text: "Nilai dari 120 : (−15 + 7) × (−5) + 18 adalah …", img: null, options: ["A. −57", "B. −93", "C. 57", "D. 93"], answer: "D", bahas: "Hitung operasi di dalam tanda kurung terlebih dahulu: −15 + 7 = −8. Selanjutnya 120 : (−8) = −15, lalu (−15) × (−5) = 75. Jadi 75 + 18 = 93, jawabannya D." },
+{ n: 9, type: "mc", text: "Suhu daging di dalam lemari pendingin mula-mula −8°C. Saat dikeluarkan untuk diolah, suhu daging naik 3°C setiap 4 menit. Suhu daging tersebut setelah berada di luar lemari pendingin selama 20 menit adalah …", img: null, options: ["A. −7°C", "B. 4°C", "C. 7°C", "D. 15°C"], answer: "C", bahas: "Selama 20 menit terjadi kenaikan suhu sebanyak 20 : 4 = 5 kali. Total kenaikan suhu = 5 × 3°C = 15°C. Suhu akhir daging = −8°C + 15°C = 7°C, jawabannya C." },
+{ n: 10, type: "mc", text: "Seorang penyelam mula-mula berada pada kedalaman 18 meter di bawah permukaan laut. Ia kemudian berenang turun sejauh 7 meter untuk mengamati terumbu karang, lalu naik kembali sejauh 11 meter. Posisi penyelam tersebut sekarang adalah …", img: null, options: ["A. 14 meter di bawah permukaan laut", "B. 22 meter di bawah permukaan laut", "C. 36 meter di bawah permukaan laut", "D. 14 meter di atas permukaan laut"], answer: "A", bahas: "Posisi awal = −18 meter. Turun 7 meter berarti dikurangi 7, lalu naik 11 meter berarti ditambah 11. Jadi −18 − 7 + 11 = −25 + 11 = −14 meter, artinya 14 meter di bawah permukaan laut. Jawabannya A." },
+{ n: 11, type: "mc", text: "Rina diminta mengurutkan bilangan bulat −14, −8, −21, −3 dari yang terkecil ke yang terbesar. Rina menuliskan urutan: −3, −8, −14, −21. Kekeliruan yang dilakukan Rina serta urutan yang benar adalah …", img: null, options: ["A. Rina membandingkan nilai tanpa memperhatikan tanda negatif; urutan yang benar adalah −21, −14, −8, −3", "B. Rina mengurutkan dari kiri ke kanan pada garis bilangan; urutan yang benar adalah −21, −8, −14, −3", "C. Rina menganggap bilangan negatif lebih besar daripada nol; urutan yang benar adalah −3, −14, −8, −21", "D. Rina keliru menjumlahkan selisih antarbilangan; urutan yang benar adalah −14, −21, −8, −3"], answer: "A", bahas: "Rina mengurutkan bilangan negatif seolah-olah bilangan positif (3 < 8 < 14 < 21) tanpa memperhatikan tanda negatif. Pada bilangan negatif, semakin besar angka di belakang tanda minus, semakin kecil nilainya. Urutan yang benar dari terkecil ke terbesar adalah −21, −14, −8, −3, sehingga jawabannya A." },
+{ n: 12, type: "mc", text: "Pada aplikasi prakiraan cuaca, suhu di Kota A tercatat −4°C dan di Kota B tercatat −11°C. Arti perbandingan kedua bilangan bertanda tersebut dalam konteks suhu udara adalah …", img: null, options: ["A. Udara di Kota B lebih hangat 7°C dibandingkan Kota A", "B. Udara di Kota A lebih dingin 7°C dibandingkan Kota B", "C. Udara di Kota B lebih dingin 7°C dibandingkan Kota A", "D. Suhu di kedua kota berada di atas titik beku air"], answer: "C", bahas: "Karena −11 < −4, suhu Kota B lebih rendah daripada Kota A. Selisih suhunya −4 − (−11) = 7°C. Artinya, udara di Kota B lebih dingin 7°C dibandingkan Kota A, jawabannya C." },
+{ n: 13, type: "mc", text: "Hasil dari (−14) × 6 − (−96) : 8 adalah …", img: null, options: ["A. −96", "B. −72", "C. −2", "D. 72"], answer: "B", bahas: "Kerjakan perkalian dan pembagian terlebih dahulu: (−14) × 6 = −84 dan (−96) : 8 = −12. Maka −84 − (−12) = −84 + 12 = −72. Jawabannya B." },
+{ n: 14, type: "mc", text: "Dalam sebuah kompetisi matematika, setiap jawaban benar diberi skor +4, jawaban salah diberi skor −2, dan tidak dijawab diberi skor −1. Dari 40 soal yang diberikan, Budi menjawab benar 28 soal dan salah 7 soal. Budi menghitung skornya sebagai berikut: (28 × 4) + (7 × (−2)) = 112 − 14 = 98. Penilaian yang tepat terhadap penyelesaian Budi adalah …", img: null, options: ["A. Sudah tepat, karena soal yang tidak dijawab bernilai nol sehingga tidak memengaruhi skor", "B. Belum tepat, karena Budi belum mengurangi skor untuk 5 soal yang tidak dijawab sehingga skor seharusnya 93", "C. Belum tepat, karena skor jawaban salah seharusnya dijumlahkan menjadi 112 + 14 = 126", "D. Belum tepat, karena terdapat 12 soal yang tidak dijawab sehingga skor seharusnya 86"], answer: "B", bahas: "Jumlah soal tidak dijawab = 40 − (28 + 7) = 5 soal, dengan skor masing-masing −1. Budi lupa menghitung skor tidak dijawab sebesar 5 × (−1) = −5. Skor seharusnya = 98 + (−5) = 93, sehingga penyelesaian Budi belum tepat dan jawabannya B." },
+{ n: 15, type: "isian", text: "Pada sebuah papan petunjuk lantai gedung bertingkat, lantai dasar ditulis dengan angka 0, lantai di atas tanah ditulis dengan bilangan positif, dan lantai ruang bawah tanah (basement) ditulis dengan bilangan negatif. Jika kendaraan milik Pak Hendra diparkir pada lantai 3 di bawah lantai dasar, lambang bilangan bulat yang menyatakan posisi parkir kendaraan tersebut adalah …", img: null, answer: "-3", bahas: "Lantai dasar adalah 0 dan lantai di bawah tanah dinyatakan dengan bilangan negatif. Parkir 3 lantai di bawah lantai dasar dilambangkan dengan −3." },
+{ n: 16, type: "isian", text: "Perhatikan deretan bilangan bulat berikut: 5, −11, 2, −7, −16, 0. Jika diurutkan berdasarkan letaknya pada garis bilangan dari yang paling kanan ke paling kiri, bilangan yang menempati urutan keempat adalah …", img: null, answer: "-7", bahas: "Urutan letak bilangan dari paling kanan (terbesar) ke paling kiri (terkecil) adalah 5, 2, 0, −7, −11, −16. Bilangan pada urutan keempat adalah −7." },
+{ n: 17, type: "isian", text: "Bilangan bulat positif 420 dinyatakan dalam bentuk faktorisasi prima 2ᵃ × 3ᵇ × 5ᶜ × 7ᵈ. Nilai dari a + b + c + d adalah …", img: null, answer: "5", bahas: "Faktorisasi prima 420 = 4 × 3 × 5 × 7 = 2² × 3¹ × 5¹ × 7¹, sehingga a = 2, b = 1, c = 1, dan d = 1. Jadi a + b + c + d = 2 + 1 + 1 + 1 = 5." },
+{ n: 18, type: "isian", text: "Hasil dari 72 : (−6) + (−9) × (−4) − 15 adalah …", img: null, answer: "9", bahas: "Kerjakan pembagian dan perkalian terlebih dahulu: 72 : (−6) = −12 dan (−9) × (−4) = 36. Maka −12 + 36 − 15 = 24 − 15 = 9." },
+{ n: 19, type: "isian", text: "Puncak sebuah bukit berada pada ketinggian 425 meter di atas permukaan laut, sedangkan dasar sebuah danau di dekatnya berada pada kedalaman 35 meter di bawah permukaan laut. Selisih ketinggian antara puncak bukit dan dasar danau tersebut adalah … meter.", img: null, answer: "460", bahas: "Ketinggian puncak bukit = +425 meter dan kedalaman dasar danau = −35 meter. Selisih ketinggian = 425 − (−35) = 425 + 35 = 460 meter." },
+{ n: 20, type: "isian", text: "Perhatikan langkah pengerjaan soal berikut:\nSoal: Hitunglah hasil dari 30 − 12 : (−3) × 2.\nLangkah pengerjaan siswa:\n= 30 − 12 : (−6)\n= 30 − (−2)\n= 32\nApakah pengerjaan siswa tersebut sudah tepat? Tuliskan alasan singkat dan hasil akhir yang seharusnya!", img: null, answer: "Belum tepat; hasil yang seharusnya 38", bahas: "Pengerjaan siswa belum tepat karena pembagian dan perkalian berkedudukan setara sehingga harus dikerjakan urut dari kiri ke kanan (pembagian terlebih dahulu), bukan menggabungkan −3 dengan 2. Yang benar: 30 − [12 : (−3)] × 2 = 30 − (−4) × 2 = 30 − (−8) = 30 + 8 = 38. Jadi hasil akhir yang seharusnya adalah 38." }
+]
+},
+{ name: "Bilangan rasional", icon: "🧮", questions: [
+{ n: 1, type: "mc", text: "Perhatikan kumpulan bilangan berikut:\n(i) −3,75 (ii) √5 (iii) 0,444… (iv) π (v) 2 3/8\nBilangan-bilangan yang termasuk bilangan rasional ditunjukkan oleh nomor …", img: null, options: ["A. (i), (ii), dan (v)", "B. (i), (iii), dan (v)", "C. (ii), (iii), dan (iv)", "D. (iii), (iv), dan (v)"], answer: "B", bahas: "Bilangan rasional dapat ditulis dalam bentuk a/b (b ≠ 0): (i) −3,75 = −15/4, (iii) 0,444… = 4/9, dan (v) 2 3/8 = 19/8. Sementara √5 dan π adalah desimal tak berujung dan tak berulang sehingga merupakan bilangan irasional. Jadi bilangan rasionalnya adalah (i), (iii), dan (v), jawabannya B." },
+{ n: 2, type: "mc", text: "Alasan yang paling tepat mengapa bilangan desimal berulang 0,272727… termasuk bilangan rasional adalah …", img: null, options: ["A. Karena memiliki angka di belakang koma yang polanya tidak pernah berhenti", "B. Karena dapat dinyatakan dalam bentuk perbandingan a/b dengan a, b bilangan bulat dan b ≠ 0, yaitu 3/11", "C. Karena setiap bilangan yang bernilai positif di antara 0 dan 1 pasti merupakan bilangan rasional", "D. Karena apabila dibulatkan dua tempat desimal menghasilkan 0,27 yang merupakan bilangan bulat"], answer: "B", bahas: "Misalkan x = 0,272727…, maka 100x = 27,272727…, sehingga 99x = 27 dan x = 27/99 = 3/11. Suatu bilangan disebut rasional jika dan hanya jika dapat dinyatakan sebagai perbandingan dua bilangan bulat a/b dengan b ≠ 0. Karena 0,272727… = 3/11, bilangan tersebut rasional, jawabannya B." },
+{ n: 3, type: "mc", text: "Perhatikan pasangan bentuk pecahan dan bilangan desimal pada tabel berikut:\n(1) −7/8 dan −0,875\n(2) 1 3/20 dan 1,32\n(3) 5/6 dan 0,833…\n(4) −2 2/5 dan −2,25\nPasangan pecahan dan desimal yang senilai ditunjukkan oleh nomor …", img: null, options: ["A. (1) dan (2)", "B. (1) dan (3)", "C. (2) dan (4)", "D. (3) dan (4)"], answer: "B", bahas: "Cek masing-masing baris: (1) −7/8 = −0,875 (benar); (2) 1 3/20 = 1,15 bukan 1,32 (salah); (3) 5/6 = 0,833… (benar); (4) −2 2/5 = −2,4 bukan −2,25 (salah). Pasangan yang senilai adalah (1) dan (3), jawabannya B." },
+{ n: 4, type: "mc", text: "Bentuk desimal dari pecahan −13/16 adalah …", img: null, options: ["A. −0,8125", "B. −0,7875", "C. −0,825", "D. −1,2307…"], answer: "A", bahas: "Ubah penyebut menjadi kelipatan 10 dengan mengalikan pembilang dan penyebut dengan 625: 16 × 625 = 10.000. Maka −13/16 = −8.125/10.000 = −0,8125. Jawabannya A." },
+{ n: 5, type: "mc", text: "Hasil dari 1 3/4 + (−0,6) × 2 1/2 − 3/5 : 1,2 adalah …", img: null, options: ["A. −1/4", "B. 1/4", "C. 3/4", "D. 2 3/4"], answer: "A", bahas: "Kerjakan perkalian dan pembagian terlebih dahulu: (−0,6) × 2 1/2 = −3/5 × 5/2 = −3/2 dan 3/5 : 1,2 = 3/5 × 5/6 = 1/2. Maka 1 3/4 − 1 1/2 − 1/2 = 7/4 − 6/4 − 2/4 = −1/4. Jawabannya A." },
+{ n: 6, type: "mc", text: "Nilai dari (2,4 − 3 1/5) : (−0,4) + 1 1/2 adalah …", img: null, options: ["A. −0,5", "B. 0,5", "C. 2,5", "D. 3,5"], answer: "D", bahas: "Ubah 3 1/5 = 3,2, sehingga 2,4 − 3,2 = −0,8. Kemudian (−0,8) : (−0,4) = 2. Terakhir 2 + 1,5 = 3,5, jawabannya D." },
+{ n: 7, type: "mc", text: "Ibu membeli 4,5 kg tepung terigu. Sebanyak 2/3 bagian dari tepung tersebut digunakan untuk membuat kue bolu, dan 0,75 kg digunakan untuk membuat gorengan. Sisa tepung terigu milik Ibu sekarang adalah …", img: null, options: ["A. 0,75 kg", "B. 1,50 kg", "C. 2,25 kg", "D. 3,00 kg"], answer: "A", bahas: "Tepung untuk kue bolu = 2/3 × 4,5 kg = 3 kg. Sisa tepung = 4,5 − 3 − 0,75 = 0,75 kg. Jawabannya A." },
+{ n: 8, type: "mc", text: "Sebatang pipa paralon sepanjang 5 1/4 meter akan dipotong menjadi beberapa bagian yang sama panjang. Jika setiap potongan pipa berukuran 0,75 meter, banyak potongan pipa yang dihasilkan adalah …", img: null, options: ["A. 6 potong", "B. 7 potong", "C. 8 potong", "D. 9 potong"], answer: "B", bahas: "Banyak potongan = 5 1/4 : 0,75 = 5,25 : 0,75 = 525 : 75 = 7 potong. Jawabannya B." },
+{ n: 9, type: "mc", text: "Pak Rudi memiliki sebidang kebun seluas 360 m². Sebanyak 1/3 bagian kebun ditanami cabai, 0,25 bagian ditanami tomat, dan sisanya ditanami bayam. Untuk menentukan luas kebun yang ditanami bayam, urutan langkah penyelesaian yang paling tepat adalah …", img: null, options: ["A. Menjumlahkan 1/3 + 0,25 lalu mengalikan hasilnya langsung dengan 360 m²", "B. Mengurangkan 1 − (1/3 + 1/4) = 5/12, kemudian mengalikan 5/12 × 360 m² = 150 m²", "C. Mengurangkan 360 − (1/3 + 0,25) sehingga diperoleh luas kebun bayam 359 5/12 m²", "D. Membagi 360 m² dengan (1/3 + 1/4) untuk memperoleh sisa bagian kebun"], answer: "B", bahas: "Seluruh kebun dianggap 1 bagian utuh. Bagian kebun bayam = 1 − (1/3 + 1/4) = 1 − 7/12 = 5/12 bagian. Luas kebun bayam = 5/12 × 360 = 150 m², sehingga langkah yang tepat adalah pilihan B." },
+{ n: 10, type: "mc", text: "Dalam sebuah tangki terdapat 48,5 liter air. Air tersebut dialirkan ke dalam 6 jeriken kecil yang masing-masing berkapasitas 3,25 liter, kemudian sisa air dalam tangki dituangkan ke beberapa botol berkapasitas 1 1/4 liter hingga habis. Model operasi hitung yang tepat untuk mencari banyak botol yang dibutuhkan adalah …", img: null, options: ["A. (48,5 − 6 × 3,25) : 1 1/4", "B. (48,5 − 6) × 3,25 : 1 1/4", "C. 48,5 − 6 × 3,25 : 1 1/4", "D. 48,5 : 1 1/4 − 6 × 3,25"], answer: "A", bahas: "Sisa air setelah mengisi 6 jeriken harus dihitung terlebih dahulu, sehingga 6 × 3,25 dikerjakan sebelum dikurangkan dari 48,5. Baru kemudian hasilnya dibagi kapasitas setiap botol yaitu 1 1/4 liter. Model yang tepat adalah (48,5 − 6 × 3,25) : 1 1/4, yaitu pilihan A." },
+{ n: 11, type: "mc", text: "Bentuk pecahan biasa paling sederhana dari bilangan desimal −1,44 adalah …", img: null, options: ["A. −36/25", "B. −72/50", "C. −14/25", "D. −18/25"], answer: "A", bahas: "−1,44 = −144/100. FPB dari 144 dan 100 adalah 4, sehingga −144/100 = −36/25. Bentuk paling sederhananya −36/25, jawabannya A." },
+{ n: 12, type: "mc", text: "Hasil dari −3 2/5 + 1 3/4 − (−0,85) adalah …", img: null, options: ["A. −2,50", "B. −1,65", "C. −0,80", "D. 0,80"], answer: "C", bahas: "Ubah ke bentuk desimal yang senilai: −3 2/5 = −3,40 dan 1 3/4 = 1,75. Maka −3,40 + 1,75 + 0,85 = −1,65 + 0,85 = −0,80. Jawabannya C." },
+{ n: 13, type: "mc", text: "Hasil dari (−2 2/3) × 1,5 : (−4/9) adalah …", img: null, options: ["A. −9", "B. −4", "C. 4", "D. 9"], answer: "D", bahas: "Ubah −2 2/3 = −8/3 dan 1,5 = 3/2. Maka (−8/3) × 3/2 = −4, lalu (−4) : (−4/9) = (−4) × (−9/4) = 9. Jawabannya D." },
+{ n: 14, type: "mc", text: "Dua siswa menghitung hasil dari 2,5 × (4/5 − 1/3) dengan strategi berbeda:\n• Strategi Andi: Mengubah semua ke bentuk desimal terlebih dahulu: 2,5 × (0,8 − 0,33) = 2,5 × 0,47 = 1,175.\n• Strategi Bela: Menggunakan sifat distributif dalam bentuk pecahan: (5/2 × 4/5) − (5/2 × 1/3) = 2 − 5/6 = 1 1/6.\nEvaluasi yang paling tepat terhadap kedua strategi tersebut adalah …", img: null, options: ["A. Strategi Andi lebih akurat karena semua bilangan mudah dihitung dalam bentuk desimal", "B. Strategi Bela menghasilkan nilai eksak yang tepat, sedangkan strategi Andi kurang akurat karena pembulatan desimal berulang 1/3 ≈ 0,33", "C. Kedua strategi menghasilkan jawaban yang bernilai sama persis karena 1,175 senilai dengan 1 1/6", "D. Strategi Bela keliru karena sifat distributif tidak berlaku pada pengurangan bilangan pecahan"], answer: "B", bahas: "Pecahan 1/3 = 0,333… adalah desimal berulang tak terbatas, sehingga membulatkannya menjadi 0,33 membuat hasil Andi (1,175) meleset dari nilai eksak. Strategi Bela dengan sifat distributif menghasilkan nilai eksak 2 − 5/6 = 1 1/6 (= 1,1666…). Evaluasi yang tepat adalah pilihan B." },
+{ n: 15, type: "isian", text: "Diberikan empat bilangan: −5, 0/7, √9, dan √12. Bilangan yang bukan merupakan bilangan rasional dari daftar tersebut adalah …", img: null, answer: "√12", bahas: "−5 = −5/1, 0/7 = 0, dan √9 = 3 semuanya dapat dinyatakan sebagai perbandingan dua bilangan bulat sehingga rasional. Sedangkan 12 bukan bilangan kuadrat sempurna, sehingga √12 = 3,464101… merupakan bilangan irasional. Jawabannya √12." },
+{ n: 16, type: "isian", text: "Jelaskan secara singkat mengapa bilangan bulat negatif seperti −6 termasuk ke dalam himpunan bilangan rasional!", img: null, answer: "Karena -6 dapat dinyatakan sebagai perbandingan dua bilangan bulat dengan penyebut tidak nol, misalnya -6/1 atau -12/2", bahas: "Bilangan rasional adalah bilangan yang dapat dinyatakan sebagai a/b dengan a, b bilangan bulat dan b ≠ 0. Bilangan −6 memenuhi syarat itu karena −6 = −6/1 atau −12/2, di mana pembilang dan penyebutnya bilangan bulat dan penyebutnya tidak nol. Karena itu −6 termasuk bilangan rasional." },
+{ n: 17, type: "isian", text: "Nyatakan bilangan desimal berulang 0,666… ke dalam bentuk pecahan biasa yang paling sederhana!", img: null, answer: "2/3", bahas: "Misalkan p = 0,666…, maka 10p = 6,666…. Kurangkan keduanya: 10p − p = 6 sehingga 9p = 6 dan p = 6/9 = 2/3." },
+{ n: 18, type: "isian", text: "Sebuah resep minuman memerlukan 3/4 liter sirup dan 1,75 liter air soda untuk membuat satu teko besar minuman. Jika Rina ingin membuat 2 1/2 teko minuman dengan takaran yang sama, total volume minuman (campuran sirup dan air soda) yang dihasilkan adalah … liter.", img: null, answer: "6,25", bahas: "Volume satu teko = 3/4 + 1,75 = 0,75 + 1,75 = 2,5 liter. Untuk 2 1/2 teko, total volume = 2,5 × 2,5 = 6,25 liter (senilai dengan 6 1/4 liter)." },
+{ n: 19, type: "isian", text: "Hasil dari 4,2 − 1 4/5 : 0,6 + (−0,35) adalah …", img: null, answer: "0,85", bahas: "Kerjakan pembagian terlebih dahulu: 1 4/5 : 0,6 = 1,8 : 0,6 = 3. Maka 4,2 − 3 + (−0,35) = 1,2 − 0,35 = 0,85 (senilai dengan 17/20)." },
+{ n: 20, type: "isian", text: "Untuk menghitung hasil dari 3 1/2 + 2 3/4 − 1 1/2, Dito mengubah seluruh pecahan campuran menjadi pecahan biasa terlebih dahulu, sedangkan Sari mengelompokkan bilangan bulat dan pecahannya menjadi (3 + 2 − 1) + (1/2 + 3/4 − 1/2). Apakah kedua strategi tersebut benar? Jelaskan strategi mana yang lebih efisien untuk soal ini beserta hasil akhirnya!", img: null, answer: "Kedua strategi benar; strategi Sari lebih efisien dengan hasil akhir 4 3/4", bahas: "Kedua strategi benar karena sama-sama menerapkan aturan operasi pecahan yang sah dan menghasilkan nilai yang sama. Strategi Sari lebih efisien karena menghindari perkalian ke pembilang besar dan langsung menghilangkan pecahan yang sama, yaitu 1/2 − 1/2 = 0. Hasil akhirnya (3 + 2 − 1) + 3/4 = 4 3/4." }
+]
+},
+{ name: "Perbandingan", icon: "⚖️", questions: [
+{ n: 1, type: "mc", text: "Dalam sebuah kotak peralatan bengkel terdapat 24 buah mur dan 36 buah baut. Rasio paling sederhana antara banyak mur terhadap seluruh isi kotak tersebut adalah …", img: null, options: ["A. 2 : 3", "B. 2 : 5", "C. 3 : 2", "D. 3 : 5"], answer: "B", bahas: "Jumlah seluruh isi kotak = 24 + 36 = 60 buah. Rasio banyak mur terhadap seluruh isi kotak = 24 : 60. Bagi kedua ruas dengan FPB-nya (12), diperoleh 2 : 5, jawabannya B." },
+{ n: 2, type: "mc", text: "Diketahui tinggi badan Dika 150 cm dan tinggi badan kakaknya 1,8 m. Pasangan rasio tinggi badan Dika terhadap tinggi badan kakaknya dalam bentuk paling sederhana adalah …", img: null, options: ["A. 5 : 6", "B. 6 : 5", "C. 75 : 9", "D. 25 : 3"], answer: "A", bahas: "Samakan satuan panjang terlebih dahulu: tinggi kakak = 1,8 m = 180 cm. Rasio tinggi Dika : tinggi kakak = 150 : 180. Bagi kedua ruas dengan 30, diperoleh 5 : 6, jawabannya A." },
+{ n: 3, type: "mc", text: "Perhatikan tabel takaran campuran sirup dan air dingin pada empat gelas minuman berikut:\nGelas P: sirup 40 mL, air dingin 160 mL\nGelas Q: sirup 50 mL, air dingin 250 mL\nGelas R: sirup 75 mL, air dingin 300 mL\nGelas S: sirup 90 mL, air dingin 320 mL\nPasangan gelas yang memiliki rasio kepekatan rasa (sirup terhadap air dingin) yang senilai adalah …", img: null, options: ["A. Gelas P dan Q", "B. Gelas P dan R", "C. Gelas Q dan R", "D. Gelas R dan S"], answer: "B", bahas: "Sederhanakan rasio sirup : air dingin untuk tiap gelas: P = 40 : 160 = 1 : 4; Q = 50 : 250 = 1 : 5; R = 75 : 300 = 1 : 4; S = 90 : 320 = 9 : 32. Rasio yang senilai dimiliki oleh Gelas P dan R, jawabannya B." },
+{ n: 4, type: "mc", text: "Tabel berikut menunjukkan pasangan banyak buku tulis yang dibeli dan total harganya di sebuah koperasi sekolah:\nBanyak Buku (buah): 3, 5, 8, 12\nTotal Harga (Rp): 13.500, 22.500, 36.000, 54.000\nJika Rina membayar sebesar Rp45.000,00 di koperasi tersebut, pasangan rasio yang senilai dengan data pada tabel adalah …", img: null, options: ["A. 9 buku : Rp45.000", "B. 11 buku : Rp45.000", "C. 10 buku : Rp45.000", "D. 15 buku : Rp45.000"], answer: "C", bahas: "Dari tabel diperoleh harga satuan 1 buku = Rp13.500 : 3 = Rp4.500. Untuk pembayaran Rp45.000, banyak buku yang diperoleh = 45.000 : 4.500 = 10 buku. Pasangan yang senilai adalah 10 buku : Rp45.000, jawabannya C." },
+{ n: 5, type: "mc", text: "Pada sebuah peta wisata tertulis skala 1 : 250.000. Penjelasan yang paling tepat mengenai hubungan jarak pada peta, skala, dan jarak sebenarnya berdasarkan keterangan tersebut adalah …", img: null, options: ["A. Setiap 1 km jarak pada peta mewakili 250.000 cm jarak sebenarnya di lapangan", "B. Jarak pada peta diperoleh dengan mengalikan jarak sebenarnya dengan 250.000", "C. Setiap 1 cm jarak pada peta mewakili 250.000 cm (atau 2,5 km) jarak sebenarnya", "D. Perbandingan antara jarak sebenarnya dan jarak pada peta adalah 1 : 250.000"], answer: "C", bahas: "Skala didefinisikan sebagai perbandingan antara jarak pada peta/gambar dengan jarak sebenarnya dalam satuan yang sama (cm). Skala 1 : 250.000 berarti setiap 1 cm pada peta mewakili 250.000 cm atau 2,5 km jarak sebenarnya. Jawabannya C." },
+{ n: 6, type: "mc", text: "Sebuah sepeda motor menghabiskan 3,5 liter bahan bakar pertalite untuk menempuh perjalanan sejauh 154 km. Laju konsumsi bahan bakar sepeda motor tersebut (jarak tempuh per liter) adalah …", img: null, options: ["A. 42 km/liter", "B. 44 km/liter", "C. 46 km/liter", "D. 48 km/liter"], answer: "B", bahas: "Laju konsumsi bahan bakar = jarak tempuh : volume bahan bakar = 154 km : 3,5 liter = 1.540 : 35 = 44 km/liter. Jawabannya B." },
+{ n: 7, type: "mc", text: "Jarak antara Kota A dan Kota B pada sebuah peta berskala 1 : 400.000 adalah 6,5 cm. Jarak sebenarnya antara kedua kota tersebut adalah …", img: null, options: ["A. 2,6 km", "B. 26 km", "C. 260 km", "D. 2.600 km"], answer: "B", bahas: "Jarak sebenarnya = jarak pada peta × 400.000 = 6,5 × 400.000 = 2.600.000 cm. Karena 1 km = 100.000 cm, jaraknya = 2.600.000 : 100.000 = 26 km, jawabannya B." },
+{ n: 8, type: "mc", text: "Panjang sebuah landasan pacu bandara adalah 2,4 km. Jika landasan pacu tersebut digambar pada sebuah denah dengan skala 1 : 30.000, panjang landasan pacu pada denah adalah …", img: null, options: ["A. 0,8 cm", "B. 8 cm", "C. 12 cm", "D. 80 cm"], answer: "B", bahas: "Jarak sebenarnya = 2,4 km = 240.000 cm. Panjang pada denah = jarak sebenarnya × skala = 240.000 × 1/30.000 = 8 cm. Jawabannya B." },
+{ n: 9, type: "mc", text: "Suatu proyek perbaikan jembatan direncanakan selesai dalam waktu 24 hari oleh 15 orang pekerja. Setelah bekerja selama 6 hari, pekerjaan terpaksa dihentikan selama 3 hari karena cuaca buruk. Agar jembatan selesai tepat pada waktu yang direncanakan semula, banyak pekerja tambahan yang diperlukan adalah …", img: null, options: ["A. 3 orang", "B. 5 orang", "C. 18 orang", "D. 20 orang"], answer: "A", bahas: "Total pekerjaan = 15 × 24 = 360 hari-orang. Selama 6 hari sudah dikerjakan 15 × 6 = 90 hari-orang, sehingga tersisa 270 hari-orang. Karena berhenti 3 hari, sisa waktu sampai tenggat semula = (24 − 6) − 3 = 15 hari, sehingga diperlukan 270 : 15 = 18 pekerja. Pekerja tambahan = 18 − 15 = 3 orang, jawabannya A." },
+{ n: 10, type: "mc", text: "Seorang penjahit mampu menyelesaikan 18 potong kemeja dalam waktu 6 hari. Dengan kecepatan menjahit yang sama, banyak kemeja yang dapat diselesaikan oleh 2 orang penjahit selama 10 hari adalah …", img: null, options: ["A. 30 potong", "B. 45 potong", "C. 60 potong", "D. 90 potong"], answer: "C", bahas: "Kecepatan satu penjahit = 18 potong : 6 hari = 3 potong per hari. Untuk 2 penjahit selama 10 hari = 2 × 3 × 10 = 60 potong. Jawabannya C." },
+{ n: 11, type: "mc", text: "Pada pukul 07.30 WIB, tinggi air di dalam sebuah bak penampungan tercatat 35 cm. Pompa pengisi air kemudian dinyalakan secara konstan hingga pukul 07.50 WIB, dan tinggi air menjadi 115 cm. Laju kenaikan tinggi air di dalam bak tersebut adalah …", img: null, options: ["A. 3,5 cm/menit", "B. 4,0 cm/menit", "C. 4,5 cm/menit", "D. 5,75 cm/menit"], answer: "B", bahas: "Selisih tinggi air = 115 cm − 35 cm = 80 cm. Selang waktu = 07.50 − 07.30 = 20 menit. Laju kenaikan air = 80 : 20 = 4,0 cm/menit, jawabannya B." },
+{ n: 12, type: "mc", text: "Sebuah kereta api melaju dengan kecepatan tetap. Pada pukul 09.15 kereta melewati patok km 42, dan pada pukul 10.00 kereta melewati patok km 108. Laju perubahan jarak (kecepatan rata-rata) kereta api tersebut adalah …", img: null, options: ["A. 66 km/jam", "B. 72 km/jam", "C. 88 km/jam", "D. 96 km/jam"], answer: "C", bahas: "Selisih jarak = 108 − 42 = 66 km. Selang waktu = 10.00 − 09.15 = 45 menit = 3/4 jam. Kecepatan rata-rata = 66 × 4/3 = 88 km/jam, jawabannya C." },
+{ n: 13, type: "mc", text: "Perbandingan uang tabungan Dini, Eka, dan Fajar adalah 3 : 4 : 5. Diketahui jumlah uang tabungan Dini dan Fajar adalah Rp320.000,00. Langkah yang paling tepat untuk menentukan besar uang tabungan Eka adalah …", img: null, options: ["A. Membagi Rp320.000,00 dengan jumlah seluruh angka rasio (3 + 4 + 5 = 12), lalu dikalikan 4", "B. Membagi Rp320.000,00 dengan selisih rasio Fajar dan Dini (5 − 3 = 2), lalu dikalikan 4", "C. Membagi Rp320.000,00 dengan jumlah rasio Dini dan Fajar (3 + 5 = 8), lalu dikalikan 4 sehingga diperoleh Rp160.000,00", "D. Mengalikan Rp320.000,00 dengan rasio Eka (4) lalu membaginya dengan rasio Fajar (5)"], answer: "C", bahas: "Karena yang diketahui adalah jumlah uang Dini dan Fajar, pembaginya adalah jumlah angka rasio keduanya = 3 + 5 = 8. Nilai satu bagian = Rp320.000 : 8 = Rp40.000, sehingga uang Eka = 4 × Rp40.000 = Rp160.000,00. Jawabannya C." },
+{ n: 14, type: "mc", text: "Seorang peternak memiliki persediaan pakan yang cukup untuk 30 ekor sapi selama 16 hari. Jika peternak tersebut membeli 10 ekor sapi lagi, lama waktu pakan akan habis dihitung oleh siswa sebagai berikut:\n30/40 = 16/x → 30x = 640 → x = 21,3 hari.\nPenilaian yang paling tepat terhadap penyelesaian siswa tersebut adalah …", img: null, options: ["A. Sudah tepat, karena semakin banyak sapi maka pakan yang dibutuhkan semakin lama", "B. Belum tepat, karena masalah ini merupakan perbandingan berbalik nilai sehingga seharusnya 30/40 = x/16 dan pakan habis dalam 12 hari", "C. Belum tepat, karena penambahan 10 ekor sapi seharusnya dikurangkan dari 30 ekor sehingga menjadi 20 ekor", "D. Sudah tepat, hanya perlu dibulatkan ke bawah menjadi 21 hari agar sesuai satuan waktu"], answer: "B", bahas: "Jumlah sapi bertambah dari 30 menjadi 40 ekor. Semakin banyak sapi, persediaan pakan semakin cepat habis, jadi ini perbandingan berbalik nilai: 30 × 16 = 40 × x sehingga x = 480 : 40 = 12 hari. Persamaan siswa 30/40 = 16/x keliru, jawabannya B." },
+{ n: 15, type: "isian", text: "Di sebuah kelas terdapat 18 siswa laki-laki dan 24 siswa perempuan. Rasio paling sederhana antara banyak siswa perempuan terhadap siswa laki-laki di kelas tersebut adalah …", img: null, answer: "4 : 3", bahas: "Rasio siswa perempuan terhadap siswa laki-laki = 24 : 18. FPB keduanya 6, sehingga 24 : 18 = 4 : 3." },
+{ n: 16, type: "isian", text: "Sebuah denah rumah digambar dengan skala 1 : 150. Jika ukuran ruang tamu pada denah adalah 4 cm × 3 cm, luas ruang tamu sebenarnya adalah … m².", img: null, answer: "27", bahas: "Panjang sebenarnya = 4 cm × 150 = 600 cm = 6 m dan lebar sebenarnya = 3 cm × 150 = 450 cm = 4,5 m. Luas ruang tamu sebenarnya = 6 × 4,5 = 27 m²." },
+{ n: 17, type: "isian", text: "Sebuah mesin cetak mampu mencetak 280 lembar brosur dalam waktu 8 menit. Laju pencetakan mesin tersebut adalah … lembar/menit.", img: null, answer: "35", bahas: "Laju pencetakan = 280 lembar : 8 menit = 35 lembar/menit." },
+{ n: 18, type: "isian", text: "Sebuah mobil menempuh perjalanan dari Kota M ke Kota N selama 4 jam dengan kecepatan rata-rata 60 km/jam. Jika mobil tersebut ingin menempuh rute yang sama dalam waktu 3 jam, kecepatan rata-rata mobil harus dinaikkan menjadi … km/jam.", img: null, answer: "80", bahas: "Jarak tempuh = 4 × 60 = 240 km. Agar ditempuh dalam 3 jam (perbandingan berbalik nilai), kecepatan rata-rata = 240 : 3 = 80 km/jam." },
+{ n: 19, type: "isian", text: "Pada pukul 13.00 suhu sebuah ruangan pendingin tercatat 16°C. Setelah mesin pendingin diatur ke mode maksimal, suhu ruangan turun secara teratur hingga menjadi −8°C pada pukul 13.40. Laju penurunan suhu ruangan tersebut adalah … °C/menit.", img: null, answer: "0,6", bahas: "Besar penurunan suhu = 16 − (−8) = 24°C. Selang waktu = 13.40 − 13.00 = 40 menit. Laju penurunan suhu = 24 : 40 = 0,6 °C/menit." },
+{ n: 20, type: "isian", text: "Untuk membuat 12 loyang kue, seorang pembuat roti membutuhkan 9 kg tepung terigu. Ketika mendapat pesanan 20 loyang kue, siswa menghitung kebutuhan tepung dengan cara: 9 + (20 − 12) = 17 kg. Apakah cara siswa tersebut tepat? Jelaskan alasannya berdasarkan hubungan antarbesaran dan tentukan berat tepung yang sebenarnya dibutuhkan!", img: null, answer: "Belum tepat; tepung yang sebenarnya dibutuhkan 15 kg", bahas: "Cara siswa belum tepat karena hubungan banyak loyang kue dan berat tepung merupakan perbandingan senilai (perkalian rasio tetap), bukan penjumlahan selisih yang sama. Kebutuhan per loyang = 9 : 12 = 0,75 kg. Untuk 20 loyang dibutuhkan 20 × 0,75 = 15 kg tepung terigu." }
+]
+},
+{ name: "Aljabar", icon: "🧩", questions: [
+{ n: 1, type: "mc", text: "Diketahui bentuk aljabar 5x² − 7x + 3y − 9. Pernyataan berikut yang benar mengenai unsur-unsur bentuk aljabar tersebut adalah …", img: null, options: ["A. Variabelnya adalah x², x, dan y dengan konstanta 9", "B. Koefisien dari x adalah −7 dan konstantanya adalah −9", "C. Koefisien dari x² adalah 5 dan koefisien dari y adalah −3", "D. Bentuk aljabar tersebut terdiri atas 3 suku dengan variabel x dan y"], answer: "B", bahas: "Pada bentuk 5x² − 7x + 3y − 9: variabelnya adalah x dan y; koefisien x² = 5; koefisien x = −7; koefisien y = 3; dan konstantanya −9; bentuk ini terdiri atas 4 suku. Pernyataan yang benar adalah koefisien x = −7 dan konstanta −9, jawabannya B." },
+{ n: 2, type: "mc", text: "Pada bentuk aljabar −4p²q + 6pq² − pq + 12, pasangan koefisien dari suku p²q dan pq berturut-turut adalah …", img: null, options: ["A. −4 dan −1", "B. −4 dan 0", "C. 4 dan 1", "D. 6 dan −1"], answer: "A", bahas: "Suku yang memuat p²q adalah −4p²q sehingga koefisiennya −4. Suku yang memuat pq adalah −pq = −1pq sehingga koefisiennya −1. Pasangannya −4 dan −1, jawabannya A." },
+{ n: 3, type: "mc", text: "Perhatikan bentuk aljabar berikut: 8a²b − 5ab² + 3a²b + 7ab − 2ab². Pengelompokan suku-suku sejenis yang benar beserta alasannya adalah …", img: null, options: ["A. (8a²b + 3a²b) dan (−5ab² − 2ab²), karena memiliki variabel dan pangkat masing-masing variabel yang sama persis", "B. (8a²b − 5ab²) dan (3a²b − 2ab²), karena sama-sama memuat huruf variabel a dan b", "C. (8a²b + 3a²b + 7ab), karena seluruh koefisiennya merupakan bilangan bulat positif", "D. (−5ab² + 7ab − 2ab²), karena variabel a pada ketiga suku tersebut sama-sama berpangkat satu"], answer: "A", bahas: "Syarat dua suku disebut sejenis adalah memiliki variabel yang sama dan pangkat dari setiap variabel juga sama. Suku 8a²b sejenis dengan 3a²b, dan −5ab² sejenis dengan −2ab², sedangkan 7ab tidak memiliki pasangan sejenis. Pengelompokan yang benar ada pada pilihan A." },
+{ n: 4, type: "mc", text: "Di antara pasangan suku-suku berikut, yang merupakan pasangan suku sejenis adalah …", img: null, options: ["A. 6m²n dan −6mn²", "B. 4p dan 4q", "C. 3x²y dan −5yx²", "D. 9k³ dan 9k²"], answer: "C", bahas: "Berdasarkan sifat komutatif perkalian, yx² = x²y. Dengan demikian, 3x²y dan −5yx² memiliki variabel dan pangkat yang sama persis (x pangkat 2 dan y pangkat 1), sehingga keduanya sejenis. Jawabannya C." },
+{ n: 5, type: "mc", text: "Seorang pedagang alat tulis membeli 4 kardus buku tulis dan 3 pak pulpen. Setelah terjual sebanyak 1 kardus buku tulis dan 5 batang pulpen, pedagang tersebut membeli lagi 2 kardus buku tulis. Jika x menyatakan banyak buku dalam satu kardus dan y menyatakan banyak pulpen dalam satu pak, bentuk aljabar yang menyatakan sisa persediaan barang pedagang tersebut adalah …", img: null, options: ["A. 5x + 3y − 5", "B. 3x + 3y − 5", "C. 5x − 2y", "D. 7x + 3y − 5"], answer: "A", bahas: "Persediaan awal = 4x + 3y. Terjual 1 kardus buku (−x) dan 5 batang pulpen (−5), lalu membeli lagi 2 kardus buku (+2x). Sisa persediaan = 4x − x + 2x + 3y − 5 = 5x + 3y − 5, jawabannya A." },
+{ n: 6, type: "mc", text: "Harga 1 kg jeruk adalah Rp5.000,00 lebih mahal daripada harga 1 kg mangga. Jika harga 1 kg mangga dimisalkan m rupiah, model aljabar yang menyatakan total harga 3 kg jeruk dan 2 kg mangga adalah …", img: null, options: ["A. 5m + 5.000", "B. 5m + 15.000", "C. 3m + 15.000", "D. 6m + 15.000"], answer: "B", bahas: "Harga 1 kg mangga = m, maka harga 1 kg jeruk = m + 5.000. Total harga = 3(m + 5.000) + 2m = 3m + 15.000 + 2m = 5m + 15.000, jawabannya B." },
+{ n: 7, type: "mc", text: "Hasil penjumlahan dari (6p − 4q + 8) dan (−9p + 7q − 3) adalah …", img: null, options: ["A. −3p + 3q + 5", "B. 15p − 11q + 11", "C. −3p − 11q + 11", "D. −3p + 3q − 5"], answer: "A", bahas: "(6p − 4q + 8) + (−9p + 7q − 3) = (6p − 9p) + (−4q + 7q) + (8 − 3) = −3p + 3q + 5. Jawabannya A." },
+{ n: 8, type: "mc", text: "Hasil pengurangan (3x² − 5x + 4) dari (7x² + 2x − 6) adalah …", img: null, options: ["A. −4x² − 7x + 10", "B. 4x² − 3x − 2", "C. 4x² + 7x − 10", "D. 10x² − 3x − 2"], answer: "C", bahas: "Kata \"dari\" berarti bentuk kedua dikurangi bentuk pertama: (7x² + 2x − 6) − (3x² − 5x + 4) = 7x² + 2x − 6 − 3x² + 5x − 4 = 4x² + 7x − 10. Jawabannya C." },
+{ n: 9, type: "mc", text: "Bentuk sederhana dari 4(2a − 3b) − 3(a − 5b) dengan menggunakan sifat distributif adalah …", img: null, options: ["A. 5a − 27b", "B. 5a + 3b", "C. 11a − 27b", "D. 5a − 3b"], answer: "B", bahas: "4(2a − 3b) − 3(a − 5b) = 8a − 12b − 3a + 15b = (8a − 3a) + (−12b + 15b) = 5a + 3b. Jawabannya B." },
+{ n: 10, type: "mc", text: "Bentuk paling sederhana dari −2(3x² − 4x + 1) + 5(x² − 2x − 3) adalah …", img: null, options: ["A. −x² − 2x − 17", "B. −x² − 6x − 13", "C. −x² − 18x − 17", "D. 11x² − 2x − 17"], answer: "A", bahas: "−2(3x² − 4x + 1) + 5(x² − 2x − 3) = −6x² + 8x − 2 + 5x² − 10x − 15 = −x² − 2x − 17. Jawabannya A." },
+{ n: 11, type: "mc", text: "Diketahui keliling sebuah persegi panjang adalah (10x + 6) cm. Jika panjang sisi persegi panjang tersebut adalah (3x + 5) cm, cara yang tepat untuk menentukan model aljabar lebarnya adalah …", img: null, options: ["A. Mengurangkan (10x + 6) dengan (3x + 5) secara langsung sehingga diperoleh (7x + 1) cm", "B. Membagi keliling dengan 2 menjadi (5x + 3), lalu mengurangkannya dengan panjang (3x + 5) sehingga diperoleh (2x − 2) cm", "C. Mengalikan (3x + 5) dengan 2 menjadi (6x + 10), lalu mengurangkannya dari (10x + 6) sehingga lebarnya (4x − 4) cm", "D. Menjumlahkan (10x + 6) dengan (3x + 5) lalu membaginya dengan 2 sehingga diperoleh (6,5x + 5,5) cm"], answer: "B", bahas: "Keliling persegi panjang K = 2(p + l), sehingga p + l = K : 2 = (10x + 6) : 2 = 5x + 3. Maka lebar l = (5x + 3) − (3x + 5) = 5x + 3 − 3x − 5 = (2x − 2) cm. Cara tersebut sesuai pilihan B." },
+{ n: 12, type: "mc", text: "Sebuah taman berbentuk segitiga memiliki panjang sisi-sisi berturut-turut (2k + 1) m, (3k − 2) m, dan (4k + 5) m. Jika nilai k = 4, panjang pagar yang dibutuhkan untuk mengelilingi taman tersebut adalah …", img: null, options: ["A. 32 m", "B. 36 m", "C. 40 m", "D. 44 m"], answer: "C", bahas: "Keliling taman = (2k + 1) + (3k − 2) + (4k + 5) = 9k + 4. Substitusikan k = 4: 9(4) + 4 = 36 + 4 = 40 m. Jawabannya C." },
+{ n: 13, type: "mc", text: "Perhatikan pernyataan mengenai permasalahan berikut: \"Umur Ayah saat ini adalah 3 kali umur Raka. Lima tahun yang akan datang, jumlah umur mereka berdua adalah 58 tahun.\" Jika umur Raka saat ini dimisalkan r tahun, diberikan tiga model aljabar:\n(1) r + 3r + 5 = 58\n(2) (r + 5) + (3r + 5) = 58\n(3) 4r + 10 = 58\nModel aljabar yang cocok untuk merepresentasikan permasalahan di atas ditunjukkan oleh nomor …", img: null, options: ["A. (1) saja", "B. (1) dan (3)", "C. (2) dan (3)", "D. (1), (2), dan (3)"], answer: "C", bahas: "Saat ini umur Raka = r dan umur Ayah = 3r. Lima tahun lagi umur masing-masing bertambah 5 tahun menjadi (r + 5) dan (3r + 5), sehingga jumlahnya (r + 5) + (3r + 5) = 58 (model 2), yang jika disederhanakan menjadi 4r + 10 = 58 (model 3). Model (1) keliru karena hanya menambahkan 5 satu kali, jadi jawabannya C." },
+{ n: 14, type: "mc", text: "Seorang siswa diminta menyederhanakan bentuk aljabar 9y − 2(3y − 4) dan menuliskan langkah penyelesaian sebagai berikut:\n= 9y − 6y − 8\n= 3y − 8.\nEvaluasi yang paling tepat terhadap penyelesaian siswa tersebut adalah …", img: null, options: ["A. Sudah tepat, karena hasil perkalian −2 dengan 3y adalah −6y dan −2 dengan 4 adalah −8", "B. Belum tepat, karena tanda negatif di depan angka 2 seharusnya membuat perkalian (−2) × (−4) bernilai +8 sehingga hasil akhirnya 3y + 8", "C. Belum tepat, karena operasi pengurangan 9y − 2 seharusnya dikerjakan lebih dahulu menjadi 7(3y − 4)", "D. Sudah tepat, karena 3y dan −8 merupakan suku tidak sejenis sehingga tidak dapat disederhanakan lagi"], answer: "B", bahas: "Pada langkah distributif −2(3y − 4), pengali −2 harus dikalikan juga dengan −4 sehingga menghasilkan +8, bukan −8. Perbaikan yang benar: 9y − 6y + 8 = 3y + 8. Jadi penyelesaian siswa belum tepat, jawabannya B." },
+{ n: 15, type: "isian", text: "Pada bentuk aljabar 11a − 4b + 2ab − 15, tuliskan secara berturut-turut koefisien dari b dan konstanta dari bentuk aljabar tersebut!", img: null, answer: "-4 dan -15", bahas: "Pada 11a − 4b + 2ab − 15, bilangan yang mengalikan variabel b adalah −4, dan suku tetap tanpa variabel adalah −15. Jadi koefisien dari b = −4 dan konstanta = −15." },
+{ n: 16, type: "isian", text: "Sederhanakan bentuk aljabar 9m² + 4m − 6m² − 10m + 7 dengan cara mengelompokkan suku-suku sejenis terlebih dahulu!", img: null, answer: "3m² - 6m + 7", bahas: "Kelompokkan suku sejenis: (9m² − 6m²) + (4m − 10m) + 7 = 3m² − 6m + 7." },
+{ n: 17, type: "isian", text: "Hasil dari (8x − 5y + 2) − (3x − 9y + 6) adalah …", img: null, answer: "5x + 4y - 4", bahas: "(8x − 5y + 2) − (3x − 9y + 6) = 8x − 5y + 2 − 3x + 9y − 6 = (8x − 3x) + (−5y + 9y) + (2 − 6) = 5x + 4y − 4." },
+{ n: 18, type: "isian", text: "Gunakan sifat distributif untuk menyederhanakan bentuk aljabar 6(2p + 3q) − 4(3p − 2q)!", img: null, answer: "26q", bahas: "6(2p + 3q) − 4(3p − 2q) = 12p + 18q − 12p + 8q = (12p − 12p) + (18q + 8q) = 26q." },
+{ n: 19, type: "isian", text: "Panjang seutas tali dipotong menjadi tiga bagian. Bagian pertama panjangnya x cm, bagian kedua 4 cm lebih panjang dari bagian pertama, dan bagian ketiga 2 kali panjang bagian pertama. Jika panjang tali seluruhnya adalah 48 cm, tentukan panjang bagian tali yang ketiga!", img: null, answer: "22 cm", bahas: "Bagian 1 = x, bagian 2 = x + 4, dan bagian 3 = 2x. Total panjang: x + (x + 4) + 2x = 48 sehingga 4x + 4 = 48, 4x = 44, dan x = 11 cm. Panjang bagian ketiga = 2 × 11 = 22 cm." },
+{ n: 20, type: "isian", text: "Perhatikan masalah berikut: \"Jumlah dua bilangan bulat berurutan adalah 45.\"\nSeorang siswa memisalkan bilangan pertama dengan n dan menuliskan model aljabarnya: n + (n + 2) = 45, sehingga diperoleh 2n = 43. Apakah model aljabar yang disusun siswa tersebut tepat? Jelaskan alasanmu dan tuliskan model aljabar serta nilai kedua bilangan yang benar!", img: null, answer: "Tidak tepat; model yang benar n + (n + 1) = 45 dengan kedua bilangan 22 dan 23", bahas: "Model siswa tidak tepat karena dua bilangan bulat berurutan memiliki selisih 1, bukan 2 (n + 2 dipakai untuk bilangan genap/ganjil berurutan). Model yang benar: n + (n + 1) = 45 sehingga 2n + 1 = 45, 2n = 44, dan n = 22. Jadi kedua bilangan tersebut adalah 22 dan 23." }
+]
+}
+] };
+
+/* ================= state & util ================= */
+const SEC = SOAL.sections;
+const APP = { name:'', perQ:[], cur:null, data:[] };
+const $ = s => document.querySelector(s);
+const fmtT = s => {
+  s = Math.max(0, Math.round(s));
+  const j = Math.floor(s/3600), m = Math.floor((s%3600)/60), d = s%60;
+  return (j ? j + ':' + String(m).padStart(2,'0') : String(m)) + ':' + String(d).padStart(2,'0');
+};
+const norm = v => String(v).trim().toLowerCase().replace(/\s+/g,'').replace(/,/g,'.');
+let toastTimer = null;
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove('show'), 2400);
+}
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  $('#page-' + id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+/* ================= cover ================= */
+(function initCover(){
+  document.title = SOAL.meta.title;
+  $('#cover-title').textContent = SOAL.meta.title;
+  $('#cover-sub').textContent = SOAL.meta.subtitle;
+  const tot = SEC.reduce((a,s)=>a+s.questions.length,0);
+  $('#cover-info').textContent = `📚 ${SEC.length} bagian • ${tot} soal • timer per soal diatur oleh tutor`;
+  $('#btn-mulai').addEventListener('click', () => {
+    const v = $('#nama').value.trim();
+    if(!v){ toast('Tulis dulu namamu ya 😊'); $('#nama').focus(); return; }
+    APP.name = v;
+    buildSettings();
+    showPage('settings');
+  });
+  $('#nama').addEventListener('keydown', e => { if(e.key==='Enter') $('#btn-mulai').click(); });
+})();
+
+/* ================= settings ================= */
+function buildSettings(){
+  const preset = $('#preset-row');
+  preset.innerHTML = '';
+  [30,60,120,180,300,600].forEach(sec => {
+    const b = document.createElement('button');
+    b.className = 'btn small';
+    b.textContent = fmtT(sec) + ' / soal';
+    b.addEventListener('click', () => {
+      SEC.forEach((s,i) => $('#perq-'+i).value = sec);
+      toast('Semua bagian diatur ' + fmtT(sec) + ' per soal');
+    });
+    preset.appendChild(b);
+  });
+
+  const wrap = $('#set-rows'); wrap.innerHTML = '';
+  SEC.forEach((s,i) => {
+    const row = document.createElement('div');
+    row.className = 'set-row';
+    const tot = s.questions.length;
+    row.innerHTML = `<div class="nm">${s.icon} ${s.name}<small>${tot} soal</small></div>`;
+    const inp = document.createElement('input');
+    inp.type = 'number'; inp.id = 'perq-'+i; inp.min = 10; inp.max = 3600; inp.step = 5;
+    inp.value = APP.perQ[i] || 120;
+    row.appendChild(inp);
+    wrap.appendChild(row);
+  });
+}
+$('#btn-set-kembali').addEventListener('click', () => showPage('cover'));
+$('#btn-simpan').addEventListener('click', () => {
+  const adaProgres = APP.data.some(d => d);
+  if(adaProgres && !confirm('Mengubah pengaturan waktu akan MENGHAPUS semua progres jawaban. Lanjutkan?')) return;
+  APP.perQ = SEC.map((s,i) => {
+    let v = parseInt($('#perq-'+i).value, 10);
+    if(isNaN(v) || v < 10) v = 10;
+    if(v > 3600) v = 3600;
+    return v;
+  });
+  APP.data = SEC.map(()=>null);
+  buildMenu();
+  showPage('menu');
+});
+
+/* ================= menu ================= */
+function statusOf(si){
+  const d = APP.data[si];
+  if(!d) return {cls:'blink', txt:'Belum dikerjakan'};
+  const t = SEC[si].questions.length;
+  const done = d.filter(a=>a.checked||a.timeout).length;
+  if(done === 0) return {cls:'blink', txt:'Belum dikerjakan'};
+  if(done >= t) return {cls:'selesai', txt:'Selesai ✓'};
+  return {cls:'progres', txt:`Progres ${done}/${t}`};
+}
+function buildMenu(){
+  $('#halo').textContent = `Halo, ${APP.name}! 👋`;
+  const grid = $('#menu-grid'); grid.innerHTML = '';
+  SEC.forEach((s,i) => {
+    const st = statusOf(i);
+    const card = document.createElement('button');
+    card.className = 'sec-card';
+    card.innerHTML = `
+      <div class="top"><span class="ico">${s.icon}</span><span class="nm">${s.name}</span></div>
+      <div class="meta"><span>📋 ${s.questions.length} soal</span><span>⏱ ${fmtT(APP.perQ[i]||120)}/soal</span></div>
+      <span class="chip ${st.cls}">${st.txt}</span>`;
+    card.addEventListener('click', () => startSection(i));
+    grid.appendChild(card);
+  });
+}
+$('#btn-ubah-waktu').addEventListener('click', () => { buildSettings(); showPage('settings'); });
+function keHasil(){
+  if(!APP.data.some(d=>d)){ toast('Belum ada soal yang dikerjakan'); return; }
+  buildResults(); showPage('results');
+}
+$('#btn-akhiri').addEventListener('click', keHasil);
+$('#btn-akhiri2').addEventListener('click', () => {
+  if(confirm('Akhiri latihan sekarang dan lihat hasil?')) keHasil();
+});
+$('#btn-menu').addEventListener('click', () => { buildMenu(); showPage('menu'); });
+
+/* ================= practice ================= */
+function startSection(si){
+  if(!APP.data[si]){
+    APP.data[si] = SEC[si].questions.map(() => ({
+      choice:null, val:'', checked:false, correct:null, spent:0, remaining:APP.perQ[si], timeout:false
+    }));
+  }
+  const d = APP.data[si];
+  let qi = d.findIndex(a => !a.checked && !a.timeout);
+  if(qi < 0) qi = 0;
+  APP.cur = {si, qi};
+  renderQ();
+  showPage('practice');
+}
+function curQ(){ return SEC[APP.cur.si].questions[APP.cur.qi]; }
+function curA(){ return APP.data[APP.cur.si][APP.cur.qi]; }
+
+function renderQ(){
+  const si = APP.cur.si, qi = APP.cur.qi;
+  const s = SEC[si], q = curQ(), a = curA();
+  $('#pr-title').textContent = s.icon + ' ' + s.name;
+  $('#pr-progress').textContent = `Soal ${qi+1} dari ${s.questions.length}`;
+  $('#q-no').textContent = 'Soal ' + q.n;
+  $('#q-type').textContent = q.type === 'mc' ? '📝 Pilihan Ganda' : '✏️ Isian Singkat';
+
+  const st = $('#q-status');
+  st.style.display = 'none';
+  if(a.checked){ st.style.display=''; st.className='badge-status '+(a.correct?'benar':'salah'); st.textContent = a.correct?'✔ Benar':'✘ Belum tepat'; }
+  else if(a.timeout){ st.style.display=''; st.className='badge-status timeout'; st.textContent='⏰ Waktu habis'; }
+
+  $('#q-text').textContent = q.text;
+  const imgBox = $('#q-img');
+  if(q.img){ imgBox.style.display=''; imgBox.innerHTML = q.img; } else { imgBox.style.display='none'; imgBox.innerHTML=''; }
+
+  const kunciTeks = q.type === 'mc'
+    ? q.options.find(o => o.trim().startsWith(q.answer + '.')).trim()
+    : String(q.answer);
+
+  // opsi / isian
+  const opts = $('#q-opts'); opts.innerHTML = '';
+  const iwrap = $('#isian-wrap');
+  if(q.type === 'mc'){
+    iwrap.style.display = 'none';
+    q.options.forEach(o => {
+      const huruf = o.trim().charAt(0);
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.textContent = o.trim();
+      if(a.checked || a.timeout){
+        b.disabled = true;
+        if(huruf === q.answer) b.classList.add('benar');
+        else if(huruf === a.choice) b.classList.add('salah');
+        else b.classList.add('dim');
+      } else {
+        if(a.choice === huruf) b.classList.add('selected');
+        b.addEventListener('click', () => {
+          a.choice = huruf;
+          opts.querySelectorAll('.opt').forEach(x => x.classList.remove('selected'));
+          b.classList.add('selected');
+        });
+      }
+      opts.appendChild(b);
+    });
+  } else {
+    iwrap.style.display = '';
+    const inp = $('#q-input');
+    inp.disabled = a.checked || a.timeout;
+    inp.value = a.val;
+    if(a.checked){
+      inp.style.borderColor = a.correct ? 'var(--hijau)' : 'var(--merah)';
+    } else { inp.style.borderColor = 'var(--biru)'; }
+    inp.oninput = () => { a.val = inp.value; };
+    inp.onkeydown = e => { if(e.key==='Enter') $('#btn-cek').click(); };
+  }
+
+  // feedback
+  const fb = $('#feedback');
+  if(a.checked || a.timeout){
+    fb.className = 'show ' + (a.timeout ? 'timeout' : (a.correct ? 'benar' : 'salah'));
+    $('#verdict').textContent = a.timeout
+      ? '⏰ Waktu habis!'
+      : (a.correct ? '🎉 Benar! Hebat!' : '😔 Belum tepat. Semangat!');
+    $('#kunci').innerHTML = '🔑 Jawaban benar: <b>' + kunciTeks + '</b>';
+    $('#bahas').innerHTML = '<b>💡 Pembahasan:</b>\n' + q.bahas;
+  } else {
+    fb.className = ''; 
+  }
+
+  // tombol
+  $('#btn-prev').disabled = qi === 0;
+  const cek = $('#btn-cek');
+  if(a.checked){ cek.disabled = true; cek.textContent = '✓ Sudah diperiksa'; }
+  else if(a.timeout){ cek.disabled = true; cek.textContent = '⏰ Waktu habis'; }
+  else { cek.disabled = false; cek.textContent = '✔ Cek Jawaban'; }
+  $('#btn-next').textContent = qi === s.questions.length - 1 ? 'Selesai ✓' : 'Berikutnya ▶';
+
+  updateTimer();
+}
+function updateTimer(){
+  const a = curA();
+  const t = $('#timer');
+  t.textContent = fmtT(a.checked || a.timeout ? a.spent : a.remaining);
+  const berjalan = !a.checked && !a.timeout;
+  t.classList.toggle('low', berjalan && a.remaining <= 10);
+}
+$('#btn-prev').addEventListener('click', () => {
+  if(APP.cur.qi > 0){ APP.cur.qi--; renderQ(); }
+});
+$('#btn-next').addEventListener('click', () => {
+  const si = APP.cur.si, n = SEC[si].questions.length;
+  if(APP.cur.qi < n - 1){ APP.cur.qi++; renderQ(); }
+  else {
+    const st = statusOf(si);
+    toast(`${st.txt === 'Selesai ✓' ? 'Bagian ' + SEC[si].name + ' selesai! 🎉' : 'Masih ada soal yang belum diperiksa'} `);
+    buildMenu(); showPage('menu');
+  }
+});
+$('#btn-cek').addEventListener('click', () => {
+  const a = curA(), q = curQ();
+  if(a.checked || a.timeout) return;
+  if(q.type === 'mc'){
+    if(!a.choice){ toast('Pilih salah satu jawaban dulu 😊'); return; }
+  } else {
+    if(!a.val.trim()){ toast('Tulis jawabanmu dulu 😊'); $('#q-input').focus(); return; }
+  }
+  const ok = q.type === 'mc'
+    ? a.choice === q.answer
+    : norm(a.val) === norm(q.answer);
+  a.checked = true; a.correct = ok;
+  a.spent = APP.perQ[APP.cur.si] - a.remaining;
+  renderQ();
+  if(ok) toast('🎉 Jawaban benar!');
+});
+
+/* timer per soal — hanya berjalan saat soal sedang ditampilkan & belum diperiksa */
+setInterval(() => {
+  if(APP.cur && $('#page-practice').classList.contains('active')){
+    const a = curA();
+    if(!a.checked && !a.timeout){
+      a.remaining--;
+      if(a.remaining <= 0){
+        a.remaining = 0; a.timeout = true; a.spent = APP.perQ[APP.cur.si];
+        renderQ();
+      } else updateTimer();
+    }
+  }
+}, 1000);
+
+/* ================= hasil ================= */
+function buildResults(){
+  $('#res-name').textContent = 'Siswa: ' + APP.name + ' • ' + SOAL.meta.title;
+  const body = $('#res-body'); body.innerHTML = '';
+  let gB=0, gS=0, gT=0, gTot=0, gSoal=0;
+  SEC.forEach((s,si) => {
+    const d = APP.data[si];
+    const n = s.questions.length;
+    let benar=0, salah=0, tidak=n, waktu=0, attempted=0;
+    if(d){
+      tidak = 0;
+      d.forEach(a => {
+        if(a.checked){ a.correct ? benar++ : salah++; attempted++; waktu += a.spent; }
+        else if(a.timeout){ attempted++; waktu += a.spent; }
+        else tidak++;
+      });
+    }
+    const avg = attempted ? waktu/attempted : 0;
+    const skor = d ? Math.round(benar/n*100) + '%' : '—';
+    const tr = document.createElement('tr');
+    if(!d){
+      tr.innerHTML = `<td>${s.icon} ${s.name}</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>`;
+    } else {
+      tr.innerHTML = `<td>${s.icon} ${s.name}</td>
+        <td><span class="pill-b">${benar}</span></td>
+        <td><span class="pill-s">${salah}</span></td>
+        <td><span class="pill-t">${tidak}</span></td>
+        <td>${fmtT(waktu)}</td>
+        <td>${attempted ? fmtT(avg) : '—'}</td>
+        <td><b>${skor}</b></td>`;
+      gB+=benar; gS+=salah; gT+=tidak; gTot+=waktu; gSoal+=n;
+    }
+    body.appendChild(tr);
+  });
+  const tr = document.createElement('tr');
+  tr.className = 'total';
+  const attemptedAll = gB + gS;
+  tr.innerHTML = `<td>TOTAL KESELURUHAN</td>
+    <td><span class="pill-b">${gB}</span></td>
+    <td><span class="pill-s">${gS}</span></td>
+    <td><span class="pill-t">${gT}</span></td>
+    <td>${fmtT(gTot)}</td>
+    <td>${attemptedAll ? fmtT(gTot/attemptedAll) : '—'}</td>
+    <td><b>${gSoal ? Math.round(gB/gSoal*100)+'%' : '—'}</b></td>`;
+  body.appendChild(tr);
+}
+$('#btn-home').addEventListener('click', () => { buildMenu(); showPage('menu'); });
+$('#btn-ulang').addEventListener('click', () => {
+  if(confirm('Hapus semua hasil dan mulai latihan baru dari awal?')){
+    APP.data = SEC.map(()=>null);
+    buildMenu(); showPage('menu');
+    toast('Latihan baru siap dimulai 💪');
+  }
+});
+</script>
+</body>
+</html>
