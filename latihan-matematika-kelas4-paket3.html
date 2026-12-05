@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Matematika</title>
+<style>
+:root{
+  --biru:#4f46e5; --biru2:#7c3aed; --cyan:#0ea5e9;
+  --bg:#eef2ff; --hijau:#16a34a; --hijau-bg:#dcfce7;
+  --merah:#dc2626; --merah-bg:#fee2e2; --kuning:#f59e0b;
+  --teks:#1e293b; --abu:#64748b; --garis:#e2e8f0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;
+  background:linear-gradient(160deg,#eef2ff 0%,#e0f2fe 60%,#faf5ff 100%);
+  min-height:100vh;color:var(--teks);
+}
+.page{display:none;max-width:920px;margin:0 auto;padding:28px 16px 70px}
+.page.active{display:block}
+h1,h2,h3{line-height:1.3}
+
+/* ===== tombol ===== */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;
+  font-weight:600;font-size:15px;border-radius:12px;padding:12px 22px;
+  background:#fff;color:var(--biru);box-shadow:0 2px 6px rgba(79,70,229,.15);
+  transition:transform .08s, box-shadow .15s;
+}
+.btn:hover{box-shadow:0 4px 14px rgba(79,70,229,.25)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(135deg,var(--biru),var(--biru2));color:#fff}
+.btn.danger{background:linear-gradient(135deg,#ef4444,#f97316);color:#fff}
+.btn.ghost{background:#f1f5f9;color:var(--abu);box-shadow:none}
+.btn.small{padding:8px 14px;font-size:13px;border-radius:10px}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+
+/* ===== cover ===== */
+#page-cover{display:none;min-height:100vh;align-items:center;justify-content:center;padding:24px 16px}
+#page-cover.active{display:flex}
+.cover-card{
+  background:#fff;border-radius:26px;box-shadow:0 20px 60px rgba(79,70,229,.22);
+  max-width:520px;width:100%;padding:42px 36px;text-align:center;
+  border-top:8px solid var(--biru);
+}
+.cover-emoji{font-size:56px}
+.cover-card h1{font-size:26px;margin:10px 0 6px;color:var(--biru)}
+.cover-card .sub{color:var(--abu);font-size:15px;margin-bottom:6px}
+.cover-card .info{font-size:13px;color:var(--abu);background:#f1f5f9;border-radius:10px;padding:8px;margin:14px 0 20px}
+.cover-card label{display:block;text-align:left;font-weight:600;font-size:14px;margin-bottom:6px}
+.cover-card input{
+  width:100%;padding:13px 16px;font-size:16px;border:2px solid var(--garis);
+  border-radius:12px;outline:none;transition:border .15s;
+}
+.cover-card input:focus{border-color:var(--biru)}
+.cover-card .btn{width:100%;justify-content:center;margin-top:18px;font-size:16px;padding:14px}
+
+/* ===== kartu umum ===== */
+.card{background:#fff;border-radius:18px;box-shadow:0 6px 24px rgba(30,41,59,.08);padding:24px}
+.head-title{color:var(--biru);margin-bottom:4px}
+.hint{color:var(--abu);font-size:14px;margin-bottom:18px}
+
+/* ===== settings ===== */
+.preset-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.preset-row .btn.small{background:#eef2ff;color:var(--biru);box-shadow:none}
+.set-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 14px;border:1.5px solid var(--garis);border-radius:12px;margin-bottom:10px;background:#f8fafc;
+}
+.set-row .nm{font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px}
+.set-row .nm small{display:block;font-weight:400;color:var(--abu);font-size:12px}
+.set-row input{
+  width:110px;padding:9px 10px;font-size:15px;text-align:center;
+  border:2px solid var(--garis);border-radius:10px;outline:none;
+}
+.set-row input:focus{border-color:var(--biru)}
+.settings-actions{display:flex;gap:10px;margin-top:18px}
+.settings-actions .btn{flex:1;justify-content:center}
+
+/* ===== menu ===== */
+#halo{color:var(--biru)}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin:18px 0}
+.sec-card{
+  background:#fff;border-radius:16px;padding:16px;cursor:pointer;text-align:left;
+  border:2px solid transparent;box-shadow:0 4px 14px rgba(30,41,59,.07);
+  transition:border .12s, transform .12s;position:relative;
+}
+.sec-card:hover{border-color:var(--biru);transform:translateY(-2px)}
+.sec-card .top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.sec-card .ico{font-size:26px}
+.sec-card .nm{font-weight:700;font-size:15px;color:var(--teks)}
+.sec-card .meta{font-size:13px;color:var(--abu);display:flex;gap:12px;margin-bottom:10px}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.chip.blink{background:#f1f5f9;color:var(--abu)}
+.chip.progres{background:#fef9c3;color:#a16207}
+.chip.selesai{background:var(--hijau-bg);color:var(--hijau)}
+.menu-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.menu-actions .btn{flex:1;justify-content:center;min-width:220px}
+
+/* ===== practice ===== */
+.pr-topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.pr-topbar .title{font-weight:800;color:var(--biru);font-size:16px;flex:1;min-width:150px}
+.pr-topbar .prog{font-size:13px;color:var(--abu);font-weight:600}
+#timer{
+  font-variant-numeric:tabular-nums;font-weight:800;font-size:16px;color:var(--biru);
+  background:#fff;border:2px solid var(--biru);border-radius:999px;padding:7px 16px;min-width:92px;text-align:center;
+}
+#timer.low{color:var(--merah);border-color:var(--merah);background:var(--merah-bg);animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.qcard{background:#fff;border-radius:18px;box-shadow:0 6px 24px rgba(30,41,59,.08);padding:24px;margin-bottom:14px}
+.qhead{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.badge-no{background:linear-gradient(135deg,var(--biru),var(--biru2));color:#fff;font-weight:800;border-radius:10px;padding:6px 12px;font-size:14px}
+.badge-type{background:#eef2ff;color:var(--biru);font-weight:700;font-size:12px;border-radius:999px;padding:5px 12px}
+.badge-status{margin-left:auto;font-weight:700;font-size:12px;border-radius:999px;padding:5px 12px}
+.badge-status.benar{background:var(--hijau-bg);color:var(--hijau)}
+.badge-status.salah{background:var(--merah-bg);color:var(--merah)}
+.badge-status.timeout{background:#fef9c3;color:#a16207}
+#q-text{white-space:pre-line;font-size:16px;line-height:1.65;margin-bottom:14px}
+.qimg{text-align:center;margin:6px 0 14px}
+.qimg svg{max-width:320px;width:100%;height:auto;background:#fff}
+.opt{
+  display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid var(--garis);
+  border-radius:12px;padding:12px 16px;font-size:15px;margin-bottom:10px;cursor:pointer;
+  transition:border .12s, background .12s;color:var(--teks);
+}
+.opt:hover{border-color:var(--biru)}
+.opt.selected{border-color:var(--biru);background:#eef2ff;font-weight:600}
+.opt.benar{border-color:var(--hijau);background:var(--hijau-bg);font-weight:700}
+.opt.salah{border-color:var(--merah);background:var(--merah-bg)}
+.opt.dim{opacity:.55}
+.opt:disabled{cursor:default}
+.opt .ck{display:inline-block;width:19px;height:19px;border:2px solid #94a3b8;border-radius:5px;margin-right:10px;vertical-align:-4px;text-align:center;line-height:17px;font-size:14px;font-weight:800;color:transparent;background:#fff;transition:background .1s,border .1s}
+.opt.selected .ck{background:var(--biru);border-color:var(--biru);color:#fff}
+.opt.benar .ck{background:var(--hijau);border-color:var(--hijau);color:#fff}
+.opt.salah .ck{background:var(--merah);border-color:var(--merah);color:#fff}
+#isian-wrap input{
+  width:100%;max-width:320px;padding:13px 16px;font-size:17px;font-weight:600;
+  border:2px solid var(--biru);border-radius:12px;outline:none;display:block;
+}
+#isian-wrap input:disabled{background:#f1f5f9;color:var(--abu)}
+#feedback{display:none;border-radius:14px;padding:16px 18px;margin-top:16px}
+#feedback.show{display:block}
+#feedback.benar{background:var(--hijau-bg);border:2px solid var(--hijau)}
+#feedback.salah{background:var(--merah-bg);border:2px solid var(--merah)}
+#feedback.timeout{background:#fef9c3;border:2px solid var(--kuning)}
+.verdict{font-weight:800;font-size:16px;margin-bottom:6px}
+#feedback.benar .verdict{color:var(--hijau)}
+#feedback.salah .verdict{color:var(--merah)}
+#feedback.timeout .verdict{color:#a16207}
+.kunci{font-size:14px;margin-bottom:10px}
+.bahas-box{background:#fff;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.65;white-space:pre-line}
+.bahas-box b{color:var(--biru)}
+.pr-nav{display:flex;gap:10px;flex-wrap:wrap}
+.pr-nav .btn{flex:1;justify-content:center;min-width:140px}
+.pr-nav .btn.cek{min-width:200px}
+
+/* ===== results ===== */
+.res-wrap{overflow-x:auto}
+table.res{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.res th,table.res td{padding:10px 12px;border-bottom:1.5px solid var(--garis);text-align:center}
+table.res th{background:#eef2ff;color:var(--biru);font-size:13px}
+table.res td:first-child,table.res th:first-child{text-align:left}
+table.res tr.total td{font-weight:800;background:#f8fafc}
+.pill-b{background:var(--hijau-bg);color:var(--hijau);border-radius:999px;padding:3px 10px;font-weight:700}
+.pill-s{background:var(--merah-bg);color:var(--merah);border-radius:999px;padding:3px 10px;font-weight:700}
+.pill-t{background:#f1f5f9;color:var(--abu);border-radius:999px;padding:3px 10px;font-weight:700}
+.res-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.res-actions .btn{flex:1;justify-content:center;min-width:200px}
+.res-emoji{font-size:40px;text-align:center;margin-bottom:4px}
+
+/* ===== toast ===== */
+#toast{
+  position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
+  background:#1e293b;color:#fff;padding:11px 20px;border-radius:12px;font-size:14px;
+  opacity:0;pointer-events:none;transition:all .25s;z-index:99;max-width:90vw;text-align:center;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:560px){
+  .qcard{padding:18px 16px}
+  #q-text{font-size:15px}
+  .opt{padding:11px 13px;font-size:14px}
+  .cover-card{padding:32px 24px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div id="page-cover" class="page active">
+  <div class="cover-card">
+    <div class="cover-emoji">🏅</div>
+    <h1 id="cover-title">Latihan Matematika</h1>
+    <p class="sub" id="cover-sub">Media latihan interaktif</p>
+    <div class="info" id="cover-info"></div>
+    <label for="nama">👤 Nama Siswa</label>
+    <input id="nama" type="text" placeholder="Tulis namamu di sini..." autocomplete="off">
+    <button class="btn primary" id="btn-mulai">Mulai Latihan ➜</button>
+  </div>
+</div>
+
+<!-- ============ PENGATURAN TUTOR ============ -->
+<div id="page-settings" class="page">
+  <div class="card">
+    <h2 class="head-title">⚙️ Pengaturan Tutor</h2>
+    <p class="hint">Atur <b>waktu hitung mundur per soal</b> (detik) untuk setiap bagian. Waktu berhenti otomatis ketika siswa menekan tombol <b>Cek Jawaban</b>. Jika waktu habis, soal terkunci dan masuk hitungan "tidak dijawab".</p>
+    <div class="preset-row" id="preset-row"></div>
+    <div id="set-rows"></div>
+    <div class="settings-actions">
+      <button class="btn ghost" id="btn-set-kembali">◀ Kembali</button>
+      <button class="btn primary" id="btn-simpan">Simpan &amp; Lanjut ➜</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MENU BAGIAN ============ -->
+<div id="page-menu" class="page">
+  <div class="card">
+    <h2 id="halo">Halo! 👋</h2>
+    <p class="hint">Pilih bagian latihan di bawah. Kamu bisa berpindah bagian kapan saja — jawaban yang sudah diperiksa tersimpan.</p>
+    <div class="menu-grid" id="menu-grid"></div>
+    <div class="menu-actions">
+      <button class="btn ghost" id="btn-ubah-waktu">⚙️ Ubah Waktu per Soal</button>
+      <button class="btn danger" id="btn-akhiri">🏁 Akhiri Latihan &amp; Lihat Hasil</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ LATIHAN ============ -->
+<div id="page-practice" class="page">
+  <div class="pr-topbar">
+    <button class="btn small ghost" id="btn-menu">◀ Menu</button>
+    <span class="title" id="pr-title"></span>
+    <span class="prog" id="pr-progress"></span>
+    <span id="timer">--:--</span>
+    <button class="btn small danger" id="btn-akhiri2">🏁 Akhiri</button>
+  </div>
+  <div class="qcard">
+    <div class="qhead">
+      <span class="badge-no" id="q-no">Soal 1</span>
+      <span class="badge-type" id="q-type"></span>
+      <span class="badge-status" id="q-status" style="display:none"></span>
+    </div>
+    <div id="q-text"></div>
+    <div class="qimg" id="q-img" style="display:none"></div>
+    <div id="q-opts"></div>
+    <div id="isian-wrap" style="display:none">
+      <label style="font-size:13px;color:var(--abu);font-weight:600;display:block;margin-bottom:6px">✏️ Tulis jawabanmu:</label>
+      <input id="q-input" type="text" placeholder="contoh: 125" autocomplete="off">
+    </div>
+    <div id="feedback">
+      <div class="verdict" id="verdict"></div>
+      <div class="kunci" id="kunci"></div>
+      <div class="bahas-box" id="bahas"></div>
+    </div>
+  </div>
+  <div class="pr-nav">
+    <button class="btn ghost" id="btn-prev">◀ Sebelumnya</button>
+    <button class="btn primary cek" id="btn-cek">✔ Cek Jawaban</button>
+    <button class="btn" id="btn-next">Berikutnya ▶</button>
+  </div>
+</div>
+
+<!-- ============ HASIL ============ -->
+<div id="page-results" class="page">
+  <div class="card">
+    <div class="res-emoji">📊</div>
+    <h2 class="head-title" style="text-align:center">Hasil Latihan</h2>
+    <p class="hint" style="text-align:center" id="res-name"></p>
+    <div class="res-wrap">
+      <table class="res">
+        <thead>
+          <tr>
+            <th>Bagian</th><th>✔ Benar</th><th>✘ Salah</th><th>— Tidak Dijawab</th>
+            <th>Total Waktu</th><th>Rata-rata / Soal</th><th>Skor</th>
+          </tr>
+        </thead>
+        <tbody id="res-body"></tbody>
+      </table>
+    </div>
+    <div class="res-actions">
+      <button class="btn ghost" id="btn-home">🏠 Kembali ke Menu</button>
+      <button class="btn primary" id="btn-ulang">🔁 Ulangi Latihan</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const SOAL = { meta: { title: "Latihan Matematika Kelas 4 SD — Paket 3", subtitle: "6 Materi: Bilangan Cacah, Penjumlahan & Pengurangan, Perkalian & Pembagian, Pola, Pecahan, Bilangan Rasional" }, sections: [
+
+{ name: "Bilangan cacah", icon: "🔢", questions: [
+{ n: 1, type: "mc", text: "Lambang bilangan dari \"tujuh ribu empat ratus sembilan\" adalah ....", img: null, options: ["A. 7.490", "B. 7.409", "C. 7.049", "D. 7.904"], answer: "B", bahas: "Tujuh ribu = 7.000, empat ratus = 400, dan sembilan = 9, sedangkan nilai tempat puluhan bernilai 0. Digabungkan: 7.000 + 400 + 0 + 9 = 7.409." },
+{ n: 2, type: "mc", text: "Pada bilangan 8.532, angka yang menempati nilai tempat ratusan adalah ....", img: null, options: ["A. 8", "B. 5", "C. 3", "D. 2"], answer: "B", bahas: "Pada 8.532, angka 8 menempati ribuan, angka 5 menempati ratusan, angka 3 menempati puluhan, dan angka 2 menempati satuan. Jadi nilai tempat ratusan diisi angka 5." },
+{ n: 3, type: "mc", text: "Selisih nilai angka 6 dan nilai angka 4 pada bilangan 6.249 adalah ....", img: null, options: ["A. 5.960", "B. 5.996", "C. 5.600", "D. 2.000"], answer: "A", bahas: "Pada 6.249, angka 6 berada di tempat ribuan sehingga nilainya 6.000, sedangkan angka 4 berada di tempat puluhan sehingga nilainya 40. Selisihnya 6.000 - 40 = 5.960." },
+{ n: 4, type: "mc", text: "Bentuk dekomposisi (uraian panjang) yang tepat untuk bilangan 9.075 adalah ....", img: null, options: ["A. 9.000 + 700 + 50", "B. 9.000 + 700 + 5", "C. 9.000 + 70 + 5", "D. 900 + 70 + 5"], answer: "C", bahas: "Bilangan 9.075 terdiri atas 9 ribuan (9.000), 0 ratusan (0), 7 puluhan (70), dan 5 satuan (5). Karena ratusannya nol, dekomposisinya menjadi 9.000 + 70 + 5." },
+{ n: 5, type: "mc", text: "Perhatikan perbandingan dua bilangan berikut: 4.682 ... 4.628. Tanda perbandingan yang tepat untuk mengisi titik-titik tersebut adalah ....", img: null, options: ["A. <", "B. >", "C. =", "D. ≤"], answer: "B", bahas: "Angka ribuan (4) dan ratusan (6) kedua bilangan sama. Pada nilai tempat puluhan, 8 puluhan (80) lebih besar daripada 2 puluhan (20), sehingga 4.682 > 4.628." },
+{ n: 6, type: "mc", text: "Perpustakaan daerah baru saja menerima kiriman buku bacaan sebanyak 5.814 eksemplar. Nama bilangan dari banyak buku yang diterima perpustakaan tersebut adalah ....", img: null, options: ["A. Lima ribu delapan ratus empat", "B. Lima ribu delapan ratus empat puluh", "C. Lima ribu delapan ratus empat belas", "D. Lima ribu delapan puluh empat"], answer: "C", bahas: "Bilangan 5.814 terdiri dari 5 ribuan (lima ribu), 8 ratusan (delapan ratus), serta 1 puluhan dan 4 satuan yang bersama-sama dibaca empat belas. Jadi namanya lima ribu delapan ratus empat belas." },
+{ n: 7, type: "mc", text: "Sebuah agen beras menyimpan stok beras di gudang sebanyak 3 ribuan + 6 ratusan + 0 puluhan + 8 satuan kilogram. Jumlah keseluruhan stok beras di gudang agen tersebut adalah ....", img: null, options: ["A. 3.680 kg", "B. 3.608 kg", "C. 3.068 kg", "D. 3.806 kg"], answer: "B", bahas: "Susunan nilai tempatnya adalah 3.000 + 600 + 0 + 8. Karena nilai puluhannya 0, hasil penjumlahannya 3.608 kg." },
+{ n: 8, type: "mc", text: "Paman memanen hasil kebunnya dalam dua pekan. Pada pekan pertama diperoleh 2.750 buah jeruk, sedangkan pada pekan kedua diperoleh 2.575 buah jeruk. Pernyataan yang benar berdasarkan hasil panen Paman adalah ....", img: null, options: ["A. Panen pekan pertama lebih sedikit daripada pekan kedua", "B. Panen pekan pertama lebih banyak daripada pekan kedua", "C. Panen pekan pertama sama banyak dengan pekan kedua", "D. Panen pekan kedua lebih banyak daripada pekan pertama"], answer: "B", bahas: "Membandingkan 2.750 dan 2.575: angka ribuannya sama (2), tetapi pada nilai tempat ratusan 7 lebih besar daripada 5, sehingga 2.750 > 2.575. Berarti panen pekan pertama lebih banyak daripada pekan kedua." },
+{ n: 9, type: "mc", text: "Dalam kegiatan lomba lari estafet amal, empat peserta menempuh jarak yang berbeda: Raka menempuh 3.450 meter, Sinta menempuh 3.540 meter, Bagas menempuh 3.095 meter, dan Dina menempuh 3.405 meter. Urutan nama peserta dari yang menempuh jarak paling dekat ke paling jauh adalah ....", img: null, options: ["A. Bagas, Dina, Raka, Sinta", "B. Bagas, Raka, Dina, Sinta", "C. Sinta, Raka, Dina, Bagas", "D. Dina, Bagas, Raka, Sinta"], answer: "A", bahas: "Urutan jarak dari yang terkecil ke terbesar adalah 3.095 m (Bagas) < 3.405 m (Dina) < 3.450 m (Raka) < 3.540 m (Sinta). Jadi urutannya Bagas, Dina, Raka, Sinta." },
+{ n: 10, type: "mc", text: "Bu Laras membeli bahan kue di pasar tradisional dengan rincian harga per kemasan sebagai berikut: tepung terigu Rp8.250, gula pasir Rp8.500, mentega Rp7.950, dan cokelat bubuk Rp8.050. Urutan harga bahan kue dari yang paling mahal ke paling murah adalah ....", img: null, options: ["A. Rp7.950; Rp8.050; Rp8.250; Rp8.500", "B. Rp8.500; Rp8.250; Rp8.050; Rp7.950", "C. Rp8.500; Rp8.050; Rp8.250; Rp7.950", "D. Rp8.250; Rp8.500; Rp8.050; Rp7.950"], answer: "B", bahas: "Membandingkan keempat harga: 8.500 > 8.250 > 8.050 > 7.950. Jadi urutan dari yang paling mahal ke paling murah adalah Rp8.500; Rp8.250; Rp8.050; Rp7.950." }
+] },
+
+{ name: "Penjumlahan dan pengurangan", icon: "➕", questions: [
+{ n: 1, type: "mc", text: "Hasil dari 3.421 + 2.356 adalah ....", img: null, options: ["A. 5.677", "B. 5.767", "C. 5.777", "D. 5.877"], answer: "C", bahas: "Penjumlahan bersusun tanpa menyimpan: satuan 1 + 6 = 7, puluhan 2 + 5 = 7, ratusan 4 + 3 = 7, ribuan 3 + 2 = 5. Hasilnya 5.777." },
+{ n: 2, type: "mc", text: "Hasil dari 4.685 + 2.748 adalah ....", img: null, options: ["A. 6.323", "B. 7.333", "C. 7.423", "D. 7.433"], answer: "D", bahas: "Satuan: 5 + 8 = 13 (tulis 3, simpan 1). Puluhan: 1 + 8 + 4 = 13 (tulis 3, simpan 1). Ratusan: 1 + 6 + 7 = 14 (tulis 4, simpan 1). Ribuan: 1 + 4 + 2 = 7. Hasilnya 7.433." },
+{ n: 3, type: "mc", text: "Hasil dari 8.796 - 3.452 adalah ....", img: null, options: ["A. 5.344", "B. 5.354", "C. 5.444", "D. 6.344"], answer: "A", bahas: "Pengurangan bersusun tanpa meminjam: satuan 6 - 2 = 4, puluhan 9 - 5 = 4, ratusan 7 - 4 = 3, ribuan 8 - 3 = 5. Hasilnya 5.344." },
+{ n: 4, type: "mc", text: "Hasil dari 7.204 - 3.658 adalah ....", img: null, options: ["A. 3.546", "B. 3.556", "C. 3.656", "D. 4.546"], answer: "A", bahas: "Satuan: 14 - 8 = 6 (meminjam dari puluhan). Puluhan: 9 - 5 = 4. Ratusan: 11 - 6 = 5 (meminjam dari ribuan). Ribuan: 6 - 3 = 3. Hasilnya 3.546." },
+{ n: 5, type: "mc", text: "Hasil dari 5.430 + 2.890 - 3.675 adalah ....", img: null, options: ["A. 4.545", "B. 4.645", "C. 4.655", "D. 4.745"], answer: "B", bahas: "Kerjakan urut dari kiri: 5.430 + 2.890 = 8.320. Kemudian 8.320 - 3.675 = 4.645." },
+{ n: 6, type: "mc", text: "Sebuah perkebunan jeruk memanen 3.645 buah jeruk pada hari Senin dan 4.285 buah jeruk pada hari Selasa. Jumlah seluruh buah jeruk yang dipanen selama dua hari tersebut adalah ....", img: null, options: ["A. 7.820 buah", "B. 7.830 buah", "C. 7.930 buah", "D. 8.930 buah"], answer: "C", bahas: "Total panen selama dua hari = 3.645 + 4.285 = 7.930 buah jeruk." },
+{ n: 7, type: "mc", text: "Seorang peternak ayam memiliki 6.500 ekor ayam di kandangnya. Karena terserang penyakit dan sebagian dijual, ayam yang tersisa kini berjumlah 4.785 ekor. Banyak ayam yang berkurang dari kandang tersebut adalah ....", img: null, options: ["A. 1.715 ekor", "B. 1.815 ekor", "C. 2.285 ekor", "D. 2.715 ekor"], answer: "A", bahas: "Banyak ayam yang berkurang = jumlah mula-mula - sisa = 6.500 - 4.785 = 1.715 ekor." },
+{ n: 8, type: "mc", text: "Pada kegiatan gerak jalan sehat, peserta dewasa berjumlah 2.875 orang dan peserta anak-anak berjumlah 1.940 orang. Selisih antara banyak peserta dewasa dan peserta anak-anak adalah ....", img: null, options: ["A. 835 orang", "B. 935 orang", "C. 945 orang", "D. 1.135 orang"], answer: "B", bahas: "Selisih peserta = banyak peserta dewasa - banyak peserta anak-anak = 2.875 - 1.940 = 935 orang." },
+{ n: 9, type: "mc", text: "Sebuah pabrik roti memproduksi 4.250 bungkus roti pada pagi hari dan 3.875 bungkus roti pada sore hari. Jika sebanyak 5.490 bungkus roti telah dikirim ke toko-toko, sisa roti yang masih ada di pabrik adalah ....", img: null, options: ["A. 2.535 bungkus", "B. 2.635 bungkus", "C. 2.645 bungkus", "D. 2.735 bungkus"], answer: "B", bahas: "Total produksi roti = 4.250 + 3.875 = 8.125 bungkus. Sisa roti di pabrik = 8.125 - 5.490 = 2.635 bungkus." },
+{ n: 10, type: "mc", text: "Persediaan beras di gudang koperasi mula-mula sebanyak 5.320 kg. Sebanyak 2.685 kg beras telah terjual kepada warga, lalu koperasi mendatangkan lagi pasokan beras baru sebanyak 3.450 kg. Persediaan beras di gudang koperasi sekarang adalah ....", img: null, options: ["A. 5.985 kg", "B. 6.085 kg", "C. 6.185 kg", "D. 6.285 kg"], answer: "B", bahas: "Sisa beras setelah terjual = 5.320 - 2.685 = 2.635 kg. Setelah pasokan baru datang: 2.635 + 3.450 = 6.085 kg." }
+] },
+
+{ name: "Perkalian dan pembagian", icon: "✖️", questions: [
+{ n: 1, type: "mc", text: "Hasil dari 24 × 15 adalah ....", img: null, options: ["A. 340", "B. 350", "C. 360", "D. 380"], answer: "C", bahas: "24 × 15 = (24 × 10) + (24 × 5) = 240 + 120 = 360." },
+{ n: 2, type: "mc", text: "Hasil dari 47 × 36 adalah ....", img: null, options: ["A. 1.592", "B. 1.682", "C. 1.692", "D. 1.792"], answer: "C", bahas: "47 × 36 = (47 × 6) + (47 × 30) = 282 + 1.410 = 1.692." },
+{ n: 3, type: "mc", text: "Hasil dari 672 ÷ 8 adalah ....", img: null, options: ["A. 74", "B. 84", "C. 86", "D. 94"], answer: "B", bahas: "Pembagian bersusun: 67 ÷ 8 = 8 sisa 3. Turunkan angka 2 menjadi 32, lalu 32 ÷ 8 = 4. Jadi 672 ÷ 8 = 84." },
+{ n: 4, type: "mc", text: "Hasil dari 945 ÷ 7 adalah ....", img: null, options: ["A. 125", "B. 135", "C. 145", "D. 155"], answer: "B", bahas: "Pembagian bersusun: 9 ÷ 7 = 1 sisa 2. Turunkan 4 menjadi 24, 24 ÷ 7 = 3 sisa 3. Turunkan 5 menjadi 35, 35 ÷ 7 = 5. Jadi 945 ÷ 7 = 135." },
+{ n: 5, type: "mc", text: "Hasil dari 32 × 18 ÷ 6 adalah ....", img: null, options: ["A. 86", "B. 92", "C. 96", "D. 106"], answer: "C", bahas: "Kerjakan berurutan dari kiri: 32 × 18 = 576. Kemudian 576 ÷ 6 = 96." },
+{ n: 6, type: "mc", text: "Hasil dari 945 ÷ 27 adalah ....", img: null, options: ["A. 25", "B. 35", "C. 37", "D. 45"], answer: "B", bahas: "Cek perkalian: 27 × 35 = (27 × 30) + (27 × 5) = 810 + 135 = 945. Jadi 945 ÷ 27 = 35." },
+{ n: 7, type: "mc", text: "Hasil dari 32 × 18 ÷ 24 adalah ....", img: null, options: ["A. 22", "B. 24", "C. 26", "D. 28"], answer: "B", bahas: "Kerjakan berurutan dari kiri: 32 × 18 = 576. Kemudian 576 ÷ 24 = 24. Jadi hasilnya 24." },
+{ n: 8, type: "mc", text: "Sebuah gedung pertunjukan memiliki 28 baris kursi penonton. Jika setiap baris terdiri atas 35 kursi, jumlah seluruh kursi penonton di dalam gedung tersebut adalah ....", img: null, options: ["A. 880 kursi", "B. 960 kursi", "C. 980 kursi", "D. 1.080 kursi"], answer: "C", bahas: "Jumlah seluruh kursi = banyak baris × isi setiap baris = 28 × 35 = 980 kursi." },
+{ n: 9, type: "mc", text: "Pak Darmawan memanen 45 peti buah mangga dari kebunnya. Setiap peti berisi 64 buah mangga. Banyak seluruh buah mangga yang dipanen Pak Darmawan adalah ....", img: null, options: ["A. 2.680 buah", "B. 2.780 buah", "C. 2.860 buah", "D. 2.880 buah"], answer: "D", bahas: "Banyak seluruh buah mangga = 45 × 64 = 2.880 buah." },
+{ n: 10, type: "mc", text: "Panitia bakti sosial menyiapkan 864 buku tulis yang akan dibagikan sama banyak kepada 8 kelas penerima bantuan. Banyak buku tulis yang diterima oleh setiap kelas adalah ....", img: null, options: ["A. 106 buku", "B. 108 buku", "C. 118 buku", "D. 128 buku"], answer: "B", bahas: "Buku yang diterima setiap kelas = jumlah buku ÷ banyak kelas = 864 ÷ 8 = 108 buku." },
+{ n: 11, type: "mc", text: "Seorang pedagang telur memiliki persediaan 912 butir telur. Seluruh telur tersebut akan dimasukkan ke dalam beberapa kotak dengan isi masing-masing 6 butir telur. Banyak kotak yang dibutuhkan pedagang tersebut adalah ....", img: null, options: ["A. 142 kotak", "B. 152 kotak", "C. 154 kotak", "D. 162 kotak"], answer: "B", bahas: "Banyak kotak yang dibutuhkan = jumlah telur ÷ isi per kotak = 912 ÷ 6 = 152 kotak." },
+{ n: 12, type: "mc", text: "Koperasi sekolah membeli 18 pak pensil, dan setiap pak berisi 25 batang pensil. Seluruh pensil tersebut kemudian dikemas ulang ke dalam kantong-kantong kecil berisi 9 batang pensil per kantong. Banyak kantong kecil yang dihasilkan adalah ....", img: null, options: ["A. 45 kantong", "B. 50 kantong", "C. 55 kantong", "D. 60 kantong"], answer: "B", bahas: "Total pensil = 18 × 25 = 450 batang. Banyak kantong kecil = 450 ÷ 9 = 50 kantong." }
+] },
+
+{ name: "Pola bilangan dan pola gambar", icon: "🔁", questions: [
+{ n: 1, type: "mc", text: "Perhatikan barisan bilangan berikut: 14, 21, 28, ..., 42, 49. Bilangan yang tepat untuk mengisi titik-titik pada pola tersebut adalah ....", img: null, options: ["A. 32", "B. 34", "C. 35", "D. 36"], answer: "C", bahas: "Aturan polanya ditambah 7 setiap suku berikutnya (14 + 7 = 21, 21 + 7 = 28). Maka bilangan setelah 28 adalah 28 + 7 = 35." },
+{ n: 2, type: "mc", text: "Perhatikan barisan bilangan yang mengecil berikut: 85, 76, 67, 58, ..., .... Dua bilangan berikutnya secara berturut-turut adalah ....", img: null, options: ["A. 49 dan 40", "B. 49 dan 41", "C. 50 dan 41", "D. 48 dan 39"], answer: "A", bahas: "Aturan pola mengecil adalah dikurangi 9 (85 - 9 = 76, 76 - 9 = 67, 67 - 9 = 58). Dua bilangan berikutnya: 58 - 9 = 49 dan 49 - 9 = 40." },
+{ n: 3, type: "mc", text: "Diketahui pola bilangan sebagai berikut: 5, 9, 13, 17, 21, .... Bilangan ke-8 pada pola bilangan tersebut adalah ....", img: null, options: ["A. 29", "B. 33", "C. 35", "D. 37"], answer: "B", bahas: "Aturan pola adalah ditambah 4. Urutan suku ke-1 sampai ke-8: 5, 9, 13, 17, 21, 25 (ke-6), 29 (ke-7), 33 (ke-8)." },
+{ n: 4, type: "mc", text: "Perhatikan susunan nokta (lingkaran) pada pola gambar berikut ini!\nBanyak lingkaran pada Pola 4 adalah ....", img: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 155"><rect x="1" y="1" width="758" height="153" rx="10" fill="#f6f6f6"/><g fill="#7c4de0"><circle cx="158" cy="85" r="13"/><circle cx="190" cy="85" r="13"/><circle cx="300" cy="68" r="13"/><circle cx="332" cy="68" r="13"/><circle cx="300" cy="102" r="13"/><circle cx="332" cy="102" r="13"/><circle cx="450" cy="51" r="13"/><circle cx="482" cy="51" r="13"/><circle cx="450" cy="85" r="13"/><circle cx="482" cy="85" r="13"/><circle cx="450" cy="119" r="13"/><circle cx="482" cy="119" r="13"/></g><rect x="560" y="45" width="120" height="80" rx="10" fill="#e9e2f8" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="6 4"/><text x="620" y="95" font-family="sans-serif" font-size="26" fill="#6d28d9" text-anchor="middle">?</text><g font-family="sans-serif" font-size="15" fill="#333333" text-anchor="middle"><text x="174" y="143">Pola 1</text><text x="316" y="143">Pola 2</text><text x="466" y="143">Pola 3</text><text x="620" y="143">Pola 4</text></g></svg>', options: ["A. 7 lingkaran", "B. 8 lingkaran", "C. 9 lingkaran", "D. 10 lingkaran"], answer: "B", bahas: "Banyak lingkaran Pola 1 = 2, Pola 2 = 4, Pola 3 = 6, yaitu bertambah 2 lingkaran di setiap pola. Maka Pola 4 = 6 + 2 = 8 lingkaran." },
+{ n: 5, type: "mc", text: "Perhatikan susunan persegi satuan pada gambar di bawah ini!\nBanyak persegi satuan pada Pola 4 adalah ....", img: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 170"><rect x="1" y="1" width="758" height="168" rx="10" fill="#f6f6f6"/><g fill="#5bc0b6" stroke="#22766f" stroke-width="1.5"><rect x="150" y="90" width="28" height="28"/><rect x="294" y="104" width="28" height="28"/><rect x="322" y="104" width="28" height="28"/><rect x="308" y="76" width="28" height="28"/><rect x="444" y="104" width="28" height="28"/><rect x="472" y="104" width="28" height="28"/><rect x="500" y="104" width="28" height="28"/><rect x="458" y="76" width="28" height="28"/><rect x="486" y="76" width="28" height="28"/><rect x="472" y="48" width="28" height="28"/></g><rect x="560" y="40" width="120" height="92" rx="10" fill="#dcf7f3" stroke="#14b8a6" stroke-width="2" stroke-dasharray="6 4"/><text x="620" y="96" font-family="sans-serif" font-size="26" fill="#0f766e" text-anchor="middle">?</text><g font-family="sans-serif" font-size="15" fill="#333333" text-anchor="middle"><text x="164" y="158">Pola 1</text><text x="322" y="158">Pola 2</text><text x="486" y="158">Pola 3</text><text x="620" y="158">Pola 4</text></g></svg>', options: ["A. 9 persegi", "B. 10 persegi", "C. 12 persegi", "D. 15 persegi"], answer: "B", bahas: "Pola 1 = 1, Pola 2 = 1 + 2 = 3, Pola 3 = 3 + 3 = 6 persegi. Penambahannya mengikuti urutan bilangan asli (+2, +3, +4), sehingga Pola 4 = 6 + 4 = 10 persegi." },
+{ n: 6, type: "mc", text: "Amati rangkaian bangun datar yang berulang secara teratur berikut ini!\nBangun datar yang tepat untuk menempati urutan ke-11 adalah ....", img: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 135"><rect x="1" y="1" width="758" height="133" rx="10" fill="#f6f6f6"/><polygon points="90,58 72,92 108,92" fill="#e8890c"/><rect x="145" y="58" width="34" height="34" fill="#3b82f6"/><circle cx="234" cy="75" r="17" fill="#10b981"/><polygon points="306,58 288,92 324,92" fill="#e8890c"/><rect x="361" y="58" width="34" height="34" fill="#3b82f6"/><circle cx="450" cy="75" r="17" fill="#10b981"/><polygon points="522,58 504,92 540,92" fill="#e8890c"/><rect x="577" y="58" width="34" height="34" fill="#3b82f6"/><rect x="649" y="56" width="34" height="38" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="5 3"/><text x="666" y="83" font-family="sans-serif" font-size="18" fill="#555555" text-anchor="middle">?</text><g font-family="sans-serif" font-size="13" fill="#333333" text-anchor="middle"><text x="90" y="118">1</text><text x="162" y="118">2</text><text x="234" y="118">3</text><text x="306" y="118">4</text><text x="378" y="118">5</text><text x="450" y="118">6</text><text x="522" y="118">7</text><text x="594" y="118">8</text><text x="666" y="118">9</text></g></svg>', options: ["A. Segitiga", "B. Persegi", "C. Lingkaran", "D. Belah ketupat"], answer: "B", bahas: "Pola berulang setiap 3 bangun: (1) Segitiga, (2) Persegi, (3) Lingkaran. Melanjutkan urutan: ke-9 Lingkaran, ke-10 Segitiga, dan ke-11 adalah Persegi." },
+{ n: 7, type: "mc", text: "Perhatikan pola susunan batang korek api berikut ini!\nBanyak batang korek api yang diperlukan untuk membuat Gambar 5 adalah ....", img: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 150"><rect x="1" y="1" width="758" height="148" rx="10" fill="#f6f6f6"/><g stroke="#c65d21" stroke-width="5" stroke-linecap="round"><line x1="80" y1="45" x2="125" y2="45"/><line x1="125" y1="45" x2="125" y2="90"/><line x1="125" y1="90" x2="80" y2="90"/><line x1="80" y1="90" x2="80" y2="45"/><line x1="300" y1="45" x2="390" y2="45"/><line x1="300" y1="90" x2="390" y2="90"/><line x1="300" y1="45" x2="300" y2="90"/><line x1="345" y1="45" x2="345" y2="90"/><line x1="390" y1="45" x2="390" y2="90"/><line x1="520" y1="45" x2="655" y2="45"/><line x1="520" y1="90" x2="655" y2="90"/><line x1="520" y1="45" x2="520" y2="90"/><line x1="565" y1="45" x2="565" y2="90"/><line x1="610" y1="45" x2="610" y2="90"/><line x1="655" y1="45" x2="655" y2="90"/></g><g fill="#e02020"><circle cx="80" cy="45" r="4"/><circle cx="125" cy="45" r="4"/><circle cx="80" cy="90" r="4"/><circle cx="125" cy="90" r="4"/><circle cx="300" cy="45" r="4"/><circle cx="345" cy="45" r="4"/><circle cx="390" cy="45" r="4"/><circle cx="300" cy="90" r="4"/><circle cx="345" cy="90" r="4"/><circle cx="390" cy="90" r="4"/><circle cx="520" cy="45" r="4"/><circle cx="565" cy="45" r="4"/><circle cx="610" cy="45" r="4"/><circle cx="655" cy="45" r="4"/><circle cx="520" cy="90" r="4"/><circle cx="565" cy="90" r="4"/><circle cx="610" cy="90" r="4"/><circle cx="655" cy="90" r="4"/></g><g font-family="sans-serif" font-size="14" fill="#333333" text-anchor="middle"><text x="102" y="125">Gambar 1 (4 batang)</text><text x="345" y="125">Gambar 2 (7 batang)</text><text x="587" y="125">Gambar 3 (10 batang)</text></g></svg>', options: ["A. 13 batang", "B. 15 batang", "C. 16 batang", "D. 19 batang"], answer: "C", bahas: "Banyak batang korek api: Gambar 1 = 4, Gambar 2 = 7, Gambar 3 = 10, selalu bertambah 3 batang. Maka Gambar 4 = 13 batang, dan Gambar 5 = 13 + 3 = 16 batang." },
+{ n: 8, type: "mc", text: "Perhatikan pola kumpulan bintang pada gambar berikut!\nBanyak bintang pada Kelompok 4 adalah ....", img: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 155"><rect x="1" y="1" width="758" height="153" rx="10" fill="#f6f6f6"/><g fill="#f0a80a" font-family="sans-serif" font-size="24" text-anchor="middle"><text x="134" y="63">★</text><text x="170" y="63">★</text><text x="206" y="63">★</text><text x="134" y="91">★</text><text x="170" y="91">★</text><text x="206" y="91">★</text><text x="134" y="119">★</text><text x="170" y="119">★</text><text x="206" y="119">★</text><text x="284" y="63">★</text><text x="320" y="63">★</text><text x="356" y="63">★</text><text x="302" y="91">★</text><text x="338" y="91">★</text><text x="302" y="119">★</text><text x="338" y="119">★</text><text x="434" y="63">★</text><text x="470" y="63">★</text><text x="506" y="63">★</text><text x="452" y="91">★</text><text x="488" y="91">★</text></g><rect x="560" y="40" width="120" height="88" rx="10" fill="#fdf6d8" stroke="#eab308" stroke-width="2" stroke-dasharray="6 4"/><text x="620" y="94" font-family="sans-serif" font-size="26" fill="#a16207" text-anchor="middle">?</text><g font-family="sans-serif" font-size="15" fill="#333333" text-anchor="middle"><text x="170" y="145">Kelompok 1</text><text x="320" y="145">Kelompok 2</text><text x="470" y="145">Kelompok 3</text><text x="620" y="145">Kelompok 4</text></g></svg>', options: ["A. 4 bintang", "B. 3 bintang", "C. 2 bintang", "D. 1 bintang"], answer: "B", bahas: "Banyak bintang berkurang 2 setiap kelompok: Kelompok 1 = 9, Kelompok 2 = 7, Kelompok 3 = 5. Maka Kelompok 4 = 5 - 2 = 3 bintang." },
+{ n: 9, type: "mc", text: "Di sebuah aula sekolah, kursi penonton ditata membentuk pola bilangan tertentu. Pada baris pertama terdapat 12 kursi, baris kedua 16 kursi, baris ketiga 20 kursi, dan seterusnya selalu bertambah tetap. Banyak kursi pada baris ke-6 adalah ....", img: null, options: ["A. 28 kursi", "B. 32 kursi", "C. 36 kursi", "D. 40 kursi"], answer: "B", bahas: "Setiap baris bertambah 4 kursi: baris ke-1 = 12, ke-2 = 16, ke-3 = 20, ke-4 = 24, ke-5 = 28, dan baris ke-6 = 32 kursi." },
+{ n: 10, type: "mc", text: "Nadia menabung uang sisa jajannya setiap pekan dengan pola tetap. Pada pekan ke-1 ia menabung Rp5.000, pekan ke-2 menabung Rp7.500, pekan ke-3 menabung Rp10.000, dan pekan ke-4 menabung Rp12.500. Besar uang yang ditabung Nadia khusus pada pekan ke-6 adalah ....", img: null, options: ["A. Rp15.000", "B. Rp17.500", "C. Rp20.000", "D. Rp22.500"], answer: "B", bahas: "Tabungan Nadia bertambah Rp2.500 setiap pekan: pekan ke-4 = Rp12.500, pekan ke-5 = Rp15.000, dan pekan ke-6 = Rp17.500." }
+] },
+
+{ name: "Pecahan", icon: "🍕", questions: [
+{ n: 1, type: "mc", text: "Perhatikan gambar bangun persegi panjang yang dibagi menjadi beberapa bagian sama besar berikut ini! Nilai pecahan yang ditunjukkan oleh bagian yang diarsir adalah ....", img: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 150"><rect x="1" y="1" width="378" height="148" rx="10" fill="#f6f6f6"/><g stroke="#4b5563" stroke-width="2"><rect x="50" y="30" width="70" height="45" fill="#a5d6a7"/><rect x="120" y="30" width="70" height="45" fill="#a5d6a7"/><rect x="190" y="30" width="70" height="45" fill="#ffffff"/><rect x="260" y="30" width="70" height="45" fill="#ffffff"/><rect x="50" y="75" width="70" height="45" fill="#a5d6a7"/><rect x="120" y="75" width="70" height="45" fill="#ffffff"/><rect x="190" y="75" width="70" height="45" fill="#ffffff"/><rect x="260" y="75" width="70" height="45" fill="#ffffff"/></g></svg>', options: ["A. 3/5", "B. 3/8", "C. 5/8", "D. 8/3"], answer: "B", bahas: "Persegi panjang dibagi menjadi 8 bagian sama besar (penyebut = 8), dan terdapat 3 bagian yang diarsir (pembilang = 3). Jadi bentuk pecahannya adalah 3/8." },
+{ n: 2, type: "mc", text: "Sebuah lingkaran dibagi menjadi 6 juring sama besar, kemudian 4 bagian di antaranya diberi warna biru. Bentuk pecahan yang menyatakan bagian berwarna biru adalah ....", img: null, options: ["A. 2/6", "B. 4/2", "C. 4/6", "D. 6/4"], answer: "C", bahas: "Banyak bagian berwarna biru adalah 4 (pembilang) dari keseluruhan 6 juring sama besar (penyebut), sehingga pecahannya adalah 4/6." },
+{ n: 3, type: "mc", text: "Pecahan di bawah ini yang senilai dengan 2/3 adalah ....", img: null, options: ["A. 4/9", "B. 6/9", "C. 6/8", "D. 8/9"], answer: "B", bahas: "Kalikan pembilang dan penyebut pecahan 2/3 dengan bilangan yang sama, yaitu 3: 2/3 × 3/3 = 6/9. Jadi pecahan yang senilai adalah 6/9." },
+{ n: 4, type: "mc", text: "Diketahui persamaan pecahan senilai 15/20 = .../4. Bilangan yang tepat untuk mengisi titik-titik pada pembilang tersebut adalah ....", img: null, options: ["A. 2", "B. 3", "C. 4", "D. 5"], answer: "B", bahas: "Penyebut 20 menjadi 4 karena dibagi 5 (20 ÷ 5 = 4). Maka pembilang juga dibagi 5: 15 ÷ 5 = 3. Jadi 15/20 = 3/4." },
+{ n: 5, type: "mc", text: "Tanda perbandingan yang tepat untuk mengisi titik-titik pada 4/7 ... 6/7 adalah ....", img: null, options: ["A. <", "B. >", "C. =", "D. ≥"], answer: "A", bahas: "Karena penyebut kedua pecahan sudah sama (7), cukup bandingkan pembilangnya: 4 lebih kecil dari 6, sehingga 4/7 < 6/7." },
+{ n: 6, type: "mc", text: "Perhatikan perbandingan dua pecahan berikut: 3/4 ... 2/3. Tanda perbandingan yang tepat untuk kedua pecahan tersebut adalah ....", img: null, options: ["A. <", "B. >", "C. =", "D. ≤"], answer: "B", bahas: "Samakan penyebut menjadi 12: 3/4 = 9/12 dan 2/3 = 8/12. Karena 9 lebih besar dari 8, tandanya adalah >." },
+{ n: 7, type: "mc", text: "Urutan pecahan 5/8, 2/8, 7/8, 4/8 dari yang nilainya paling kecil ke paling besar adalah ....", img: null, options: ["A. 2/8, 4/8, 5/8, 7/8", "B. 7/8, 5/8, 4/8, 2/8", "C. 2/8, 5/8, 4/8, 7/8", "D. 4/8, 2/8, 5/8, 7/8"], answer: "A", bahas: "Semua pecahan berpenyebut 8, sehingga urutan dari yang terkecil ke terbesar mengikuti urutan pembilang: 2 < 4 < 5 < 7." },
+{ n: 8, type: "mc", text: "Urutan pecahan 1/2, 3/4, 3/8 dari yang nilainya paling besar ke paling kecil adalah ....", img: null, options: ["A. 3/8, 1/2, 3/4", "B. 3/4, 1/2, 3/8", "C. 1/2, 3/4, 3/8", "D. 3/4, 3/8, 1/2"], answer: "B", bahas: "Samakan penyebut menjadi 8: 1/2 = 4/8, 3/4 = 6/8, dan 3/8. Urutan dari terbesar ke terkecil adalah 6/8 (3/4), 4/8 (1/2), lalu 3/8." },
+{ n: 9, type: "mc", text: "Ibu memotong sebuah kue bolu menjadi 10 potong sama besar. Ayah memakan 3 potong kue dan adik memakan 2 potong kue. Bentuk pecahan yang menyatakan banyak kue yang masih tersisa adalah ....", img: null, options: ["A. 2/10", "B. 3/10", "C. 5/10", "D. 7/10"], answer: "C", bahas: "Kue yang dimakan = 3 + 2 = 5 potong. Sisa kue = 10 - 5 = 5 potong dari keseluruhan 10 potong, yaitu 5/10." },
+{ n: 10, type: "mc", text: "Dalam kegiatan lomba memasak, Dika menggunakan 2/5 kg tepung terigu, Sari menggunakan 1/2 kg tepung terigu, dan Bima menggunakan 3/10 kg tepung terigu. Urutan nama peserta yang menggunakan tepung terigu dari yang paling sedikit ke paling banyak adalah ....", img: null, options: ["A. Bima, Dika, Sari", "B. Dika, Bima, Sari", "C. Sari, Dika, Bima", "D. Bima, Sari, Dika"], answer: "A", bahas: "Samakan penyebut menjadi 10: Dika 2/5 = 4/10, Sari 1/2 = 5/10, dan Bima 3/10. Urutan dari yang paling sedikit adalah Bima (3/10), Dika (4/10), lalu Sari (5/10)." }
+] },
+
+{ name: "Bilangan rasional", icon: "💯", questions: [
+{ n: 1, type: "mc", text: "Bentuk bilangan desimal dari pecahan 3/4 adalah ....", img: null, options: ["A. 0,25", "B. 0,34", "C. 0,75", "D. 0,85"], answer: "C", bahas: "Ubah penyebut menjadi 100 dengan mengalikan pembilang dan penyebut dengan 25: 3/4 × 25/25 = 75/100 = 0,75." },
+{ n: 2, type: "mc", text: "Bentuk pecahan biasa yang paling sederhana dari bilangan desimal 0,35 adalah ....", img: null, options: ["A. 3/5", "B. 7/20", "C. 7/25", "D. 35/10"], answer: "B", bahas: "Dua angka di belakang koma berarti perseratus: 0,35 = 35/100. Sederhanakan dengan membagi pembilang dan penyebut dengan 5: (35 ÷ 5)/(100 ÷ 5) = 7/20." },
+{ n: 3, type: "mc", text: "Bentuk persen dari pecahan 4/5 adalah ....", img: null, options: ["A. 40%", "B. 45%", "C. 75%", "D. 80%"], answer: "D", bahas: "Kalikan pecahan dengan 100%: 4/5 × 100% = 400/5 % = 80%." },
+{ n: 4, type: "mc", text: "Bentuk pecahan biasa paling sederhana dari 65% adalah ....", img: null, options: ["A. 6/5", "B. 13/20", "C. 13/25", "D. 15/20"], answer: "B", bahas: "65% = 65/100. Bagi pembilang dan penyebut dengan FPB-nya, yaitu 5: (65 ÷ 5)/(100 ÷ 5) = 13/20." },
+{ n: 5, type: "mc", text: "Bentuk persen dari bilangan desimal 0,48 adalah ....", img: null, options: ["A. 4,8%", "B. 40,8%", "C. 48%", "D. 480%"], answer: "C", bahas: "Kalikan desimal dengan 100% (geser koma ke kanan 2 langkah): 0,48 × 100% = 48% (atau 0,48 = 48/100 = 48%)." },
+{ n: 6, type: "mc", text: "Bentuk bilangan desimal dari 8% adalah ....", img: null, options: ["A. 0,8", "B. 0,08", "C. 0,008", "D. 8,0"], answer: "B", bahas: "8% artinya 8/100. Karena dibagi 100, terdapat dua angka di belakang koma sehingga menjadi 0,08." },
+{ n: 7, type: "mc", text: "Bentuk desimal dan persen yang senilai dengan pecahan 7/20 secara berturut-turut adalah ....", img: null, options: ["A. 0,35 dan 35%", "B. 0,70 dan 70%", "C. 0,07 dan 7%", "D. 0,35 dan 3,5%"], answer: "A", bahas: "Ubah penyebut menjadi 100: 7/20 × 5/5 = 35/100. Bentuk desimalnya adalah 0,35 dan bentuk persennya adalah 35%." },
+{ n: 8, type: "mc", text: "Bentuk pecahan biasa yang paling sederhana dari bilangan desimal 1,25 adalah ....", img: null, options: ["A. 5/4", "B. 4/5", "C. 12/5", "D. 25/20"], answer: "A", bahas: "1,25 = 125/100. Bagi pembilang dan penyebut dengan 25: (125 ÷ 25)/(100 ÷ 25) = 5/4." },
+{ n: 9, type: "mc", text: "Dari 25 siswa di kelas IV, sebanyak 18 siswa mengikuti kegiatan ekstrakurikuler pramuka. Persentase siswa yang mengikuti ekstrakurikuler pramuka di kelas tersebut adalah ....", img: null, options: ["A. 18%", "B. 68%", "C. 72%", "D. 82%"], answer: "C", bahas: "Pecahan siswa yang ikut pramuka adalah 18/25. Ubah ke persen dengan mengalikan 4/4: 18/25 × 4/4 = 72/100 = 72%." },
+{ n: 10, type: "mc", text: "Sebuah toko sepatu memberikan potongan harga (diskon) sebesar 30% untuk semua jenis sepatu anak. Jika dinyatakan dalam bentuk bilangan desimal dan pecahan paling sederhana, besar potongan harga tersebut berturut-turut adalah ....", img: null, options: ["A. 0,03 dan 3/100", "B. 0,3 dan 3/100", "C. 0,3 dan 3/10", "D. 3,0 dan 30/10"], answer: "C", bahas: "30% = 30/100 = 3/10. Bentuk desimal dari 3/10 adalah 0,3 dan pecahan paling sederhananya adalah 3/10." }
+] }
+
+]};
+
+/* ================= state & util ================= */
+const SEC = SOAL.sections;
+const APP = { name:'', perQ:[], cur:null, data:[] };
+const $ = s => document.querySelector(s);
+const fmtT = s => {
+  s = Math.max(0, Math.round(s));
+  const j = Math.floor(s/3600), m = Math.floor((s%3600)/60), d = s%60;
+  return (j ? j + ':' + String(m).padStart(2,'0') : String(m)) + ':' + String(d).padStart(2,'0');
+};
+const norm = v => String(v).trim().toLowerCase().replace(/\s+/g,'').replace(/,/g,'.');
+let toastTimer = null;
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove('show'), 2400);
+}
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  $('#page-' + id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+/* ================= cover ================= */
+(function initCover(){
+  document.title = SOAL.meta.title;
+  $('#cover-title').textContent = SOAL.meta.title;
+  $('#cover-sub').textContent = SOAL.meta.subtitle;
+  const tot = SEC.reduce((a,s)=>a+s.questions.length,0);
+  $('#cover-info').textContent = `📚 ${SEC.length} bagian • ${tot} soal • timer per soal diatur oleh tutor`;
+  $('#btn-mulai').addEventListener('click', () => {
+    const v = $('#nama').value.trim();
+    if(!v){ toast('Tulis dulu namamu ya 😊'); $('#nama').focus(); return; }
+    APP.name = v;
+    buildSettings();
+    showPage('settings');
+  });
+  $('#nama').addEventListener('keydown', e => { if(e.key==='Enter') $('#btn-mulai').click(); });
+})();
+
+/* ================= settings ================= */
+function buildSettings(){
+  const preset = $('#preset-row');
+  preset.innerHTML = '';
+  [30,60,120,180,300,600].forEach(sec => {
+    const b = document.createElement('button');
+    b.className = 'btn small';
+    b.textContent = fmtT(sec) + ' / soal';
+    b.addEventListener('click', () => {
+      SEC.forEach((s,i) => $('#perq-'+i).value = sec);
+      toast('Semua bagian diatur ' + fmtT(sec) + ' per soal');
+    });
+    preset.appendChild(b);
+  });
+
+  const wrap = $('#set-rows'); wrap.innerHTML = '';
+  SEC.forEach((s,i) => {
+    const row = document.createElement('div');
+    row.className = 'set-row';
+    const tot = s.questions.length;
+    row.innerHTML = `<div class="nm">${s.icon} ${s.name}<small>${tot} soal</small></div>`;
+    const inp = document.createElement('input');
+    inp.type = 'number'; inp.id = 'perq-'+i; inp.min = 10; inp.max = 3600; inp.step = 5;
+    inp.value = APP.perQ[i] || 120;
+    row.appendChild(inp);
+    wrap.appendChild(row);
+  });
+}
+$('#btn-set-kembali').addEventListener('click', () => showPage('cover'));
+$('#btn-simpan').addEventListener('click', () => {
+  const adaProgres = APP.data.some(d => d);
+  if(adaProgres && !confirm('Mengubah pengaturan waktu akan MENGHAPUS semua progres jawaban. Lanjutkan?')) return;
+  APP.perQ = SEC.map((s,i) => {
+    let v = parseInt($('#perq-'+i).value, 10);
+    if(isNaN(v) || v < 10) v = 10;
+    if(v > 3600) v = 3600;
+    return v;
+  });
+  APP.data = SEC.map(()=>null);
+  buildMenu();
+  showPage('menu');
+});
+
+/* ================= menu ================= */
+function statusOf(si){
+  const d = APP.data[si];
+  if(!d) return {cls:'blink', txt:'Belum dikerjakan'};
+  const t = SEC[si].questions.length;
+  const done = d.filter(a=>a.checked||a.timeout).length;
+  if(done === 0) return {cls:'blink', txt:'Belum dikerjakan'};
+  if(done >= t) return {cls:'selesai', txt:'Selesai ✓'};
+  return {cls:'progres', txt:`Progres ${done}/${t}`};
+}
+function buildMenu(){
+  $('#halo').textContent = `Halo, ${APP.name}! 👋`;
+  const grid = $('#menu-grid'); grid.innerHTML = '';
+  SEC.forEach((s,i) => {
+    const st = statusOf(i);
+    const card = document.createElement('button');
+    card.className = 'sec-card';
+    card.innerHTML = `
+      <div class="top"><span class="ico">${s.icon}</span><span class="nm">${s.name}</span></div>
+      <div class="meta"><span>📋 ${s.questions.length} soal</span><span>⏱ ${fmtT(APP.perQ[i]||120)}/soal</span></div>
+      <span class="chip ${st.cls}">${st.txt}</span>`;
+    card.addEventListener('click', () => startSection(i));
+    grid.appendChild(card);
+  });
+}
+$('#btn-ubah-waktu').addEventListener('click', () => { buildSettings(); showPage('settings'); });
+function keHasil(){
+  if(!APP.data.some(d=>d)){ toast('Belum ada soal yang dikerjakan'); return; }
+  buildResults(); showPage('results');
+}
+$('#btn-akhiri').addEventListener('click', keHasil);
+$('#btn-akhiri2').addEventListener('click', () => {
+  if(confirm('Akhiri latihan sekarang dan lihat hasil?')) keHasil();
+});
+$('#btn-menu').addEventListener('click', () => { buildMenu(); showPage('menu'); });
+
+/* ================= practice ================= */
+function startSection(si){
+  if(!APP.data[si]){
+    APP.data[si] = SEC[si].questions.map(() => ({
+      choice:null, choices:[], val:'', checked:false, correct:null, spent:0, remaining:APP.perQ[si], timeout:false
+    }));
+  }
+  const d = APP.data[si];
+  let qi = d.findIndex(a => !a.checked && !a.timeout);
+  if(qi < 0) qi = 0;
+  APP.cur = {si, qi};
+  renderQ();
+  showPage('practice');
+}
+function curQ(){ return SEC[APP.cur.si].questions[APP.cur.qi]; }
+function curA(){ return APP.data[APP.cur.si][APP.cur.qi]; }
+
+function renderQ(){
+  const si = APP.cur.si, qi = APP.cur.qi;
+  const s = SEC[si], q = curQ(), a = curA();
+  $('#pr-title').textContent = s.icon + ' ' + s.name;
+  $('#pr-progress').textContent = `Soal ${qi+1} dari ${s.questions.length}`;
+  $('#q-no').textContent = 'Soal ' + q.n;
+  $('#q-type').textContent = q.type === 'mc' ? '📝 Pilihan Ganda' : (q.type === 'mcx' ? '☑️ Pilihan Ganda Kompleks' : '✏️ Isian Singkat');
+
+  const st = $('#q-status');
+  st.style.display = 'none';
+  if(a.checked){ st.style.display=''; st.className='badge-status '+(a.correct?'benar':'salah'); st.textContent = a.correct?'✔ Benar':'✘ Belum tepat'; }
+  else if(a.timeout){ st.style.display=''; st.className='badge-status timeout'; st.textContent='⏰ Waktu habis'; }
+
+  $('#q-text').textContent = q.text;
+  const imgBox = $('#q-img');
+  if(q.img){ imgBox.style.display=''; imgBox.innerHTML = q.img; } else { imgBox.style.display='none'; imgBox.innerHTML=''; }
+
+  const kunciTeks = q.type === 'mc'
+    ? q.options.find(o => o.trim().startsWith(q.answer + '.')).trim()
+    : q.type === 'mcx'
+      ? q.answer.split(',').map(h => q.options.find(o => o.trim().startsWith(h + '.')).trim()).join('<br>')
+      : String(q.answer);
+
+  // opsi / isian
+  const opts = $('#q-opts'); opts.innerHTML = '';
+  const iwrap = $('#isian-wrap');
+  if(q.type === 'mc'){
+    iwrap.style.display = 'none';
+    q.options.forEach(o => {
+      const huruf = o.trim().charAt(0);
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.textContent = o.trim();
+      if(a.checked || a.timeout){
+        b.disabled = true;
+        if(huruf === q.answer) b.classList.add('benar');
+        else if(huruf === a.choice) b.classList.add('salah');
+        else b.classList.add('dim');
+      } else {
+        if(a.choice === huruf) b.classList.add('selected');
+        b.addEventListener('click', () => {
+          a.choice = huruf;
+          opts.querySelectorAll('.opt').forEach(x => x.classList.remove('selected'));
+          b.classList.add('selected');
+        });
+      }
+      opts.appendChild(b);
+    });
+  } else if(q.type === 'mcx'){
+    iwrap.style.display = 'none';
+    const kunciSet = q.answer.split(',');
+    q.options.forEach(o => {
+      const huruf = o.trim().charAt(0);
+      const b = document.createElement('button');
+      b.className = 'opt';
+      const ck = document.createElement('span');
+      ck.className = 'ck'; ck.textContent = '✓';
+      b.appendChild(ck);
+      b.appendChild(document.createTextNode(' ' + o.trim()));
+      const terpilih = (a.choices || []).includes(huruf);
+      if(terpilih) b.classList.add('selected');
+      if(a.checked || a.timeout){
+        b.disabled = true;
+        if(kunciSet.includes(huruf)) b.classList.add('benar');
+        else if(terpilih) b.classList.add('salah');
+        else b.classList.add('dim');
+      } else {
+        if(terpilih) b.classList.add('selected');
+        b.addEventListener('click', () => {
+          const i = a.choices.indexOf(huruf);
+          if(i >= 0) a.choices.splice(i, 1); else a.choices.push(huruf);
+          b.classList.toggle('selected', a.choices.includes(huruf));
+        });
+      }
+      opts.appendChild(b);
+    });
+  } else {
+    iwrap.style.display = '';
+    const inp = $('#q-input');
+    inp.disabled = a.checked || a.timeout;
+    inp.value = a.val;
+    if(a.checked){
+      inp.style.borderColor = a.correct ? 'var(--hijau)' : 'var(--merah)';
+    } else { inp.style.borderColor = 'var(--biru)'; }
+    inp.oninput = () => { a.val = inp.value; };
+    inp.onkeydown = e => { if(e.key==='Enter') $('#btn-cek').click(); };
+  }
+
+  // feedback
+  const fb = $('#feedback');
+  if(a.checked || a.timeout){
+    fb.className = 'show ' + (a.timeout ? 'timeout' : (a.correct ? 'benar' : 'salah'));
+    $('#verdict').textContent = a.timeout
+      ? '⏰ Waktu habis!'
+      : (a.correct ? '🎉 Benar! Hebat!' : '😔 Belum tepat. Semangat!');
+    $('#kunci').innerHTML = '🔑 Jawaban benar: <b>' + kunciTeks + '</b>';
+    $('#bahas').innerHTML = '<b>💡 Pembahasan:</b>\n' + q.bahas;
+  } else {
+    fb.className = ''; 
+  }
+
+  // tombol
+  $('#btn-prev').disabled = qi === 0;
+  const cek = $('#btn-cek');
+  if(a.checked){ cek.disabled = true; cek.textContent = '✓ Sudah diperiksa'; }
+  else if(a.timeout){ cek.disabled = true; cek.textContent = '⏰ Waktu habis'; }
+  else { cek.disabled = false; cek.textContent = '✔ Cek Jawaban'; }
+  $('#btn-next').textContent = qi === s.questions.length - 1 ? 'Selesai ✓' : 'Berikutnya ▶';
+
+  updateTimer();
+}
+function updateTimer(){
+  const a = curA();
+  const t = $('#timer');
+  t.textContent = fmtT(a.checked || a.timeout ? a.spent : a.remaining);
+  const berjalan = !a.checked && !a.timeout;
+  t.classList.toggle('low', berjalan && a.remaining <= 10);
+}
+$('#btn-prev').addEventListener('click', () => {
+  if(APP.cur.qi > 0){ APP.cur.qi--; renderQ(); }
+});
+$('#btn-next').addEventListener('click', () => {
+  const si = APP.cur.si, n = SEC[si].questions.length;
+  if(APP.cur.qi < n - 1){ APP.cur.qi++; renderQ(); }
+  else {
+    const st = statusOf(si);
+    toast(`${st.txt === 'Selesai ✓' ? 'Bagian ' + SEC[si].name + ' selesai! 🎉' : 'Masih ada soal yang belum diperiksa'} `);
+    buildMenu(); showPage('menu');
+  }
+});
+$('#btn-cek').addEventListener('click', () => {
+  const a = curA(), q = curQ();
+  if(a.checked || a.timeout) return;
+  if(q.type === 'mc'){
+    if(!a.choice){ toast('Pilih salah satu jawaban dulu 😊'); return; }
+  } else if(q.type === 'mcx'){
+    if(!(a.choices || []).length){ toast('Centang minimal satu jawaban dulu 😊'); return; }
+  } else {
+    if(!a.val.trim()){ toast('Tulis jawabanmu dulu 😊'); $('#q-input').focus(); return; }
+  }
+  const ok = q.type === 'mc'
+    ? a.choice === q.answer
+    : q.type === 'mcx'
+      ? a.choices.slice().sort().join(',') === q.answer.split(',').sort().join(',')
+      : norm(a.val) === norm(q.answer);
+  a.checked = true; a.correct = ok;
+  a.spent = APP.perQ[APP.cur.si] - a.remaining;
+  renderQ();
+  if(ok) toast('🎉 Jawaban benar!');
+});
+
+/* timer per soal — hanya berjalan saat soal sedang ditampilkan & belum diperiksa */
+setInterval(() => {
+  if(APP.cur && $('#page-practice').classList.contains('active')){
+    const a = curA();
+    if(!a.checked && !a.timeout){
+      a.remaining--;
+      if(a.remaining <= 0){
+        a.remaining = 0; a.timeout = true; a.spent = APP.perQ[APP.cur.si];
+        renderQ();
+      } else updateTimer();
+    }
+  }
+}, 1000);
+
+/* ================= hasil ================= */
+function buildResults(){
+  $('#res-name').textContent = 'Siswa: ' + APP.name + ' • ' + SOAL.meta.title;
+  const body = $('#res-body'); body.innerHTML = '';
+  let gB=0, gS=0, gT=0, gTot=0, gSoal=0;
+  SEC.forEach((s,si) => {
+    const d = APP.data[si];
+    const n = s.questions.length;
+    let benar=0, salah=0, tidak=n, waktu=0, attempted=0;
+    if(d){
+      tidak = 0;
+      d.forEach(a => {
+        if(a.checked){ a.correct ? benar++ : salah++; attempted++; waktu += a.spent; }
+        else if(a.timeout){ attempted++; waktu += a.spent; }
+        else tidak++;
+      });
+    }
+    const avg = attempted ? waktu/attempted : 0;
+    const skor = d ? Math.round(benar/n*100) + '%' : '—';
+    const tr = document.createElement('tr');
+    if(!d){
+      tr.innerHTML = `<td>${s.icon} ${s.name}</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>`;
+    } else {
+      tr.innerHTML = `<td>${s.icon} ${s.name}</td>
+        <td><span class="pill-b">${benar}</span></td>
+        <td><span class="pill-s">${salah}</span></td>
+        <td><span class="pill-t">${tidak}</span></td>
+        <td>${fmtT(waktu)}</td>
+        <td>${attempted ? fmtT(avg) : '—'}</td>
+        <td><b>${skor}</b></td>`;
+      gB+=benar; gS+=salah; gT+=tidak; gTot+=waktu; gSoal+=n;
+    }
+    body.appendChild(tr);
+  });
+  const tr = document.createElement('tr');
+  tr.className = 'total';
+  const attemptedAll = gB + gS;
+  tr.innerHTML = `<td>TOTAL KESELURUHAN</td>
+    <td><span class="pill-b">${gB}</span></td>
+    <td><span class="pill-s">${gS}</span></td>
+    <td><span class="pill-t">${gT}</span></td>
+    <td>${fmtT(gTot)}</td>
+    <td>${attemptedAll ? fmtT(gTot/attemptedAll) : '—'}</td>
+    <td><b>${gSoal ? Math.round(gB/gSoal*100)+'%' : '—'}</b></td>`;
+  body.appendChild(tr);
+}
+$('#btn-home').addEventListener('click', () => { buildMenu(); showPage('menu'); });
+$('#btn-ulang').addEventListener('click', () => {
+  if(confirm('Hapus semua hasil dan mulai latihan baru dari awal?')){
+    APP.data = SEC.map(()=>null);
+    buildMenu(); showPage('menu');
+    toast('Latihan baru siap dimulai 💪');
+  }
+});
+</script>
+</body>
+</html>
