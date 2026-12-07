@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petualangan Diamond — Cambridge Grade 8 Mathematics • Semester 1 Assessment</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%8E%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100vh;font-family:'Nunito','Segoe UI','Trebuchet MS',ui-rounded,system-ui,-apple-system,sans-serif;background:linear-gradient(165deg,#1e1b4b 0%,#4c1d95 55%,#7c3aed 100%);color:#1f2937;padding-bottom:44px}
+.bgdeco{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.bgdeco span{position:absolute;font-size:clamp(26px,6vw,52px);opacity:.13;animation:float 9s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-20px) rotate(8deg)}}
+.screen{display:none;position:relative;z-index:1;max-width:920px;margin:0 auto;padding:clamp(14px,3vw,28px)}
+.screen.active{display:block;animation:fadein .4s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card{background:#fff;border-radius:22px;box-shadow:0 12px 34px rgba(0,0,0,.28);padding:clamp(18px,4vw,34px)}
+/* ---------- COVER ---------- */
+.cover{text-align:center}
+.gem-big{font-size:clamp(56px,12vw,88px);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.title{font-size:clamp(1.7rem,6vw,2.6rem);color:#4c1d95;font-weight:900;margin-top:6px}
+.subtitle{font-size:clamp(1rem,3vw,1.2rem);color:#6d28d9;font-weight:800;margin-top:4px}
+.banner-mapel{margin-top:8px;color:#374151;font-weight:700;font-size:clamp(.9rem,2.6vw,1.05rem)}
+.examinfo{margin-top:4px;color:#6b7280;font-size:.85rem;font-weight:700}
+.infoc{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.ichip{background:#ede9fe;color:#5b21b6;border-radius:999px;padding:7px 14px;font-weight:900;font-size:.9rem}
+.nmlabel{display:block;margin:22px auto 8px;font-weight:800;color:#312e81;font-size:1.05rem}
+.namein{width:100%;max-width:420px;font-size:1.2rem;padding:14px 18px;border:3px solid #c4b5fd;border-radius:16px;text-align:center;outline:none;font-family:inherit;font-weight:700;color:#312e81;display:block;margin:0 auto}
+.namein:focus{border-color:#7c3aed;box-shadow:0 0 0 4px rgba(124,58,237,.15)}
+.timelabel{display:block;margin:18px auto 8px;font-weight:800;color:#312e81;font-size:1.05rem}
+.timeopts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.tchip{background:#ede9fe;color:#5b21b6;border:2px solid #c4b5fd;border-radius:999px;padding:8px 16px;font-weight:900;font-size:.95rem;cursor:pointer;font-family:inherit;transition:.15s}
+.tchip:hover{background:#ddd6fe}
+.tchip.sel{background:#7c3aed;color:#fff;border-color:#7c3aed}
+.timein{width:130px;font-size:1.05rem;padding:10px 12px;border:3px solid #c4b5fd;border-radius:14px;text-align:center;font-weight:800;color:#312e81;outline:none;font-family:inherit;margin-top:10px}
+.timein:focus{border-color:#7c3aed;box-shadow:0 0 0 4px rgba(124,58,237,.15)}
+.timehint{margin-top:6px;color:#9ca3af;font-size:.8rem;font-weight:700}
+.btn{border:none;border-radius:16px;font-family:inherit;font-weight:900;color:#fff;cursor:pointer;transition:.15s}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.start{display:block;width:100%;max-width:420px;margin:16px auto 0;padding:16px;font-size:clamp(1.05rem,3vw,1.25rem);background:linear-gradient(135deg,#7c3aed,#4f46e5)}
+.rules{text-align:left;background:#f5f3ff;border:2px dashed #a78bfa;border-radius:16px;padding:16px 18px;margin-top:22px}
+.rules h2{font-size:1.15rem;color:#5b21b6;margin-bottom:10px}
+.rules ol{margin-left:20px;display:grid;gap:8px;font-size:.97rem;line-height:1.55;color:#374151}
+.topics{margin-top:16px;font-size:.88rem;color:#6b7280;line-height:1.6}
+/* ---------- HUD ---------- */
+.hud{position:sticky;top:8px;z-index:20;background:rgba(23,20,60,.94);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:10px 12px;box-shadow:0 8px 20px rgba(0,0,0,.35);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.stat{background:rgba(255,255,255,.12);border-radius:12px;padding:8px 12px;color:#fff;font-weight:800;font-size:clamp(.95rem,2.6vw,1.1rem);white-space:nowrap}
+#timer-text{font-variant-numeric:tabular-nums}
+.stat.timer.warn{background:#b45309}
+.stat.timer.danger{background:#b91c1c;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.stat.diam.bump{animation:bump .5s}
+@keyframes bump{30%{transform:scale(1.3)}}
+.stat.who{max-width:190px;overflow:hidden;text-overflow:ellipsis;background:rgba(255,255,255,.18)}
+.mini-btn{border:none;border-radius:12px;padding:10px 13px;font-weight:900;font-size:.95rem;background:#f59e0b;color:#3b2603;cursor:pointer;font-family:inherit;transition:.15s;white-space:nowrap}
+.mini-btn:active{transform:scale(.94)}
+.mini-btn:disabled{opacity:.4;cursor:not-allowed}
+.mini-btn.sq{background:rgba(255,255,255,.15);color:#fff}
+.mini-btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.45);color:#e5e7eb;font-weight:700}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin:14px 2px 2px}
+.dot{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.22)}
+.dot.cur{background:#fbbf24;box-shadow:0 0 0 3px rgba(251,191,36,.35)}
+.dot.ok{background:#22c55e}
+.dot.no{background:#ef4444}
+.timeup-banner{background:#7f1d1d;color:#fecaca;border:1px solid #ef4444;border-radius:12px;padding:10px 14px;margin-top:12px;font-weight:700;font-size:.92rem;animation:fadein .3s}
+/* ---------- QUESTION ---------- */
+.qtext{font-size:clamp(1.05rem,3vw,1.28rem);line-height:1.6;font-weight:600;color:#111827}
+.qtext2{margin-top:14px}
+.qmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.chip{background:var(--c,#7c3aed);color:#fff;font-weight:800;font-size:.8rem;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.chip.muted{background:#e5e7eb;color:#4b5563}
+.qnum{margin-left:auto;font-weight:800;color:#6d28d9;font-size:.95rem;white-space:nowrap}
+.storybox{margin:14px 0;padding:14px 16px;border:2px solid #94a3b8;border-radius:10px;background:#f8fafc;color:#1e293b;line-height:1.7;font-weight:600;font-size:clamp(.95rem,2.6vw,1.05rem);text-align:left}
+.qimg{margin:14px 0;text-align:center}
+.qimg img{max-width:100%;height:auto;max-height:240px;border:2px solid #e9d5ff;border-radius:14px;background:#fff}
+/* ---------- EKSI & DIAGRAM (render matematika rapi) ---------- */
+.qimg svg{max-width:100%;height:auto;max-height:320px;display:block;margin:0 auto;border:2px solid #e9d5ff;border-radius:14px;background:#fff}
+.eq,.frac,.sqrt{font-family:Georgia,'Times New Roman',serif}
+sup{line-height:0;font-size:.72em}
+.frac{display:inline-block;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.2}
+.frac .num{display:block;border-bottom:1.6px solid currentColor;padding:0 6px 1px}
+.frac .den{display:block;padding:1px 6px 0}
+.sqrt{white-space:nowrap}
+.sqrt .rad{border-top:1.6px solid currentColor;padding:1px 3px 0 2px}
+.pattern{margin:14px 0;padding:14px;background:#fdf4ff;border:2px solid #f0abfc;border-radius:14px;font-size:clamp(1.3rem,5vw,1.8rem);letter-spacing:.16em;text-align:center;color:#6b21a8;font-weight:800;word-break:break-word}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:2.5px solid #ddd6fe;border-radius:14px;padding:13px 14px;font-size:clamp(1rem,2.8vw,1.12rem);font-weight:700;color:#312e81;cursor:pointer;transition:.15s;font-family:inherit}
+.opt:hover{border-color:#8b5cf6;background:#f5f3ff}
+.opt .badge{flex:0 0 auto;width:32px;height:32px;border-radius:10px;background:#ede9fe;color:#6d28d9;display:flex;align-items:center;justify-content:center;font-weight:900}
+.opt .oimg{width:56px;height:56px;object-fit:contain;border-radius:10px;border:1px solid #e5e7eb;background:#fff}
+.opt.selected{border-color:#7c3aed;background:#ede9fe}
+.opt.correct{border-color:#16a34a;background:#dcfce7}
+.opt.correct .badge{background:#16a34a;color:#fff}
+.opt.wrongpick{border-color:#dc2626;background:#fee2e2}
+.opt.dim{opacity:.55}
+.opt:disabled{cursor:default}
+.opt.big{justify-content:center;font-size:1.9rem}
+.opt.big .badge{display:none}
+.answer-wrap{margin-top:18px;display:flex;justify-content:center}
+.numin{width:min(300px,88%);font-size:1.4rem;font-weight:800;text-align:center;padding:12px;border:3px solid #c4b5fd;border-radius:16px;color:#312e81;outline:none;font-family:inherit}
+.numin:focus{border-color:#7c3aed;box-shadow:0 0 0 4px rgba(124,58,237,.15)}
+.numin.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+.numin.correct{border-color:#16a34a;background:#dcfce7}
+.numin.wrongpick{border-color:#dc2626;background:#fee2e2}
+.numin:disabled{cursor:default;opacity:.85}
+.cluebox{margin-top:12px;background:#fffbeb;border:2px dashed #f59e0b;border-radius:12px;padding:10px 14px;color:#92400e;font-weight:700;font-size:clamp(.88rem,2.4vw,.97rem);line-height:1.6;text-align:left}
+.bigtrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.bigc{min-width:86px;font-size:2rem;font-weight:900;padding:12px 18px;border:2.5px solid #ddd6fe;border-radius:16px;background:#fff;color:#312e81;cursor:pointer;font-family:inherit;transition:.15s}
+.bigc.txt{font-size:clamp(1rem,2.8vw,1.12rem);line-height:1.5;max-width:100%}
+.bigc.selected{border-color:#7c3aed;background:#ede9fe}
+.bigc.correct{border-color:#16a34a;background:#dcfce7}
+.bigc.wrongpick{border-color:#dc2626;background:#fee2e2}
+.hint{margin-top:14px;text-align:center;color:#6b7280;font-size:.9rem}
+.actrow{margin-top:18px}
+.btn.check{display:block;width:100%;padding:16px;font-size:clamp(1.05rem,3vw,1.22rem);background:linear-gradient(135deg,#2563eb,#7c3aed)}
+.btn.next{display:block;width:100%;padding:16px;font-size:clamp(1.05rem,3vw,1.22rem);background:linear-gradient(135deg,#059669,#16a34a)}
+.feedback{margin-top:16px;border-radius:14px;padding:14px 16px;font-weight:800;font-size:1.03rem;animation:fadein .3s}
+.feedback.good{background:#dcfce7;color:#14532d;border:2px solid #22c55e}
+.feedback.bad{background:#fee2e2;color:#7f1d1d;border:2px solid #ef4444}
+.feedback .oimg{width:44px;height:44px;object-fit:contain;border-radius:8px;border:1px solid #e5e7eb;background:#fff;vertical-align:middle}
+.pemb{margin-top:12px;background:#fffbeb;border:2px solid #fcd34d;border-radius:14px;padding:14px 16px;animation:fadein .3s}
+.pemb h3{color:#92400e;font-size:1rem;margin-bottom:6px}
+.pemb p{color:#452c0a;line-height:1.75;font-size:.97rem}
+.sparkle{position:fixed;font-size:26px;pointer-events:none;z-index:50;animation:rise 1.1s ease-out forwards}
+@keyframes rise{to{transform:translateY(-110px) scale(1.4) rotate(20deg);opacity:0}}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#f59e0b;color:#3b2603;font-weight:900;padding:10px 18px;border-radius:999px;z-index:70;box-shadow:0 8px 20px rgba(0,0,0,.3);animation:fadein .25s}
+/* ---------- RESULT ---------- */
+.res-head{text-align:center;margin-bottom:18px}
+.res-head .trophy{font-size:clamp(48px,10vw,72px)}
+.res-head h1{font-size:clamp(1.4rem,5vw,2rem);color:#4c1d95;font-weight:900;margin-top:6px}
+.res-head p{color:#6b7280;font-weight:700;margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.statcard{background:#f5f3ff;border:2px solid #ddd6fe;border-radius:14px;padding:12px;text-align:center}
+.statcard .num{font-size:clamp(1.25rem,4vw,1.6rem);font-weight:900;color:#4c1d95}
+.statcard .lbl{font-size:.8rem;color:#6b7280;font-weight:700;margin-top:2px}
+.diambox{background:linear-gradient(135deg,#312e81,#6d28d9);border-radius:18px;color:#fff;text-align:center;padding:20px;margin:16px 0;box-shadow:0 10px 24px rgba(76,29,149,.35)}
+.diambox .lbl{font-weight:800;color:#ddd6fe;font-size:.95rem}
+.diambox .big{font-size:clamp(2.2rem,7vw,3.2rem);font-weight:900;margin:4px 0}
+.diambox .mult{display:inline-block;background:#f59e0b;color:#3b2603;border-radius:999px;padding:6px 18px;font-weight:900;margin:6px 0}
+.diambox .sub{font-size:.95rem;color:#e9d5ff;margin-top:6px;line-height:1.6}
+.review{margin-top:18px}
+.review h2,.kesimpulan h2{font-size:1.2rem;color:#4c1d95;margin-bottom:10px}
+.dots.r .dot{background:#e5e7eb}
+.dots.r .dot.ok{background:#22c55e}
+.dots.r .dot.no{background:#ef4444}
+.wronglist{background:#fef2f2;border:2px solid #fecaca;border-radius:14px;padding:12px 14px;color:#7f1d1d;font-weight:600;margin-top:12px;line-height:1.6}
+.perfectmsg{background:#ecfdf5;border:2px solid #6ee7b7;color:#065f46;border-radius:14px;padding:12px 14px;font-weight:800;margin-top:12px}
+.kesimpulan{margin-top:24px}
+.kintro{color:#475569;font-size:.95rem;line-height:1.6;margin-bottom:4px}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}
+.kcard{background:#f8fafc;border:2px solid #e2e8f0;border-left:6px solid var(--c,#7c3aed);border-radius:14px;padding:14px}
+.kcard h3{font-size:1rem;color:#1e293b;margin-bottom:6px}
+.kcard p{font-size:.92rem;line-height:1.62;color:#475569}
+.kcard .soal{margin-top:8px;font-size:.8rem;font-weight:800;color:var(--c,#7c3aed)}
+.btn.again{display:block;width:100%;padding:16px;font-size:1.15rem;margin-top:22px;background:linear-gradient(135deg,#7c3aed,#4f46e5)}
+.note-footer{text-align:center;color:rgba(255,255,255,.8);font-size:.8rem;margin-top:18px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60;display:none}
+</style>
+</head>
+<body>
+<div class="bgdeco" aria-hidden="true">
+  <span style="left:4%;top:6%">💎</span>
+  <span style="left:88%;top:10%;animation-delay:.8s">✨</span>
+  <span style="left:12%;top:38%;animation-delay:1.6s">📐</span>
+  <span style="left:80%;top:44%;animation-delay:.4s">💎</span>
+  <span style="left:6%;top:72%;animation-delay:2s">✨</span>
+  <span style="left:90%;top:78%;animation-delay:1.2s">📈</span>
+</div>
+
+<!-- ================= SCREEN 1 : COVER ================= -->
+<div id="screen-cover" class="screen active">
+  <div class="card cover">
+    <div class="gem-big">💎</div>
+    <h1 class="title">Petualangan Diamond</h1>
+    <p class="subtitle">Media Latihan Soal Interaktif • Cambridge Lower Secondary</p>
+    <p class="banner-mapel">📐 Matematika • Grade 8 SMP • Cambridge Curriculum 📐</p>
+    <p class="examinfo">Semester 1 Assessment — Algebra, Graphs &amp; Proportion • 50 Multiple-Choice Questions</p>
+    <div class="infoc">
+      <span class="ichip">📊 50 Soal</span>
+      <span class="ichip">⏱️ Waktu Dapat Diatur</span>
+      <span class="ichip">💎 Diamond ×2 &amp; ×3</span>
+    </div>
+    <label class="nmlabel" for="inp-name">👋 Halo! Tulis namamu dulu ya:</label>
+    <input id="inp-name" class="namein" maxlength="30" placeholder="Contoh: Sinta" autocomplete="off">
+    <span class="timelabel" id="timelabel">⏱️ Pilih waktu pengerjaan:</span>
+    <div class="timeopts" id="timeopts" role="group" aria-labelledby="timelabel"></div>
+    <input id="inp-time" class="timein" type="number" min="10" max="180" inputmode="numeric" aria-label="Waktu pengerjaan dalam menit">
+    <div class="timehint">Atau ketik sendiri: 10–180 menit</div>
+    <button id="btn-start" class="btn start" disabled>🚀 Mulai Bermain</button>
+    <div class="rules">
+      <h2>📜 Aturan Bermain</h2>
+      <ol>
+        <li>Tulis namamu, atur waktu pengerjaan pada bagian ⏱️ (pilih 45, 60, 75, 90, 100, 120 menit atau ketik sendiri), lalu tekan <b>Mulai Bermain</b> — timer langsung berjalan mundur!</li>
+        <li>Ada <b>50 soal pilihan ganda</b> Cambridge Grade 8 (Semester 1) dalam 7 bagian: linear graphs &amp; simultaneous equations (soal 1–8), linear inequalities (soal 9–15), expansion &amp; factorisation (soal 16–23), special algebraic identities (soal 24–30), quadratic equations &amp; graphs (soal 31–37), algebraic fractions &amp; formulae (soal 38–44), dan direct &amp; inverse proportion (soal 45–50).</li>
+        <li>Soal, opsi jawaban, dan pembahasan memakai bahasa Inggris sesuai naskah asli Cambridge — semua diagram dan pecahan aljabar sudah digambar ulang agar rapi. 📐</li>
+        <li>Pilih satu jawaban A, B, C, atau D, lalu tekan tombol <b>✔️ Cek Jawaban</b> untuk melihat hasil dan 💡 <b>step-by-step solution</b>.</li>
+        <li>Setiap jawaban <b>benar</b> = kamu mendapat <b>1 💎 diamond</b>.</li>
+        <li>Selesaikan <b>seluruh 50 soal</b> sebelum waktu habis → diamond-mu dijadikan <b>2× lipat</b>! ✨</li>
+        <li>Benar <b>semua</b> sebelum waktu habis → diamond-mu dijadikan <b>3× lipat</b>! 🤩</li>
+        <li>Waktu hampir habis? Tekan tombol <b>+15 Detik</b> untuk menambah waktu 15 detik. ⏰</li>
+        <li>Kerjakan dengan jujur, teliti, dan semangat ya! 💪 Calculators are not required unless stated.</li>
+      </ol>
+    </div>
+    <p class="topics">gradient &amp; y-intercept • simultaneous equations • linear inequalities • expansion &amp; factorisation • algebraic identities • quadratic graphs • algebraic fractions • changing the subject of a formula • direct &amp; inverse proportion</p>
+  </div>
+  <p class="note-footer">Media Latihan Interaktif • Cambridge Grade 8 Mathematics Semester 1 • Bekerja offline, tanpa internet</p>
+</div>
+
+<!-- ================= SCREEN 2 : QUIZ ================= -->
+<div id="screen-quiz" class="screen">
+  <div class="hud" id="hud">
+    <div class="stat who" id="who">🧑‍🎓 …</div>
+    <div class="stat timer" id="stat-timer">⏱️ <span id="timer-text">90:00</span></div>
+    <button id="btn-plus" class="mini-btn">+15 Detik ⏱️</button>
+    <div class="stat diam" id="stat-diam">💎 <span id="diam-text">0</span></div>
+    <div class="stat" id="stat-prog">📊 1/50</div>
+    <button id="btn-sound" class="mini-btn sq" aria-label="Hidupkan atau matikan suara">🔊</button>
+    <button id="btn-end" class="mini-btn ghost">Akhiri</button>
+  </div>
+  <div id="quiz-alerts"></div>
+  <div class="dots" id="dots"></div>
+  <div class="card qcard" id="qcard"></div>
+</div>
+
+<!-- ================= SCREEN 3 : RESULT ================= -->
+<div id="screen-result" class="screen">
+  <div class="card res" id="res-card"></div>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+const CATS = {
+  lin:{l:"Linear Graphs & Simultaneous",c:"#2563eb"},
+  ineq:{l:"Linear Inequalities",c:"#0d9488"},
+  expand:{l:"Expansion & Factorisation",c:"#ea580c"},
+  ident:{l:"Special Identities",c:"#9333ea"},
+  quad:{l:"Quadratic Equations & Graphs",c:"#db2777"},
+  frac:{l:"Algebraic Fractions & Formulae",c:"#0f766e"},
+  prop:{l:"Direct & Inverse Proportion",c:"#7c3aed"}
+};
+
+/* ---------- helper markup matematika ---------- */
+const F = (n,d) => '<span class="frac"><span class="num">' + n + '</span><span class="den">' + d + '</span></span>';
+const R = x => '<span class="sqrt">√<span class="rad">' + x + '</span></span>';
+
+/* ---------- diagram SVG (digambar ulang agar rapi) ---------- */
+const SVG_Q3 = '<svg viewBox="0 0 250 250" role="img" aria-label="Cartesian grid: garis L1 dan L2 berpotongan di titik (2, 3)" font-family="Nunito, sans-serif" font-weight="700" font-size="12">' +
+  '<g stroke="#e2e8f0" stroke-width="1">' +
+  '<line x1="68" y1="42" x2="68" y2="212"/><line x1="102" y1="42" x2="102" y2="212"/><line x1="136" y1="42" x2="136" y2="212"/><line x1="170" y1="42" x2="170" y2="212"/><line x1="204" y1="42" x2="204" y2="212"/>' +
+  '<line x1="34" y1="178" x2="204" y2="178"/><line x1="34" y1="144" x2="204" y2="144"/><line x1="34" y1="110" x2="204" y2="110"/><line x1="34" y1="76" x2="204" y2="76"/><line x1="34" y1="42" x2="204" y2="42"/>' +
+  '</g>' +
+  '<line x1="34" y1="212" x2="222" y2="212" stroke="#475569" stroke-width="2"/><polygon points="222,207 232,212 222,217" fill="#475569"/>' +
+  '<line x1="34" y1="212" x2="34" y2="32" stroke="#475569" stroke-width="2"/><polygon points="29,32 34,22 39,32" fill="#475569"/>' +
+  '<text x="226" y="216" fill="#475569">x</text><text x="26" y="28" fill="#475569">y</text><text x="24" y="226" fill="#94a3b8">0</text>' +
+  '<text x="68" y="228" text-anchor="middle" fill="#64748b">1</text><text x="102" y="228" text-anchor="middle" fill="#64748b">2</text><text x="136" y="228" text-anchor="middle" fill="#64748b">3</text><text x="170" y="228" text-anchor="middle" fill="#64748b">4</text><text x="204" y="228" text-anchor="middle" fill="#64748b">5</text>' +
+  '<text x="26" y="182" text-anchor="end" fill="#64748b">1</text><text x="26" y="148" text-anchor="end" fill="#64748b">2</text><text x="26" y="114" text-anchor="end" fill="#64748b">3</text><text x="26" y="80" text-anchor="end" fill="#64748b">4</text><text x="26" y="46" text-anchor="end" fill="#64748b">5</text>' +
+  '<line x1="34" y1="42" x2="204" y2="212" stroke="#2563eb" stroke-width="2.5"/><text x="44" y="38" fill="#2563eb" font-weight="900">L₁</text>' +
+  '<line x1="34" y1="178" x2="170" y2="42" stroke="#db2777" stroke-width="2.5"/><text x="178" y="38" fill="#db2777" font-weight="900">L₂</text>' +
+  '<circle cx="102" cy="110" r="5.5" fill="#dc2626" stroke="#fff" stroke-width="1.5"/><text x="112" y="104" fill="#b91c1c" font-weight="900">(2, 3)</text>' +
+  '</svg>';
+
+const SVG_Q11 = '<svg viewBox="0 0 340 76" role="img" aria-label="Garis bilangan: lingkaran penuh di -2, lingkaran kosong di 3" font-family="Nunito, sans-serif" font-weight="700" font-size="12">' +
+  '<line x1="16" y1="40" x2="324" y2="40" stroke="#cbd5e1" stroke-width="2"/>' +
+  '<polygon points="324,35 334,40 324,45" fill="#cbd5e1"/><polygon points="16,35 6,40 16,45" fill="#cbd5e1"/>' +
+  '<line x1="78" y1="40" x2="268" y2="40" stroke="#7c3aed" stroke-width="5"/>' +
+  '<g stroke="#94a3b8" stroke-width="2">' +
+  '<line x1="40" y1="33" x2="40" y2="47"/><line x1="78" y1="33" x2="78" y2="47"/><line x1="116" y1="33" x2="116" y2="47"/><line x1="154" y1="33" x2="154" y2="47"/><line x1="192" y1="33" x2="192" y2="47"/><line x1="230" y1="33" x2="230" y2="47"/><line x1="268" y1="33" x2="268" y2="47"/><line x1="306" y1="33" x2="306" y2="47"/>' +
+  '</g>' +
+  '<circle cx="78" cy="40" r="7" fill="#7c3aed"/>' +
+  '<circle cx="268" cy="40" r="7" fill="#fff" stroke="#7c3aed" stroke-width="2.5"/>' +
+  '<text x="40" y="64" text-anchor="middle" fill="#64748b">−3</text><text x="78" y="64" text-anchor="middle" fill="#6d28d9" font-weight="900">−2</text><text x="116" y="64" text-anchor="middle" fill="#64748b">−1</text><text x="154" y="64" text-anchor="middle" fill="#64748b">0</text><text x="192" y="64" text-anchor="middle" fill="#64748b">1</text><text x="230" y="64" text-anchor="middle" fill="#64748b">2</text><text x="268" y="64" text-anchor="middle" fill="#6d28d9" font-weight="900">3</text><text x="306" y="64" text-anchor="middle" fill="#64748b">4</text>' +
+  '</svg>';
+
+const SVG_Q34 = (function(){
+  let pts = '';
+  for(let x = -1.45; x <= 3.452; x += 0.05){
+    const y = x*x - 2*x - 3;
+    pts += (110 + 30*x).toFixed(1) + ',' + (84 - 30*y).toFixed(1) + ' ';
+  }
+  return '<svg viewBox="0 0 262 232" role="img" aria-label="Parabola y = x kuadrat - 2x - 3 dengan titik balik (1, -4) dan simetri x = 1" font-family="Nunito, sans-serif" font-weight="700" font-size="12">' +
+  '<g stroke="#e2e8f0" stroke-width="1">' +
+  '<line x1="50" y1="24" x2="50" y2="204"/><line x1="80" y1="24" x2="80" y2="204"/><line x1="110" y1="24" x2="110" y2="204"/><line x1="140" y1="24" x2="140" y2="204"/><line x1="170" y1="24" x2="170" y2="204"/><line x1="200" y1="24" x2="200" y2="204"/><line x1="230" y1="24" x2="230" y2="204"/>' +
+  '<line x1="50" y1="24" x2="230" y2="24"/><line x1="50" y1="54" x2="230" y2="54"/><line x1="50" y1="84" x2="230" y2="84"/><line x1="50" y1="114" x2="230" y2="114"/><line x1="50" y1="144" x2="230" y2="144"/><line x1="50" y1="174" x2="230" y2="174"/><line x1="50" y1="204" x2="230" y2="204"/>' +
+  '</g>' +
+  '<line x1="30" y1="84" x2="248" y2="84" stroke="#475569" stroke-width="2"/><polygon points="248,79 258,84 248,89" fill="#475569"/>' +
+  '<line x1="110" y1="222" x2="110" y2="12" stroke="#475569" stroke-width="2"/><polygon points="105,12 110,2 115,12" fill="#475569"/>' +
+  '<text x="252" y="88" fill="#475569">x</text><text x="102" y="16" fill="#475569">y</text><text x="100" y="98" text-anchor="end" fill="#94a3b8">0</text>' +
+  '<text x="50" y="78" text-anchor="middle" fill="#64748b">−2</text><text x="80" y="78" text-anchor="middle" fill="#64748b">−1</text><text x="140" y="78" text-anchor="middle" fill="#64748b">1</text><text x="170" y="78" text-anchor="middle" fill="#64748b">2</text><text x="200" y="78" text-anchor="middle" fill="#64748b">3</text><text x="230" y="78" text-anchor="middle" fill="#64748b">4</text>' +
+  '<text x="104" y="28" text-anchor="end" fill="#64748b">2</text><text x="104" y="58" text-anchor="end" fill="#64748b">1</text><text x="104" y="118" text-anchor="end" fill="#64748b">−1</text><text x="104" y="148" text-anchor="end" fill="#64748b">−2</text><text x="104" y="178" text-anchor="end" fill="#64748b">−3</text><text x="104" y="208" text-anchor="end" fill="#64748b">−4</text>' +
+  '<line x1="140" y1="24" x2="140" y2="204" stroke="#9333ea" stroke-width="1.5" stroke-dasharray="5 4"/>' +
+  '<text x="146" y="36" fill="#9333ea" font-weight="900">x = 1</text>' +
+  '<polyline points="' + pts + '" fill="none" stroke="#db2777" stroke-width="2.5"/>' +
+  '<circle cx="80" cy="84" r="4" fill="#059669"/><circle cx="110" cy="174" r="4" fill="#059669"/><circle cx="200" cy="84" r="4" fill="#059669"/>' +
+  '<circle cx="140" cy="204" r="4.5" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>' +
+  '<text x="148" y="220" fill="#b91c1c" font-weight="900">(1, −4)</text>' +
+  '</svg>';
+})();
+
+const SVG_Q48 = (function(){
+  let pts = '';
+  for(let v = 30; v <= 100.1; v += 2){
+    const t = 240/v;
+    pts += (44 + 2.2*v).toFixed(1) + ',' + (192 - 22*t).toFixed(1) + ' ';
+  }
+  return '<svg viewBox="0 0 300 232" role="img" aria-label="Kurva proporsi terbalik antara waktu t dan kecepatan v, dengan titik (40, 6) dan (60, 4)" font-family="Nunito, sans-serif" font-weight="700" font-size="12">' +
+  '<g stroke="#e2e8f0" stroke-width="1">' +
+  '<line x1="88" y1="16" x2="88" y2="192"/><line x1="132" y1="16" x2="132" y2="192"/><line x1="176" y1="16" x2="176" y2="192"/><line x1="220" y1="16" x2="220" y2="192"/><line x1="264" y1="16" x2="264" y2="192"/>' +
+  '<line x1="28" y1="148" x2="280" y2="148"/><line x1="28" y1="104" x2="280" y2="104"/><line x1="28" y1="60" x2="280" y2="60"/><line x1="28" y1="16" x2="280" y2="16"/>' +
+  '</g>' +
+  '<line x1="28" y1="192" x2="286" y2="192" stroke="#475569" stroke-width="2"/><polygon points="286,187 296,192 286,197" fill="#475569"/>' +
+  '<line x1="28" y1="192" x2="28" y2="12" stroke="#475569" stroke-width="2"/><polygon points="23,12 28,2 33,12" fill="#475569"/>' +
+  '<text x="270" y="206" fill="#475569" font-weight="800">v</text><text x="20" y="16" fill="#475569" font-weight="800">t</text><text x="18" y="206" fill="#94a3b8">0</text>' +
+  '<text x="88" y="208" text-anchor="middle" fill="#64748b">20</text><text x="132" y="208" text-anchor="middle" fill="#64748b">40</text><text x="176" y="208" text-anchor="middle" fill="#64748b">60</text><text x="220" y="208" text-anchor="middle" fill="#64748b">80</text><text x="264" y="208" text-anchor="middle" fill="#64748b">100</text>' +
+  '<text x="22" y="152" text-anchor="end" fill="#64748b">2</text><text x="22" y="108" text-anchor="end" fill="#64748b">4</text><text x="22" y="64" text-anchor="end" fill="#64748b">6</text><text x="22" y="20" text-anchor="end" fill="#64748b">8</text>' +
+  '<polyline points="' + pts + '" fill="none" stroke="#2563eb" stroke-width="2.5"/>' +
+  '<circle cx="132" cy="60" r="5" fill="#dc2626" stroke="#fff" stroke-width="1.5"/><text x="140" y="56" fill="#b91c1c" font-weight="900">(40, 6)</text>' +
+  '<circle cx="176" cy="104" r="5" fill="#dc2626" stroke="#fff" stroke-width="1.5"/><text x="184" y="112" fill="#b91c1c" font-weight="900">(60, 4)</text>' +
+  '<text x="154" y="226" text-anchor="middle" fill="#334155" font-weight="800">Speed, v (km/h)</text>' +
+  '<text x="12" y="104" text-anchor="middle" fill="#334155" font-weight="800" transform="rotate(-90 12 104)">Time, t (hours)</text>' +
+  '</svg>';
+})();
+
+const QS = [
+{cat:"lin",type:"pg",q:"Find the gradient and y-intercept of the straight line whose equation is <span class='eq'>3x + 2y = 10</span>.",opts:["Gradient = 3, y-intercept = 10","Gradient = −3, y-intercept = 5","Gradient = " + F('−3','2') + ", y-intercept = 5","Gradient = " + F('3','2') + ", y-intercept = −5"],a:2,p:"Rearrange 3x + 2y = 10 into slope-intercept form y = mx + c: 2y = −3x + 10 ⇒ y = " + F('−3','2') + "x + 5. Thus, gradient m = " + F('−3','2') + " and y-intercept c = 5."},
+{cat:"lin",type:"pg",q:"A straight line passes through the points P(−2, 7) and Q(4, −5). What is the equation of the line PQ?",opts:["y = −2x + 3","y = 2x + 11","y = −2x − 1","y = " + F('−1','2') + "x + 6"],a:0,p:"Gradient m = " + F('−5 − 7','4 − (−2)') + " = " + F('−12','6') + " = −2. Substitute (4, −5) into y = −2x + c: −5 = −2(4) + c ⇒ c = 3. Hence y = −2x + 3."},
+{cat:"lin",type:"pg",svg:SVG_Q3,q:"The diagram shows two intersecting straight lines, L₁ and L₂, on a Cartesian grid. Based on the graph, what is the solution to the system of simultaneous equations represented by L₁ and L₂?",opts:["x = 3, y = 2","x = 2, y = 3","x = 0, y = 5","x = 5, y = 0"],a:1,p:"The solution of a system of simultaneous linear equations is the intersection point of their graphs. From the grid, L₁ and L₂ cross at (2, 3), so x = 2, y = 3."},
+{cat:"lin",type:"pg",q:"Solve the simultaneous linear equations: <span class='eq'>2x + 3y = 13</span> and <span class='eq'>4x − y = 5</span>.",opts:["x = 2, y = 3","x = 3, y = 2","x = 1, y = −1","x = 4, y = 11"],a:0,p:"From the second equation, y = 4x − 5. Substitute into the first: 2x + 3(4x − 5) = 13 ⇒ 14x − 15 = 13 ⇒ 14x = 28 ⇒ x = 2. Then y = 4(2) − 5 = 3."},
+{cat:"lin",type:"pg",q:"Solve the simultaneous equations: <span class='eq'>5x − 2y = 19</span> and <span class='eq'>3x + 4y = 1</span>.",opts:["x = 3, y = 2","x = −3, y = −2","x = 3, y = −2","x = 5, y = 3"],a:2,p:"Multiply 5x − 2y = 19 by 2 to get 10x − 4y = 38. Add to 3x + 4y = 1: 13x = 39 ⇒ x = 3. Substitute back: 3(3) + 4y = 1 ⇒ 4y = −8 ⇒ y = −2."},
+{cat:"lin",type:"pg",q:"Which of the following lines is parallel to the line <span class='eq'>4x − 2y = 7</span>?",opts:["y = −2x + 3","y = 2x − 5","y = " + F('1','2') + "x + 4","y = −" + F('1','2') + "x + 1"],a:1,p:"Rewrite 4x − 2y = 7: 2y = 4x − 7 ⇒ y = 2x − 3.5. Parallel lines share the same gradient m = 2, which matches y = 2x − 5."},
+{cat:"lin",type:"pg",q:"For what value of k does the system of equations <span class='eq'>3x − 4y = 12</span> and <span class='eq'>6x − ky = 18</span> have no solution (parallel lines)?",opts:["k = −8","k = 4","k = 8","k = 12"],a:2,p:"For no solution the lines must be parallel, so the ratios of the coefficients of x and y are equal: " + F('6','3') + " = " + F('k','4') + " ⇒ 2 = " + F('k','4') + " ⇒ k = 8."},
+{cat:"lin",type:"pg",q:"Find the coordinates of the point where the line <span class='eq'>y = 3x − 4</span> intersects the line <span class='eq'>2x + y = 11</span>.",opts:["(3, 5)","(5, 3)","(3, 13)","(2, 2)"],a:0,p:"Substitute y = 3x − 4 into 2x + y = 11: 2x + (3x − 4) = 11 ⇒ 5x = 15 ⇒ x = 3. Then y = 3(3) − 4 = 5, giving (3, 5)."},
+{cat:"ineq",type:"pg",q:"Solve the linear inequality: <span class='eq'>4x − 7 &gt; 2x + 5</span>.",opts:["x &gt; −1","x &lt; 6","x &gt; 6","x &gt; 1"],a:2,p:"Subtract 2x from both sides: 2x − 7 &gt; 5. Add 7: 2x &gt; 12 ⇒ x &gt; 6."},
+{cat:"ineq",type:"pg",q:"Solve the inequality: <span class='eq'>5 − 3x ≤ 17</span>.",opts:["x ≤ −4","x ≥ −4","x ≤ 4","x ≥ 4"],a:1,p:"Subtract 5: −3x ≤ 12. Divide by −3 and reverse the inequality sign: x ≥ −4."},
+{cat:"ineq",type:"pg",svg:SVG_Q11,q:"Write down the inequality represented by the number line below.",opts:["−2 &lt; x ≤ 3","−2 ≤ x &lt; 3","−2 ≤ x ≤ 3","−2 &lt; x &lt; 3"],a:1,p:"A filled circle at −2 means x ≥ −2, and an open circle at 3 means x &lt; 3. Combined: −2 ≤ x &lt; 3."},
+{cat:"ineq",type:"pg",q:"Find all integer values of x that satisfy the double inequality: <span class='eq'>−4 ≤ 2x &lt; 6</span>.",opts:["−2, −1, 0, 1, 2","−1, 0, 1, 2, 3","−2, −1, 0, 1, 2, 3","−4, −3, −2, −1, 0, 1, 2"],a:0,p:"Divide all parts of −4 ≤ 2x &lt; 6 by 2: −2 ≤ x &lt; 3. The integers in this range are −2, −1, 0, 1, 2."},
+{cat:"ineq",type:"pg",q:"Solve the inequality: " + F('2x − 1','3') + " ≥ " + F('x + 4','2') + ".",opts:["x ≥ 14","x ≤ 14","x ≥ 10","x ≥ 5"],a:0,p:"Multiply both sides by 6: 2(2x − 1) ≥ 3(x + 4) ⇒ 4x − 2 ≥ 3x + 12 ⇒ x ≥ 14."},
+{cat:"ineq",type:"pg",q:"What is the largest prime number x that satisfies the inequality <span class='eq'>3(x − 2) &lt; 25</span>?",opts:["11","10","7","5"],a:2,p:"Expand: 3x − 6 &lt; 25 ⇒ 3x &lt; 31 ⇒ x &lt; 10.33 (to 2 d.p.). The largest prime number less than 10.33 is 7."},
+{cat:"ineq",type:"pg",q:"Solve the simultaneous inequalities: <span class='eq'>2x + 1 &gt; 5</span> and <span class='eq'>3x − 4 ≤ 11</span>.",opts:["2 &lt; x ≤ 5","3 &lt; x ≤ 5","2 ≤ x &lt; 5","2 &lt; x ≤ 3"],a:0,p:"First inequality: 2x &gt; 4 ⇒ x &gt; 2. Second inequality: 3x ≤ 15 ⇒ x ≤ 5. Combining both gives 2 &lt; x ≤ 5."},
+{cat:"expand",type:"pg",q:"Expand and simplify: <span class='eq'>4(2x − 3) − 3(x − 5)</span>.",opts:["5x − 27","5x + 3","11x + 3","5x − 3"],a:1,p:"4(2x − 3) − 3(x − 5) = 8x − 12 − 3x + 15 = 5x + 3."},
+{cat:"expand",type:"pg",q:"Expand and simplify: <span class='eq'>(3x − 4)(2x + 5)</span>.",opts:["6x<sup>2</sup> + 7x − 20","6x<sup>2</sup> − 7x − 20","6x<sup>2</sup> + 23x − 20","6x<sup>2</sup> − 20"],a:0,p:"(3x − 4)(2x + 5) = 6x<sup>2</sup> + 15x − 8x − 20 = 6x<sup>2</sup> + 7x − 20."},
+{cat:"expand",type:"pg",q:"Expand and simplify: <span class='eq'>(x − 2)(x<sup>2</sup> + 3x − 4)</span>.",opts:["x<sup>3</sup> + x<sup>2</sup> − 10x + 8","x<sup>3</sup> − x<sup>2</sup> − 10x + 8","x<sup>3</sup> + x<sup>2</sup> − 2x − 8","x<sup>3</sup> + 5x<sup>2</sup> + 2x + 8"],a:0,p:"x(x<sup>2</sup> + 3x − 4) − 2(x<sup>2</sup> + 3x − 4) = x<sup>3</sup> + 3x<sup>2</sup> − 4x − 2x<sup>2</sup> − 6x + 8 = x<sup>3</sup> + x<sup>2</sup> − 10x + 8."},
+{cat:"expand",type:"pg",q:"Factorise completely: <span class='eq'>18a<sup>3</sup>b<sup>2</sup> − 24a<sup>2</sup>b<sup>3</sup></span>.",opts:["6ab(3a<sup>2</sup>b − 4ab<sup>2</sup>)","6a<sup>2</sup>b<sup>2</sup>(3a − 4b)","3a<sup>2</sup>b<sup>2</sup>(6a − 8b)","6a<sup>2</sup>b<sup>2</sup>(3b − 4a)"],a:1,p:"The highest common factor of 18a<sup>3</sup>b<sup>2</sup> and 24a<sup>2</sup>b<sup>3</sup> is 6a<sup>2</sup>b<sup>2</sup>. Factoring it out leaves 6a<sup>2</sup>b<sup>2</sup>(3a − 4b)."},
+{cat:"expand",type:"pg",q:"Factorise completely by grouping: <span class='eq'>6xy − 9x + 4y − 6</span>.",opts:["(3x + 2)(2y − 3)","(3x − 2)(2y + 3)","(2x + 3)(3y − 2)","(3x − 2)(2y − 3)"],a:0,p:"Group in pairs: (6xy − 9x) + (4y − 6) = 3x(2y − 3) + 2(2y − 3) = (3x + 2)(2y − 3)."},
+{cat:"expand",type:"pg",q:"Factorise the quadratic expression: <span class='eq'>x<sup>2</sup> − 9x + 14</span>.",opts:["(x − 7)(x + 2)","(x + 7)(x + 2)","(x − 7)(x − 2)","(x − 14)(x + 1)"],a:2,p:"Find two numbers that multiply to +14 and add to −9: these are −7 and −2. Thus (x − 7)(x − 2)."},
+{cat:"expand",type:"pg",q:"Factorise completely: <span class='eq'>3x<sup>2</sup> + 11x − 4</span>.",opts:["(3x + 1)(x − 4)","(3x − 1)(x + 4)","(3x + 4)(x − 1)","(3x − 4)(x + 1)"],a:1,p:"Split the middle term: 3x<sup>2</sup> + 12x − x − 4 = 3x(x + 4) − 1(x + 4) = (3x − 1)(x + 4)."},
+{cat:"expand",type:"pg",q:"Factorise completely: <span class='eq'>2x<sup>2</sup> − 10x + 12</span>.",opts:["(2x − 4)(x − 3)","2(x − 2)(x − 3)","2(x + 2)(x + 3)","2(x − 6)(x + 1)"],a:1,p:"First factor out the common factor 2: 2(x<sup>2</sup> − 5x + 6) = 2(x − 2)(x − 3)."},
+{cat:"ident",type:"pg",q:"Expand and simplify using a special algebraic identity: <span class='eq'>(4x − 3y)<sup>2</sup></span>.",opts:["16x<sup>2</sup> − 9y<sup>2</sup>","16x<sup>2</sup> − 12xy + 9y<sup>2</sup>","16x<sup>2</sup> − 24xy + 9y<sup>2</sup>","16x<sup>2</sup> + 24xy + 9y<sup>2</sup>"],a:2,p:"Using (A − B)<sup>2</sup> = A<sup>2</sup> − 2AB + B<sup>2</sup>: (4x)<sup>2</sup> − 2(4x)(3y) + (3y)<sup>2</sup> = 16x<sup>2</sup> − 24xy + 9y<sup>2</sup>."},
+{cat:"ident",type:"pg",q:"Expand and simplify: <span class='eq'>(5a + 2b)(5a − 2b)</span>.",opts:["25a<sup>2</sup> − 4b<sup>2</sup>","25a<sup>2</sup> + 4b<sup>2</sup>","10a<sup>2</sup> − 4b<sup>2</sup>","25a<sup>2</sup> − 20ab − 4b<sup>2</sup>"],a:0,p:"Using (A + B)(A − B) = A<sup>2</sup> − B<sup>2</sup>: (5a)<sup>2</sup> − (2b)<sup>2</sup> = 25a<sup>2</sup> − 4b<sup>2</sup>."},
+{cat:"ident",type:"pg",q:"Factorise completely: <span class='eq'>49p<sup>2</sup> − 64q<sup>2</sup></span>.",opts:["(7p − 8q)<sup>2</sup>","(7p + 8q)(7p − 8q)","(49p + 64q)(p − q)","(7p + 8q)<sup>2</sup>"],a:1,p:"Difference of two squares: 49p<sup>2</sup> − 64q<sup>2</sup> = (7p)<sup>2</sup> − (8q)<sup>2</sup> = (7p + 8q)(7p − 8q)."},
+{cat:"ident",type:"pg",q:"Factorise completely: <span class='eq'>3x<sup>2</sup> − 75y<sup>2</sup></span>.",opts:["3(x − 5y)<sup>2</sup>","(3x + 15y)(x − 5y)","3(x + 5y)(x − 5y)","3(x + 25y)(x − 25y)"],a:2,p:"Factor out 3 first: 3(x<sup>2</sup> − 25y<sup>2</sup>) = 3(x + 5y)(x − 5y)."},
+{cat:"ident",type:"pg",q:"Factorise completely: <span class='eq'>9m<sup>2</sup> + 30mn + 25n<sup>2</sup></span>.",opts:["(3m + 5n)<sup>2</sup>","(3m − 5n)<sup>2</sup>","(3m + 5n)(3m − 5n)","(9m + 5n)<sup>2</sup>"],a:0,p:"Recognise a perfect square trinomial: (3m)<sup>2</sup> + 2(3m)(5n) + (5n)<sup>2</sup> = (3m + 5n)<sup>2</sup>."},
+{cat:"ident",type:"pg",q:"Evaluate <span class='eq'>103<sup>2</sup> − 97<sup>2</sup></span> using a special algebraic identity.",opts:["600","1200","200","120"],a:1,p:"103<sup>2</sup> − 97<sup>2</sup> = (103 + 97)(103 − 97) = 200 × 6 = 1200."},
+{cat:"ident",type:"pg",q:"If <span class='eq'>a + b = 9</span> and <span class='eq'>ab = 14</span>, find the value of <span class='eq'>a<sup>2</sup> + b<sup>2</sup></span>.",opts:["67","81","53","109"],a:2,p:"Using (a + b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup>: 9<sup>2</sup> = a<sup>2</sup> + b<sup>2</sup> + 2(14) ⇒ a<sup>2</sup> + b<sup>2</sup> = 81 − 28 = 53."},
+{cat:"quad",type:"pg",q:"Solve the quadratic equation: <span class='eq'>(2x − 5)(x + 4) = 0</span>.",opts:["x = " + F('5','2') + " or x = 4","x = −" + F('5','2') + " or x = −4","x = " + F('5','2') + " or x = −4","x = " + F('2','5') + " or x = −4"],a:2,p:"Set each factor to zero: 2x − 5 = 0 ⇒ x = " + F('5','2') + ", or x + 4 = 0 ⇒ x = −4."},
+{cat:"quad",type:"pg",q:"Solve the quadratic equation: <span class='eq'>x<sup>2</sup> − 3x − 18 = 0</span>.",opts:["x = 6 or x = −3","x = −6 or x = 3","x = 9 or x = −2","x = 6 or x = 3"],a:0,p:"Factorise: (x − 6)(x + 3) = 0 ⇒ x = 6 or x = −3."},
+{cat:"quad",type:"pg",q:"Solve the equation: <span class='eq'>2x<sup>2</sup> + 5x − 3 = 0</span>.",opts:["x = −" + F('1','2') + " or x = 3","x = " + F('1','2') + " or x = −3","x = " + F('3','2') + " or x = −1","x = −" + F('3','2') + " or x = 1"],a:1,p:"Factorise: (2x − 1)(x + 3) = 0 ⇒ x = " + F('1','2') + " or x = −3."},
+{cat:"quad",type:"pg",svg:SVG_Q34,q:"The graph of <span class='eq'>y = x<sup>2</sup> − 2x − 3</span> is shown below. What are the coordinates of the turning point (vertex) and the equation of the line of symmetry?",opts:["Vertex (1, −4), symmetry x = 1","Vertex (−4, 1), symmetry x = −4","Vertex (1, −4), symmetry y = −4","Vertex (0, −3), symmetry x = 0"],a:0,p:"From the graph, the minimum turning point (vertex) is at (1, −4) and the vertical line of symmetry passing through the vertex is x = 1."},
+{cat:"quad",type:"pg",q:"Find the x-intercepts of the quadratic graph <span class='eq'>y = x<sup>2</sup> − 5x + 6</span>.",opts:["(−2, 0) and (−3, 0)","(2, 0) and (3, 0)","(1, 0) and (6, 0)","(0, 2) and (0, 3)"],a:1,p:"Set y = 0: x<sup>2</sup> − 5x + 6 = 0 ⇒ (x − 2)(x − 3) = 0 ⇒ x = 2, 3. Thus the x-intercepts are (2, 0) and (3, 0)."},
+{cat:"quad",type:"pg",q:"Which quadratic equation has roots x = −4 and x = 5?",opts:["x<sup>2</sup> + x − 20 = 0","x<sup>2</sup> − x − 20 = 0","x<sup>2</sup> − x + 20 = 0","x<sup>2</sup> + 9x + 20 = 0"],a:1,p:"(x + 4)(x − 5) = 0 ⇒ x<sup>2</sup> − 5x + 4x − 20 = 0 ⇒ x<sup>2</sup> − x − 20 = 0."},
+{cat:"quad",type:"pg",q:"The graph of <span class='eq'>y = −2x<sup>2</sup> + 8x − 5</span> opens downwards. Find the maximum value of y.",opts:["2","3","5","−5"],a:1,p:"The axis of symmetry is x = " + F('−b','2a') + " = " + F('−8','2(−2)') + " = 2. Substitute x = 2: y = −2(2)<sup>2</sup> + 8(2) − 5 = −8 + 16 − 5 = 3."},
+{cat:"frac",type:"pg",q:"Simplify the algebraic fraction: " + F('15x<sup>3</sup>y<sup>2</sup>','25xy<sup>3</sup>') + ".",opts:[F('3x<sup>2</sup>','5y'),F('3x<sup>4</sup>','5y'),F('5x<sup>2</sup>','3y'),F('3x<sup>2</sup>y<sup>2</sup>','5')],a:0,p:"Divide numerator and denominator by the common factor 5xy<sup>2</sup>: 15x<sup>3</sup>y<sup>2</sup> ÷ 5xy<sup>2</sup> = 3x<sup>2</sup> and 25xy<sup>3</sup> ÷ 5xy<sup>2</sup> = 5y. Result: " + F('3x<sup>2</sup>','5y') + "."},
+{cat:"frac",type:"pg",q:"Simplify completely: " + F('x<sup>2</sup> − 9','x<sup>2</sup> + 5x + 6') + ".",opts:[F('x − 3','x + 2'),F('x + 3','x + 2'),F('x − 3','x − 2'),F('−9','5x + 6')],a:0,p:"Factorise numerator and denominator: " + F('(x − 3)(x + 3)','(x + 2)(x + 3)') + " = " + F('x − 3','x + 2') + " (cancel the common factor x + 3)."},
+{cat:"frac",type:"pg",q:"Express as a single fraction in its simplest form: " + F('3','2x') + " + " + F('5','3x') + ".",opts:[F('8','5x'),F('19','6x'),F('15','6x<sup>2</sup>'),F('19','6x<sup>2</sup>')],a:1,p:"The lowest common denominator is 6x: " + F('9','6x') + " + " + F('10','6x') + " = " + F('19','6x') + "."},
+{cat:"frac",type:"pg",q:"Express as a single fraction in its simplest form: " + F('4','x − 2') + " − " + F('3','x + 1') + ".",opts:[F('x + 10','(x − 2)(x + 1)'),F('x − 2','(x − 2)(x + 1)'),F('x − 10','(x − 2)(x + 1)'),F('7x − 2','(x − 2)(x + 1)')],a:0,p:"Common denominator: (x − 2)(x + 1). " + F('4(x + 1)','(x − 2)(x + 1)') + " − " + F('3(x − 2)','(x − 2)(x + 1)') + " = " + F('4x + 4 − 3x + 6','(x − 2)(x + 1)') + " = " + F('x + 10','(x − 2)(x + 1)') + "."},
+{cat:"frac",type:"pg",q:"Simplify: " + F('2a','9b') + " ÷ " + F('4a<sup>2</sup>','3b') + ".",opts:[F('1','6ab'),F('8a<sup>3</sup>','27b<sup>2</sup>'),F('ab','6'),F('3b','2a')],a:0,p:"Multiply by the reciprocal: " + F('2a','9b') + " × " + F('3b','4a<sup>2</sup>') + " = " + F('6ab','36a<sup>2</sup>b<sup>2</sup>') + " = " + F('1','6ab') + " (cancel the common factor 6ab)."},
+{cat:"frac",type:"pg",q:"Make u the subject of the formula: <span class='eq'>v<sup>2</sup> = u<sup>2</sup> + 2as</span>.",opts:["u = " + R('v<sup>2</sup> + 2as'),"u = ±" + R('v<sup>2</sup> − 2as'),"u = " + F('v<sup>2</sup> − 2as','2'),"u = " + F('v − 2as','2')],a:1,p:"Subtract 2as: u<sup>2</sup> = v<sup>2</sup> − 2as. Taking the square root of both sides gives u = ±" + R('v<sup>2</sup> − 2as') + " (both signs must be included)."},
+{cat:"frac",type:"pg",q:"Make x the subject of the formula: y = " + F('3x + 2','x − 1') + ".",opts:["x = " + F('y + 2','y − 3'),"x = " + F('y − 2','y + 3'),"x = " + F('y + 2','3 − y'),"x = " + F('2 − y','y − 3')],a:0,p:"Multiply both sides by (x − 1): y(x − 1) = 3x + 2 ⇒ xy − y = 3x + 2 ⇒ xy − 3x = y + 2 ⇒ x(y − 3) = y + 2 ⇒ x = " + F('y + 2','y − 3') + "."},
+{cat:"prop",type:"pg",q:"A high-speed bottling machine fills 420 bottles in 12 minutes at a constant rate. How many bottles can the machine fill in 35 minutes?",opts:["1125 bottles","1225 bottles","1440 bottles","1050 bottles"],a:1,p:"Direct proportion: rate = " + F('420','12') + " = 35 bottles/minute. In 35 minutes: 35 × 35 = 1225 bottles."},
+{cat:"prop",type:"pg",q:"A team of 8 construction workers takes 15 days to build a retaining wall. Assuming all workers work at the same constant rate, how many days will it take 12 workers to build the exact same wall?",opts:["10 days","22.5 days","11 days","9 days"],a:0,p:"Inverse proportion: total work = 8 × 15 = 120 worker-days. With 12 workers: " + F('120','12') + " = 10 days."},
+{cat:"prop",type:"pg",q:"The braking distance d metres of a test vehicle is directly proportional to the square of its speed v m/s. When the vehicle travels at 10 m/s, its braking distance is 15 metres. Calculate the braking distance when the vehicle travels at 20 m/s.",opts:["30 metres","45 metres","60 metres","75 metres"],a:2,p:"d = kv<sup>2</sup>. Substitute d = 15, v = 10: 15 = k(10<sup>2</sup>) ⇒ k = 0.15. When v = 20: d = 0.15 × 20<sup>2</sup> = 0.15 × 400 = 60 metres."},
+{cat:"prop",type:"pg",svg:SVG_Q48,q:"The graph illustrates the inverse proportion relationship between the time t hours needed to complete a freight journey and the average speed v km/h of the train. Using the plotted curve, determine the time required when the train travels at an average speed of 80 km/h.",opts:["2.5 hours","3 hours","3.5 hours","2 hours"],a:1,p:"From the plotted points (40, 6) and (60, 4), the constant is k = v × t = 40 × 6 = 240 km. At v = 80 km/h: t = " + F('240','80') + " = 3 hours."},
+{cat:"prop",type:"pg",q:"In a laboratory experiment, the pressure P kilopascals of a fixed mass of gas is inversely proportional to its volume V litres. When the volume is 4 litres, the pressure is 150 kilopascals. Find the volume of the gas when the pressure increases to 250 kilopascals.",opts:["2.4 litres","6.67 litres","1.5 litres","3.2 litres"],a:0,p:"Inverse proportion: P₁V₁ = P₂V₂ ⇒ 150 × 4 = 250 × V₂ ⇒ V₂ = " + F('600','250') + " = 2.4 litres."},
+{cat:"prop",type:"pg",q:"An expedition camp has enough food supplies to feed 45 hikers for 24 days. After 4 days, 15 more hikers join the camp. Assuming all hikers consume food at the same daily rate, how many more days will the remaining food supplies last?",opts:["18 days","12 days","15 days","16 days"],a:2,p:"After 4 days, the remaining food feeds 45 hikers for 24 − 4 = 20 days (45 × 20 = 900 hiker-days). With 45 + 15 = 60 hikers: " + F('900','60') + " = 15 more days."}
+];
+
+const KESIMPULAN = [
+{i:"📈",t:"Gradient & y-Intercept",d:"Bentuk umum garis lurus adalah y = mx + c dengan m gradien (kemiringan) dan c titik potong sumbu-y. Ubah dulu persamaan ke bentuk ini: 3x + 2y = 10 menjadi y = −3/2 x + 5, sehingga gradien = −3/2 dan y-intercept = 5. Garis sejajar selalu memiliki gradien yang sama — itulah sebabnya sistem persamaan dengan gradien sama tidak memiliki solusi.",s:"Questions 1, 6, dan 7"},
+{i:"📊",t:"Simultaneous Linear Equations",d:"Dua metode utama: substitusi (nyatakan satu variabel dari satu persamaan, lalu masukkan ke persamaan lain) dan eliminasi (samakan koefisien lalu jumlahkan/kurangkan). Contoh: 2x + 3y = 13 dan 4x − y = 5 → y = 4x − 5, substitusi memberi x = 2, y = 3. Secara grafik, solusi adalah titik potong kedua garis.",s:"Questions 3, 4, 5, dan 8"},
+{i:"⚖️",t:"Linear Inequalities",d:"Aturan penting: jika kedua ruas dikali atau dibagi bilangan negatif, tanda ketidaksamaan harus dibalik — 5 − 3x ≤ 17 → −3x ≤ 12 → x ≥ −4. Pada garis bilangan, lingkaran penuh berarti ≤ atau ≥, lingkaran kosong berarti < atau >. Untuk ketidaksamaan ganda seperti −4 ≤ 2x < 6, bagi semua bagian dengan 2, lalu daftarkan bilangan bulat yang memenuhi.",s:"Questions 9–15"},
+{i:"✖️",t:"Expansion of Algebraic Expressions",d:"Kalikan setiap suku (sifat distribusi): 4(2x − 3) − 3(x − 5) = 8x − 12 − 3x + 15 = 5x + 3. Untuk perkalian dua binomial gunakan pola FOIL: (3x − 4)(2x + 5) = 6x² + 15x − 8x − 20 = 6x² + 7x − 20. Untuk (x − 2)(x² + 3x − 4), kalikan setiap suku lalu jumlahkan suku-suku sejenis.",s:"Questions 16–18"},
+{i:"🧩",t:"Factorisation",d:"Urutan langkah: (1) keluarkan faktor persekutuan tertinggi (HCF): 18a³b² − 24a²b³ = 6a²b²(3a − 4b); (2) grouping: 6xy − 9x + 4y − 6 = 3x(2y − 3) + 2(2y − 3) = (3x + 2)(2y − 3); (3) trinomial kuadrat: cari dua bilangan yang hasil kalinya +14 dan hasil jumlahnya −9, yaitu −7 dan −2, sehingga menjadi (x − 7)(x − 2).",s:"Questions 19–23"},
+{i:"🎯",t:"Special Algebraic Identities",d:"Hafalkan tiga identitas: (a + b)² = a² + 2ab + b²; (a − b)² = a² − 2ab + b²; dan (a + b)(a − b) = a² − b² (difference of two squares). Identitas mempercepat berhitung: 103² − 97² = (103 + 97)(103 − 97) = 200 × 6 = 1200, dan jika a + b = 9 dengan ab = 14 maka a² + b² = (a + b)² − 2ab = 81 − 28 = 53.",s:"Questions 24–30"},
+{i:"📉",t:"Quadratic Equations & Graphs",d:"Selesaikan dengan memfaktorkan lalu menolkan setiap faktor: (2x − 5)(x + 4) = 0 → x = 5/2 atau x = −4. Pada grafik parabola, titik balik (vertex) terletak pada garis simetri x = −b/2a; jika a < 0 parabola terbuka ke bawah sehingga vertex memberi nilai maksimum. Akar persamaan kuadrat = titik potong grafik dengan sumbu-x.",s:"Questions 31–37"},
+{i:"➗",t:"Algebraic Fractions",d:"Sederhanakan dengan memfaktorkan pembilang dan penyebut, lalu coret faktor yang sama: (x² − 9)/(x² + 5x + 6) = (x − 3)(x + 3)/((x + 2)(x + 3)) = (x − 3)/(x + 2). Untuk penjumlahan/pengurangan, samakan penyebut dengan KPK (LCD); untuk pembagian, balik pecahan kedua lalu kalikan, seperti 2a/9b ÷ 4a²/3b = 2a/9b × 3b/4a² = 1/6ab.",s:"Questions 38–42"},
+{i:"🔧",t:"Changing the Subject of a Formula",d:"Pindahkan suku dengan operasi kebalikannya: dari v² = u² + 2as kita peroleh u² = v² − 2as, lalu u = ±√(v² − 2as) — jangan lupa tanda ± saat menarik akar kuadrat. Untuk rumus pecahan seperti y = (3x + 2)/(x − 1), kalikan kedua ruas dengan penyebut terlebih dahulu, kelompokkan suku yang memuat x, lalu faktorkan.",s:"Questions 43–44"},
+{i:"🚀",t:"Direct Proportion",d:"Jika y berbanding lurus dengan x maka y = kx: hitung k dulu dari satu pasangan nilai, lalu gunakan untuk nilai lain. Contoh: 420 botol dalam 12 menit → k = 35 botol/menit → dalam 35 menit = 35 × 35 = 1225 botol. Untuk kuadrat, d = kv²: kecepatan menjadi 2× lipat membuat jarak pengereman menjadi 4× lipat (15 m → 60 m).",s:"Questions 45 dan 47"},
+{i:"🔄",t:"Inverse Proportion",d:"Jika y berbanding terbalik dengan x maka hasil kalinya tetap: xy = k. Contoh: 8 pekerja × 15 hari = 120 worker-days → 12 pekerja: 120/12 = 10 hari; tekanan gas P₁V₁ = P₂V₂ → 150 × 4 = 250 × V₂ → V₂ = 2.4 liter; dan soal campuran: sisa makanan 45 × 20 = 900 hiker-days dibagi 60 hikers = 15 hari.",s:"Questions 46, 48, 49, dan 50"}
+];
+/* ================= LOGIKA PERMAINAN ================= */
+const GOOD = ["Hebat! 🎉","Keren! 🌟","Mantap! 👍","Pintar sekali! 💪","Wah, tepat! 😃","Correct! ✅"];
+const BAD  = ["Belum tepat, semangat! 🔁","Hampir! Baca pembahasannya ya 🙏","Tidak apa-apa, belajar dari pembahasan! 💡","Coba perhatikan lagi ya 🙂"];
+const TOTAL = 50;
+
+let MENIT = 90, S = null, audioCtx = null, soundOn = true;
+
+function initAudio(){ if(!audioCtx){ try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){} } }
+function tone(f, t0, dur, type, vol){
+  if(!audioCtx || !soundOn) return;
+  try{
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type || 'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(vol || .16, audioCtx.currentTime + t0);
+    g.gain.exponentialRampToValueAtTime(.001, audioCtx.currentTime + t0 + dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(audioCtx.currentTime + t0); o.stop(audioCtx.currentTime + t0 + dur + .05);
+  }catch(e){}
+}
+const sfx = {
+  ok(){ tone(660,0,.12); tone(880,.12,.2); },
+  no(){ tone(220,0,.25,'square',.07); },
+  gem(){ tone(1568,0,.12,'triangle',.1); tone(2093,.1,.18,'triangle',.08); },
+  click(){ tone(500,0,.06,'sine',.07); },
+  win(){ [523,659,784,1047].forEach((f,i)=>tone(f,i*.15,.3,'triangle',.13)); }
+};
+
+function fmtDur(sec){
+  const m = Math.floor(sec/60), s = Math.round(sec%60);
+  if(m > 0) return m + " menit " + s + " detik";
+  return s + " detik";
+}
+function toast(txt){
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = txt;
+  document.body.appendChild(t); setTimeout(()=>t.remove(), 1400);
+}
+function sparkles(){
+  const card = $('#qcard'), r = card.getBoundingClientRect();
+  const chars = ['💎','✨','💎','⭐','✨'];
+  for(let i=0;i<5;i++){
+    const sp = document.createElement('span'); sp.className = 'sparkle';
+    sp.textContent = chars[i];
+    sp.style.left = (r.left + r.width*.25 + Math.random()*r.width*.5) + 'px';
+    sp.style.top  = (r.top  + r.height*.4) + 'px';
+    sp.style.animationDelay = (i*.08) + 's';
+    document.body.appendChild(sp); setTimeout(()=>sp.remove(), 1300);
+  }
+}
+function updateDiamonds(){
+  $('#diam-text').textContent = S.diamonds;
+  const el = $('#stat-diam');
+  el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
+}
+function buildDots(){
+  $('#dots').innerHTML = QS.map((q,i)=>'<span class="dot" title="Soal '+(i+1)+'"></span>').join('');
+}
+function drawTimer(){
+  const m = Math.floor(S.left/60), s = S.left%60;
+  $('#timer-text').textContent = m + ':' + String(s).padStart(2,'0');
+  const el = $('#stat-timer');
+  el.classList.toggle('warn', S.left <= 300 && S.left > 60);
+  el.classList.toggle('danger', S.left <= 60);
+}
+function tick(){
+  if(!S || S.done) return;
+  S.left--;
+  if(S.left <= 0){ S.left = 0; S.timeUp = true; clearInterval(S.timerId); onTimeUp(); }
+  drawTimer();
+}
+function onTimeUp(){
+  $('#btn-plus').disabled = true;
+  $('#quiz-alerts').innerHTML = '<div class="timeup-banner">⏰ WAKTU HABIS! Kamu masih bisa melanjutkan soal, tetapi bonus diamond ×2/×3 tidak berlaku lagi. Diamond dari jawaban benar tetap kamu dapatkan. Tetap semangat! 💪</div>';
+  tone(180,0,.4,'square',.1); tone(150,.4,.4,'square',.08);
+}
+
+/* ---------- pemilih waktu & mulai ---------- */
+const PRESETS = [45, 60, 75, 90, 100, 120];
+const inp = $('#inp-name'), btnStart = $('#btn-start'), inpTime = $('#inp-time');
+inpTime.value = MENIT;
+
+function renderTimeChips(){
+  $('#timeopts').innerHTML = PRESETS.map(v =>
+    '<button type="button" class="tchip' + (v === MENIT ? ' sel' : '') + '" data-m="' + v + '">' + v + ' menit</button>').join('');
+  $$('#timeopts .tchip').forEach(b => b.addEventListener('click', ()=>{
+    MENIT = parseInt(b.dataset.m, 10);
+    inpTime.value = MENIT;
+    $$('#timeopts .tchip').forEach(x => x.classList.toggle('sel', x === b));
+    updateStartBtn(); sfx.click();
+  }));
+}
+function updateStartBtn(){
+  const v = parseInt(inpTime.value, 10);
+  const okTime = !isNaN(v) && v >= 10 && v <= 180;
+  if(okTime) MENIT = v;
+  $$('#timeopts .tchip').forEach(x => x.classList.toggle('sel', parseInt(x.dataset.m,10) === MENIT && okTime));
+  btnStart.disabled = inp.value.trim().length === 0 || !okTime;
+}
+renderTimeChips();
+inp.addEventListener('input', updateStartBtn);
+inp.addEventListener('keydown', e=>{ if(e.key === 'Enter' && !btnStart.disabled) start(); });
+inpTime.addEventListener('input', updateStartBtn);
+btnStart.addEventListener('click', start);
+
+function start(){
+  initAudio();
+  S = {
+    name: inp.value.trim().replace(/\s+/g,' ').slice(0,30),
+    minutes: MENIT,
+    i: 0, diamonds: 0, results: [], durations: [],
+    left: MENIT * 60, timeUp: false, uses15: 0, finalLeft: null,
+    t0: Date.now(), qStart: Date.now(), done: false, chosen: null, checked: false, timerId: null
+  };
+  $('#who').textContent = '🧑‍🎓 ' + S.name;
+  $('#quiz-alerts').innerHTML = '';
+  $('#btn-plus').disabled = false;
+  $('#screen-cover').classList.remove('active');
+  $('#screen-result').classList.remove('active');
+  $('#screen-quiz').classList.add('active');
+  buildDots();
+  renderQ();
+  drawTimer();
+  clearInterval(S.timerId);
+  S.timerId = setInterval(tick, 1000);
+  window.scrollTo({top:0});
+}
+
+/* ---------- render soal ---------- */
+function bagianLabel(i){
+  if(i < 8) return 'Section 1 • Multiple Choice';
+  if(i < 15) return 'Section 2 • Multiple Choice';
+  if(i < 23) return 'Section 3 • Multiple Choice';
+  if(i < 30) return 'Section 4 • Multiple Choice';
+  if(i < 37) return 'Section 5 • Multiple Choice';
+  if(i < 44) return 'Section 6 • Multiple Choice';
+  return 'Section 7 • Multiple Choice';
+}
+function renderQ(){
+  const q = QS[S.i], cat = CATS[q.cat];
+  S.chosen = null; S.checked = false; S.qStart = Date.now();
+  $$('#dots .dot').forEach((d,idx)=>d.classList.toggle('cur', idx === S.i));
+  $('#stat-prog').textContent = '📊 ' + (S.i+1) + '/' + TOTAL;
+
+  let html = '<div class="qmeta">' +
+    '<span class="chip" style="--c:' + cat.c + '">' + cat.l + '</span>' +
+    '<span class="chip muted">' + bagianLabel(S.i) + '</span>' +
+    '<span class="qnum">Question ' + (S.i+1) + ' / ' + TOTAL + '</span></div>' +
+    '<div class="qtext">' + q.q + '</div>';
+  if(q.svg) html += '<div class="qimg">' + q.svg + '</div>';
+  if(q.q2) html += '<div class="qtext qtext2">' + q.q2 + '</div>';
+
+  if(q.type === 'pg'){
+    html += '<div class="opts">' + q.opts.map((o,idx)=>
+      '<button class="opt" data-i="' + idx + '"><span class="badge">' + 'abcd'[idx] + '</span><span class="otxt">' + o + '</span></button>').join('') + '</div>' +
+      '<div class="hint">👆 Pilih satu jawaban, lalu tekan Cek Jawaban</div>';
+  }
+  html += '<div class="actrow"><button id="btn-check" class="btn check" disabled>✔️ Cek Jawaban</button></div>' +
+    '<div id="fb"></div>' +
+    '<div class="actrow" id="nextrow" hidden><button id="btn-next" class="btn next">' +
+    (S.i === TOTAL-1 ? '🏆 Lihat Hasil' : 'Soal Berikutnya ➜') + '</button></div>';
+
+  $('#qcard').innerHTML = html;
+
+  $$('#qcard .opt, #qcard .bigc').forEach(b=>{
+    b.addEventListener('click', ()=>pick(parseInt(b.dataset.i,10), b));
+  });
+  $('#btn-check').addEventListener('click', tryCheck);
+  $('#btn-next').addEventListener('click', ()=>{
+    sfx.click();
+    if(S.i === TOTAL-1){ finish(); }
+    else { S.i++; renderQ(); window.scrollTo({top:0, behavior:'smooth'}); }
+  });
+}
+
+function pick(i, btn){
+  if(S.checked) return;
+  S.chosen = i;
+  $$('#qcard .opt, #qcard .bigc').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  $('#btn-check').disabled = false;
+  sfx.click();
+}
+
+/* ---------- cek jawaban ---------- */
+function tryCheck(){
+  if(!S || S.checked) return;
+  const q = QS[S.i];
+  if(q.type !== 'pg'){
+    const ni = $('#numin');
+    if(!ni || ni.value.trim() === ''){
+      if(ni){ ni.classList.add('shake'); setTimeout(()=>ni.classList.remove('shake'), 400); }
+      return;
+    }
+    S.chosen = ni.value.trim();
+  }
+  if(S.chosen === null && q.type === 'pg') return;
+  const ok = q.type === 'pg' ? S.chosen === q.a : false;
+  S.checked = true;
+  const dur = Math.max(1, Math.round((Date.now() - S.qStart)/1000));
+  S.durations.push(dur);
+  S.results.push({ok: ok, chosen: S.chosen});
+
+  if(S.i === TOTAL-1){
+    clearInterval(S.timerId);
+    S.finalLeft = S.left;
+    $('#btn-plus').disabled = true;
+  }
+  if(ok){
+    S.diamonds++;
+    sfx.ok(); setTimeout(()=>sfx.gem(), 150);
+    updateDiamonds(); sparkles();
+  } else {
+    sfx.no();
+  }
+
+  if(q.type === 'pg'){
+    $$('#qcard .opt').forEach(b=>{
+      b.disabled = true;
+      const idx = parseInt(b.dataset.i,10);
+      if(idx === q.a) b.classList.add('correct');
+      else if(!ok && idx === S.chosen) b.classList.add('wrongpick');
+      else b.classList.add('dim');
+    });
+  }
+  $('#btn-check').disabled = true;
+
+  const rightText = q.type === 'pg' ? '<b>' + 'abcd'[q.a] + '. ' + q.opts[q.a] + '</b>' : '';
+  let fb;
+  if(ok){
+    fb = '<div class="feedback good">' + GOOD[Math.floor(Math.random()*GOOD.length)] + ' Jawabanmu benar, +1 💎 diamond!</div>';
+  } else {
+    fb = '<div class="feedback bad">' + BAD[Math.floor(Math.random()*BAD.length)] + ' Jawaban yang benar: ' + rightText + '</div>';
+  }
+  fb += '<div class="pemb"><h3>💡 Solution</h3><p>' + q.p + '</p></div>';
+  $('#fb').innerHTML = fb;
+  $$('#dots .dot')[S.i].classList.remove('cur');
+  $$('#dots .dot')[S.i].classList.add(ok ? 'ok' : 'no');
+  $('#nextrow').hidden = false;
+}
+
+/* ---------- tombol HUD ---------- */
+$('#btn-plus').addEventListener('click', ()=>{
+  if(!S || S.timeUp || S.done) return;
+  S.left += 15; S.uses15++;
+  drawTimer(); sfx.click();
+  toast('⏱️ +15 detik ditambahkan! (dipakai ' + S.uses15 + '×)');
+});
+$('#btn-sound').addEventListener('click', function(){
+  soundOn = !soundOn;
+  this.textContent = soundOn ? '🔊' : '🔇';
+  if(soundOn){ initAudio(); sfx.click(); }
+});
+$('#btn-end').addEventListener('click', ()=>{
+  if(!S || S.done) return;
+  if(confirm('Akhiri latihan sekarang dan lihat hasil? Soal yang belum dijawab akan dianggap salah.')) finish();
+});
+
+/* ---------- selesai & hasil ---------- */
+function finish(){
+  if(!S || S.done) return;
+  S.done = true; clearInterval(S.timerId);
+  if(S.finalLeft === null) S.finalLeft = S.left;
+  const answered = S.results.length;
+  const correct = S.results.filter(r=>r.ok).length;
+  const wrong = answered - correct;
+  const elapsed = Math.max(1, Math.round((Date.now() - S.t0)/1000));
+  const avg = answered ? S.durations.reduce((a,b)=>a+b,0) / answered : 0;
+  const tuntas = answered === TOTAL;
+  const inTime = tuntas && S.finalLeft > 0;
+  const mult = inTime ? (correct === TOTAL ? 3 : 2) : 1;
+  const total = S.diamonds * mult;
+  const nilai = Math.round(correct / TOTAL * 100);
+  const salahNo = S.results.map((r,i)=>r.ok ? null : (i+1)).filter(Boolean);
+  const multMsg = mult === 3
+    ? '🤩 LUAR BIASA, ' + S.name + '! Semua jawaban benar dan selesai sebelum waktu habis. Diamond-mu dijadikan 3 kali lipat!'
+    : mult === 2
+    ? '✨ Hebat, ' + S.name + '! Kamu menyelesaikan seluruh 50 soal sebelum waktu habis, jadi diamond-mu dijadikan 2 kali lipat!'
+    : (S.timeUp
+      ? '⏰ Waktu sudah habis sebelum seluruh soal selesai, sehingga bonus ×2/×3 tidak berlaku. Jangan menyerah — coba lagi dan kejar bonusnya!'
+      : '📝 Kamu mengakhiri latihan sebelum menyelesaikan seluruh soal. Kerjakan seluruh 50 soal sebelum waktu habis untuk mendapat bonus ×2/×3!');
+
+  let dotsHtml = S.results.map((r,i)=>'<span class="dot ' + (r.ok?'ok':'no') + '" title="Soal ' + (i+1) + '"></span>').join('');
+  for(let i=S.results.length;i<TOTAL;i++) dotsHtml += '<span class="dot" title="Soal ' + (i+1) + ' (tidak dikerjakan)"></span>';
+
+  let review;
+  if(wrong === 0 && tuntas){
+    review = '<div class="perfectmsg">🎉 Luar biasa! Seluruh ' + TOTAL + ' soal jawabanmu benar. Kamu siap menghadapi Cambridge Semester 1 Assessment!</div>';
+  } else if(wrong === 0){
+    review = '<div class="perfectmsg">🎉 Semua soal yang kamu kerjakan benar!</div>';
+  } else {
+    review = '<div class="wronglist">📚 Soal yang masih salah: <b>' + salahNo.join(', ') + '</b>.<br>👉 Baca kembali solution pada soal-soal tersebut, lalu minta gurumu menjelaskan bagian yang masih sulit.</div>';
+  }
+
+  const KCOL = {"Gradient & y-Intercept":"#2563eb","Simultaneous Linear Equations":"#0d9488","Linear Inequalities":"#ea580c","Expansion of Algebraic Expressions":"#c2410c","Factorisation":"#9333ea","Special Algebraic Identities":"#7e22ce","Quadratic Equations & Graphs":"#db2777","Algebraic Fractions":"#0f766e","Changing the Subject of a Formula":"#1d4ed8","Direct Proportion":"#be185d","Inverse Proportion":"#7c3aed"};
+  const kcards = KESIMPULAN.map(k=>
+    '<div class="kcard" style="--c:' + (KCOL[k.t] || '#7c3aed') + '">' +
+    '<h3>' + esc(k.i) + ' ' + esc(k.t) + '</h3><p>' + esc(k.d) + '</p><div class="soal">' + esc(k.s) + '</div></div>').join('');
+
+  $('#res-card').innerHTML =
+    '<div class="res-head"><div class="trophy">' + (mult === 3 ? '🏆' : correct >= 40 ? '🥇' : '🎓') + '</div>' +
+    '<h1>Hasil Latihan: ' + S.name + '</h1>' +
+    '<p>Cambridge Grade 8 Mathematics • Semester 1 Assessment • Algebra, Graphs &amp; Proportion</p></div>' +
+
+    '<div class="stats">' +
+    '<div class="statcard"><div class="num">✅ ' + correct + '</div><div class="lbl">Jawaban Benar</div></div>' +
+    '<div class="statcard"><div class="num">❌ ' + wrong + '</div><div class="lbl">Jawaban Salah</div></div>' +
+    '<div class="statcard"><div class="num">' + (tuntas ? TOTAL + '/' + TOTAL : answered + '/' + TOTAL) + '</div><div class="lbl">Soal Dikerjakan</div></div>' +
+    '<div class="statcard"><div class="num">' + nilai + '</div><div class="lbl">Nilai (0–100)</div></div>' +
+    '<div class="statcard"><div class="num">⏱️ ' + fmtDur(elapsed) + '</div><div class="lbl">Total Waktu Pengerjaan</div></div>' +
+    '<div class="statcard"><div class="num">⏱️ ' + fmtDur(avg) + '</div><div class="lbl">Rata-rata Waktu per Soal</div></div>' +
+    '<div class="statcard"><div class="num">⏰ ' + fmtDur(S.finalLeft) + '</div><div class="lbl">Sisa Waktu (dari ' + S.minutes + ' menit)</div></div>' +
+    '<div class="statcard"><div class="num">➕ ' + S.uses15 + '×</div><div class="lbl">Tombol +15 Detik Digunakan</div></div>' +
+    '</div>' +
+
+    '<div class="diambox">' +
+    '<div class="lbl">💎 PEROLEHAN DIAMOND 💎</div>' +
+    '<div class="big">💎 ' + total + '</div>' +
+    '<div class="mult">' + (mult === 3 ? 'BONUS SEMPURNA ×3' : mult === 2 ? 'BONUS TEPAT WAKTU ×2' : 'TANPA BONUS') + '</div>' +
+    '<div class="sub">Diamond dari jawaban benar: <b>' + S.diamonds + '</b> × ' + mult + ' = <b>' + total + ' diamond</b><br>' + multMsg + '</div>' +
+    '</div>' +
+
+    '<div class="review"><h2>📝 Hasil Pengerjaan</h2>' +
+    '<div class="dots r">' + dotsHtml + '</div>' + review + '</div>' +
+
+    '<div class="kesimpulan"><h2>📚 Kesimpulan Materi</h2>' +
+    '<p class="kintro">Ini ringkasan materi Cambridge Grade 8 (Semester 1) yang sudah kamu latih hari ini. Bacalah kembali bagian yang masih terasa sulit, lalu berlatihlah lagi agar makin mahir.</p>' +
+    '<div class="kgrid">' + kcards + '</div></div>' +
+
+    '<button id="btn-again" class="btn again">🔄 Ulangi Latihan</button>' +
+    '<p class="note-footer">Media Latihan Interaktif Cambridge Grade 8 Mathematics • Semester 1 Assessment</p>';
+
+  $('#btn-again').addEventListener('click', ()=>location.reload());
+  $('#screen-quiz').classList.remove('active');
+  $('#screen-result').classList.add('active');
+  window.scrollTo({top:0});
+  sfx.win();
+  if(mult === 3) confetti(160);
+  else if(correct >= 40) confetti(90);
+}
+
+/* ---------- konfeti ---------- */
+function confetti(n){
+  const c = $('#confetti'), ctx = c.getContext('2d');
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  c.style.display = 'block';
+  const colors = ['#fbbf24','#f472b6','#34d399','#60a5fa','#c084fc','#f87171'];
+  const parts = Array.from({length:n},()=>({
+    x: Math.random()*c.width, y: -20 - Math.random()*c.height*.4,
+    w: 6+Math.random()*8, h: 8+Math.random()*10,
+    vy: 2+Math.random()*3.2, vx: -1.5+Math.random()*3,
+    rot: Math.random()*Math.PI, vr: -.1+Math.random()*.2,
+    col: colors[(Math.random()*colors.length)|0]
+  }));
+  let frames = 0;
+  (function loop(){
+    ctx.clearRect(0,0,c.width,c.height);
+    parts.forEach(p=>{
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+      ctx.fillStyle = p.col; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore();
+    });
+    frames++;
+    if(frames < 300){ requestAnimationFrame(loop); } else { c.style.display = 'none'; }
+  })();
+}
+
+/* ---------- keyboard ---------- */
+document.addEventListener('keydown', e=>{
+  if(!S || S.done || !$('#screen-quiz').classList.contains('active')) return;
+  if(e.key === 'Enter'){
+    const tag = e.target && e.target.tagName ? e.target.tagName : '';
+    if(tag === 'INPUT' || tag === 'BUTTON') return;
+    if(!S.checked){ tryCheck(); }
+    else { const nb = $('#btn-next'); if(nb && !$('#nextrow').hidden) nb.click(); }
+  } else if(!S.checked && QS[S.i].type === 'pg'){
+    const map = {'1':0,'2':1,'3':2,'4':3,'a':0,'b':1,'c':2,'d':3};
+    const k = e.key.toLowerCase();
+    if(k in map){ const b = $$('#qcard .opt')[map[k]]; if(b) b.click(); }
+  }
+});
+</script>
+</body>
+</html>
